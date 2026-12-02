@@ -1,0 +1,1732 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.BicyclicWitness",
+      "type": "{V : Type u_1} → SimpleGraph V → Finset V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (S : Finset V) =>\n  ConwayThrackle.HasThetaIn G S ∨ ConwayThrackle.HasEightIn G S ∨ ConwayThrackle.HasDumbbellIn G S"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "n",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "m",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "chi",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "Face",
+              "type": "Type"
+            },
+            {
+              "binder": "explicit",
+              "name": "instFintypeFace",
+              "type": "Fintype Face"
+            },
+            {
+              "binder": "explicit",
+              "name": "instDecidableEqFace",
+              "type": "DecidableEq Face"
+            },
+            {
+              "binder": "explicit",
+              "name": "faceDeg",
+              "type": "Face → ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "chi_valid",
+              "type": "chi = 1 ∨ chi = 2"
+            },
+            {
+              "binder": "explicit",
+              "name": "euler",
+              "type": "n + Fintype.card Face = m + chi"
+            },
+            {
+              "binder": "explicit",
+              "name": "handshaking",
+              "type": "∑ f : Face, faceDeg f = 2 * m"
+            },
+            {
+              "binder": "explicit",
+              "name": "face_even",
+              "type": "∀ (f : Face), Even (faceDeg f)"
+            },
+            {
+              "binder": "explicit",
+              "name": "face_ge_six",
+              "type": "∀ (f : Face), 6 ≤ faceDeg f"
+            }
+          ],
+          "name": "ConwayThrackle.CellularEmbedding.mk",
+          "type": "(n m chi : ℕ) →\n  (Face : Type) →\n    (instFintypeFace : Fintype Face) →\n      DecidableEq Face →\n        (faceDeg : Face → ℕ) →\n          chi = 1 ∨ chi = 2 →\n            n + Fintype.card Face = m + chi →\n              ∑ f : Face, faceDeg f = 2 * m →\n                (∀ (f : Face), Even (faceDeg f)) → (∀ (f : Face), 6 ≤ faceDeg f) → ConwayThrackle.CellularEmbedding"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "n",
+          "projection": "ConwayThrackle.CellularEmbedding.n",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "m",
+          "projection": "ConwayThrackle.CellularEmbedding.m",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "chi",
+          "projection": "ConwayThrackle.CellularEmbedding.chi",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "Face",
+          "projection": "ConwayThrackle.CellularEmbedding.Face",
+          "type": "Type"
+        },
+        {
+          "binder": "explicit",
+          "name": "instFintypeFace",
+          "projection": "ConwayThrackle.CellularEmbedding.instFintypeFace",
+          "type": "Fintype Face"
+        },
+        {
+          "binder": "explicit",
+          "name": "instDecidableEqFace",
+          "projection": "ConwayThrackle.CellularEmbedding.instDecidableEqFace",
+          "type": "DecidableEq Face"
+        },
+        {
+          "binder": "explicit",
+          "name": "faceDeg",
+          "projection": "ConwayThrackle.CellularEmbedding.faceDeg",
+          "type": "Face → ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "chi_valid",
+          "projection": "ConwayThrackle.CellularEmbedding.chi_valid",
+          "type": "chi = 1 ∨ chi = 2"
+        },
+        {
+          "binder": "explicit",
+          "name": "euler",
+          "projection": "ConwayThrackle.CellularEmbedding.euler",
+          "type": "n + Fintype.card Face = m + chi"
+        },
+        {
+          "binder": "explicit",
+          "name": "handshaking",
+          "projection": "ConwayThrackle.CellularEmbedding.handshaking",
+          "type": "∑ f : Face, faceDeg f = 2 * m"
+        },
+        {
+          "binder": "explicit",
+          "name": "face_even",
+          "projection": "ConwayThrackle.CellularEmbedding.face_even",
+          "type": "∀ (f : Face), Even (faceDeg f)"
+        },
+        {
+          "binder": "explicit",
+          "name": "face_ge_six",
+          "projection": "ConwayThrackle.CellularEmbedding.face_ge_six",
+          "type": "∀ (f : Face), 6 ≤ faceDeg f"
+        }
+      ],
+      "kind": "structure",
+      "name": "ConwayThrackle.CellularEmbedding",
+      "type": "Type 1"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "toFaceSystem",
+              "type": "ConwayThrackle.FaceSystem V"
+            },
+            {
+              "binder": "explicit",
+              "name": "chi",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "chi_valid",
+              "type": "chi = 1 ∨ chi = 2"
+            },
+            {
+              "binder": "explicit",
+              "name": "sideEdge_mem",
+              "type": "∀ (p : toFaceSystem.Pos), toFaceSystem.sideEdge p ∈ G.edgeSet"
+            },
+            {
+              "binder": "explicit",
+              "name": "opp_opp",
+              "type": "∀ (p : (f : toFaceSystem.Face) × Fin (toFaceSystem.deg f)), toFaceSystem.opp (toFaceSystem.opp p) = p"
+            },
+            {
+              "binder": "explicit",
+              "name": "opp_ne",
+              "type": "∀ (p : (f : toFaceSystem.Face) × Fin (toFaceSystem.deg f)), toFaceSystem.opp p ≠ p"
+            },
+            {
+              "binder": "explicit",
+              "name": "sideEdge_opp",
+              "type": "∀ (p : (f : toFaceSystem.Face) × Fin (toFaceSystem.deg f)), toFaceSystem.sideEdge (toFaceSystem.opp p) = toFaceSystem.sideEdge p"
+            },
+            {
+              "binder": "explicit",
+              "name": "two_sides",
+              "type": "∀ (p q : toFaceSystem.Pos), toFaceSystem.sideEdge p = toFaceSystem.sideEdge q → q = p ∨ q = toFaceSystem.opp p"
+            },
+            {
+              "binder": "explicit",
+              "name": "covers",
+              "type": "∀ e ∈ G.edgeSet, ∃ (p : toFaceSystem.Pos), toFaceSystem.sideEdge p = e"
+            },
+            {
+              "binder": "explicit",
+              "name": "euler",
+              "type": "Nat.card V + Fintype.card toFaceSystem.Face = Nat.card ↑G.edgeSet + chi",
+              "type_typed": "Nat.card V + Fintype.card toFaceSystem.Face = Nat.card (↑G.edgeSet : Type u_1) + chi"
+            }
+          ],
+          "name": "ConwayThrackle.CellularFaceWalks.mk",
+          "type": "{V : Type u_1} →\n  {G : SimpleGraph V} →\n    (toFaceSystem : ConwayThrackle.FaceSystem V) →\n      (chi : ℕ) →\n        chi = 1 ∨ chi = 2 →\n          (∀ (p : toFaceSystem.Pos), toFaceSystem.sideEdge p ∈ G.edgeSet) →\n            (∀ (p : (f : toFaceSystem.Face) × Fin (toFaceSystem.deg f)), toFaceSystem.opp (toFaceSystem.opp p) = p) →\n              (∀ (p : (f : toFaceSystem.Face) × Fin (toFaceSystem.deg f)), toFaceSystem.opp p ≠ p) →\n                (∀ (p : (f : toFaceSystem.Face) × Fin (toFaceSystem.deg f)),\n                    toFaceSystem.sideEdge (toFaceSystem.opp p) = toFaceSystem.sideEdge p) →\n                  (∀ (p q : toFaceSystem.Pos),\n                      toFaceSystem.sideEdge p = toFaceSystem.sideEdge q → q = p ∨ q = toFaceSystem.opp p) →\n                    (∀ e ∈ G.edgeSet, ∃ (p : toFaceSystem.Pos), toFaceSystem.sideEdge p = e) →\n                      Nat.card V + Fintype.card toFaceSystem.Face = Nat.card ↑G.edgeSet + chi →\n                        ConwayThrackle.CellularFaceWalks G"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "toFaceSystem",
+          "projection": "ConwayThrackle.CellularFaceWalks.toFaceSystem",
+          "subobject": "ConwayThrackle.FaceSystem",
+          "type": "ConwayThrackle.FaceSystem V"
+        },
+        {
+          "binder": "explicit",
+          "name": "chi",
+          "projection": "ConwayThrackle.CellularFaceWalks.chi",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "chi_valid",
+          "projection": "ConwayThrackle.CellularFaceWalks.chi_valid",
+          "type": "chi = 1 ∨ chi = 2"
+        },
+        {
+          "binder": "explicit",
+          "name": "sideEdge_mem",
+          "projection": "ConwayThrackle.CellularFaceWalks.sideEdge_mem",
+          "type": "∀ (p : toFaceSystem.Pos), toFaceSystem.sideEdge p ∈ G.edgeSet"
+        },
+        {
+          "binder": "explicit",
+          "name": "opp_opp",
+          "projection": "ConwayThrackle.CellularFaceWalks.opp_opp",
+          "type": "∀ (p : (f : toFaceSystem.Face) × Fin (toFaceSystem.deg f)), toFaceSystem.opp (toFaceSystem.opp p) = p"
+        },
+        {
+          "binder": "explicit",
+          "name": "opp_ne",
+          "projection": "ConwayThrackle.CellularFaceWalks.opp_ne",
+          "type": "∀ (p : (f : toFaceSystem.Face) × Fin (toFaceSystem.deg f)), toFaceSystem.opp p ≠ p"
+        },
+        {
+          "binder": "explicit",
+          "name": "sideEdge_opp",
+          "projection": "ConwayThrackle.CellularFaceWalks.sideEdge_opp",
+          "type": "∀ (p : (f : toFaceSystem.Face) × Fin (toFaceSystem.deg f)), toFaceSystem.sideEdge (toFaceSystem.opp p) = toFaceSystem.sideEdge p"
+        },
+        {
+          "binder": "explicit",
+          "name": "two_sides",
+          "projection": "ConwayThrackle.CellularFaceWalks.two_sides",
+          "type": "∀ (p q : toFaceSystem.Pos), toFaceSystem.sideEdge p = toFaceSystem.sideEdge q → q = p ∨ q = toFaceSystem.opp p"
+        },
+        {
+          "binder": "explicit",
+          "name": "covers",
+          "projection": "ConwayThrackle.CellularFaceWalks.covers",
+          "type": "∀ e ∈ G.edgeSet, ∃ (p : toFaceSystem.Pos), toFaceSystem.sideEdge p = e"
+        },
+        {
+          "binder": "explicit",
+          "name": "euler",
+          "projection": "ConwayThrackle.CellularFaceWalks.euler",
+          "type": "Nat.card V + Fintype.card toFaceSystem.Face = Nat.card ↑G.edgeSet + chi",
+          "type_typed": "Nat.card V + Fintype.card toFaceSystem.Face = Nat.card (↑G.edgeSet : Type u_1) + chi"
+        }
+      ],
+      "kind": "structure",
+      "name": "ConwayThrackle.CellularFaceWalks",
+      "type": "{V : Type u_1} → SimpleGraph V → Type (max 1 u_1)"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.DisjointEdgePairSubtype",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Type u_1",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] =>\n  ↥(ConwayThrackle.disjointEdgePairs G)"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "Face",
+              "type": "Type"
+            },
+            {
+              "binder": "explicit",
+              "name": "instFintypeFace",
+              "type": "Fintype Face"
+            },
+            {
+              "binder": "explicit",
+              "name": "instDecidableEqFace",
+              "type": "DecidableEq Face"
+            },
+            {
+              "binder": "explicit",
+              "name": "deg",
+              "type": "Face → ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "deg_pos",
+              "type": "∀ (f : Face), 0 < deg f"
+            },
+            {
+              "binder": "explicit",
+              "name": "walk",
+              "type": "(f : Face) → Fin (deg f) → V"
+            },
+            {
+              "binder": "explicit",
+              "name": "opp",
+              "type": "(f : Face) × Fin (deg f) → (f : Face) × Fin (deg f)"
+            }
+          ],
+          "name": "ConwayThrackle.FaceSystem.mk",
+          "type": "{V : Type u_1} →\n  (Face : Type) →\n    Fintype Face →\n      DecidableEq Face →\n        (deg : Face → ℕ) →\n          (∀ (f : Face), 0 < deg f) →\n            ((f : Face) → Fin (deg f) → V) →\n              ((f : Face) × Fin (deg f) → (f : Face) × Fin (deg f)) → ConwayThrackle.FaceSystem V"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "Face",
+          "projection": "ConwayThrackle.FaceSystem.Face",
+          "type": "Type"
+        },
+        {
+          "binder": "explicit",
+          "name": "instFintypeFace",
+          "projection": "ConwayThrackle.FaceSystem.instFintypeFace",
+          "type": "Fintype Face"
+        },
+        {
+          "binder": "explicit",
+          "name": "instDecidableEqFace",
+          "projection": "ConwayThrackle.FaceSystem.instDecidableEqFace",
+          "type": "DecidableEq Face"
+        },
+        {
+          "binder": "explicit",
+          "name": "deg",
+          "projection": "ConwayThrackle.FaceSystem.deg",
+          "type": "Face → ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "deg_pos",
+          "projection": "ConwayThrackle.FaceSystem.deg_pos",
+          "type": "∀ (f : Face), 0 < deg f"
+        },
+        {
+          "binder": "explicit",
+          "name": "walk",
+          "projection": "ConwayThrackle.FaceSystem.walk",
+          "type": "(f : Face) → Fin (deg f) → V"
+        },
+        {
+          "binder": "explicit",
+          "name": "opp",
+          "projection": "ConwayThrackle.FaceSystem.opp",
+          "type": "(f : Face) × Fin (deg f) → (f : Face) × Fin (deg f)"
+        }
+      ],
+      "kind": "structure",
+      "name": "ConwayThrackle.FaceSystem",
+      "type": "Type u_1 → Type (max 1 u_1)"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.FaceSystem.Pos",
+      "type": "{V : Type u_1} → ConwayThrackle.FaceSystem V → Type",
+      "value": "fun {V : Type u_1} (E : ConwayThrackle.FaceSystem V) => (f : E.Face) × Fin (E.deg f)"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.FaceSystem.across",
+      "type": "{V : Type u_1} → (E : ConwayThrackle.FaceSystem V) → E.Pos → E.Face",
+      "value": "fun {V : Type u_1} (E : ConwayThrackle.FaceSystem V) (p : E.Pos) => (E.opp p).fst"
+    },
+    {
+      "equations": [
+        {
+          "name": "ConwayThrackle.FaceSystem.sideEdge.eq_1",
+          "statement": "∀ {V : Type u_1} (E : ConwayThrackle.FaceSystem V) (p : E.Pos), E.sideEdge p = s(E.walk p.fst (ConwayThrackle.cycPrev ⋯ p.snd), E.walk p.fst p.snd)"
+        }
+      ],
+      "kind": "def",
+      "name": "ConwayThrackle.FaceSystem.sideEdge",
+      "type": "{V : Type u_1} → (E : ConwayThrackle.FaceSystem V) → E.Pos → Sym2 V",
+      "value": "fun {V : Type u_1} (E : ConwayThrackle.FaceSystem V) (p : E.Pos) =>\n  s(E.walk p.fst (ConwayThrackle.cycPrev ⋯ p.snd), E.walk p.fst p.snd)"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.FaceSystem.word",
+      "type": "{V : Type u_1} → (E : ConwayThrackle.FaceSystem V) → (f : E.Face) → Fin (E.deg f) → Bool",
+      "value": "fun {V : Type u_1} (E : ConwayThrackle.FaceSystem V) (f : E.Face) (i : Fin (E.deg f)) =>\n  decide (E.deg (E.across ⟨f, i⟩) = 6)"
+    },
+    {
+      "equations": [
+        {
+          "name": "ConwayThrackle.G13.eq_1",
+          "statement": "∀ (r : ℕ), ConwayThrackle.G13 r = { Adj := fun (u v : ConwayThrackle.G13Vert r) => ConwayThrackle.G13Fam.adjB r u v = true, symm := ⋯, loopless := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "ConwayThrackle.G13",
+      "type": "(r : ℕ) → SimpleGraph (ConwayThrackle.G13Vert r)",
+      "value": "fun (r : ℕ) =>\n  { Adj := fun (u v : ConwayThrackle.G13Vert r) => ConwayThrackle.G13Fam.adjB r u v = true, symm := ⋯, loopless := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.G13Fam.adjB",
+      "type": "(r : ℕ) → ConwayThrackle.G13Vert r → ConwayThrackle.G13Vert r → Bool",
+      "value": "fun (r : ℕ) (x x_1 : ConwayThrackle.G13Vert r) =>\n  match x, x_1 with\n  | ConwayThrackle.G13Vert.hx i j t, ConwayThrackle.G13Vert.hx i' j' t' =>\n    decide (↑i = ↑i' ∧ ↑j = ↑j' ∧ ((↑t + 1) % 6 = ↑t' ∨ (↑t' + 1) % 6 = ↑t))\n  | ConwayThrackle.G13Vert.hx i j t, ConwayThrackle.G13Vert.la i' j' e' =>\n    decide (↑j = ↑j' ∧ (↑e' = 0 ∧ ↑t = 0 ∧ ↑i = ↑i' ∨ ↑e' = 1 ∧ ↑t = 3 ∧ ↑i = ↑i' + 1))\n  | ConwayThrackle.G13Vert.hx i j t, ConwayThrackle.G13Vert.lc i' j' =>\n    decide (↑i = ↑i' ∧ (↑t = 1 ∧ ↑j = ↑j' ∨ ↑t = 4 ∧ ↑j = ↑j' + 1))\n  | ConwayThrackle.G13Vert.hx i j t, ConwayThrackle.G13Vert.ld i' j' =>\n    decide (↑t = 2 ∧ ↑i = ↑i' + 1 ∧ ↑j = ↑j' ∨ ↑t = 5 ∧ ↑i = ↑i' ∧ ↑j = ↑j' + 1)\n  | ConwayThrackle.G13Vert.la i j e, ConwayThrackle.G13Vert.hx i' j' t' =>\n    decide (↑j' = ↑j ∧ (↑e = 0 ∧ ↑t' = 0 ∧ ↑i' = ↑i ∨ ↑e = 1 ∧ ↑t' = 3 ∧ ↑i' = ↑i + 1))\n  | ConwayThrackle.G13Vert.la i j e, ConwayThrackle.G13Vert.la i' j' e' => decide (↑i = ↑i' ∧ ↑j = ↑j' ∧ ↑e ≠ ↑e')\n  | ConwayThrackle.G13Vert.la i j e, ConwayThrackle.G13Vert.lc i_1 j_1 => false\n  | ConwayThrackle.G13Vert.la i j e, ConwayThrackle.G13Vert.ld i_1 j_1 => false\n  | ConwayThrackle.G13Vert.lc i j, ConwayThrackle.G13Vert.hx i' j' t' =>\n    decide (↑i' = ↑i ∧ (↑t' = 1 ∧ ↑j' = ↑j ∨ ↑t' = 4 ∧ ↑j' = ↑j + 1))\n  | ConwayThrackle.G13Vert.lc i j, ConwayThrackle.G13Vert.la i_1 j_1 e => false\n  | ConwayThrackle.G13Vert.lc i j, ConwayThrackle.G13Vert.lc i_1 j_1 => false\n  | ConwayThrackle.G13Vert.lc i j, ConwayThrackle.G13Vert.ld i_1 j_1 => false\n  | ConwayThrackle.G13Vert.ld i j, ConwayThrackle.G13Vert.hx i' j' t' =>\n    decide (↑t' = 2 ∧ ↑i' = ↑i + 1 ∧ ↑j' = ↑j ∨ ↑t' = 5 ∧ ↑i' = ↑i ∧ ↑j' = ↑j + 1)\n  | ConwayThrackle.G13Vert.ld i j, ConwayThrackle.G13Vert.la i_1 j_1 e => false\n  | ConwayThrackle.G13Vert.ld i j, ConwayThrackle.G13Vert.lc i_1 j_1 => false\n  | ConwayThrackle.G13Vert.ld i j, ConwayThrackle.G13Vert.ld i_1 j_1 => false",
+      "value_typed": "fun (r : ℕ) (x x_1 : ConwayThrackle.G13Vert r) =>\n  match x, x_1 with\n  | ConwayThrackle.G13Vert.hx i j t, ConwayThrackle.G13Vert.hx i' j' t' =>\n    decide\n      ((↑i : ℕ) = (↑i' : ℕ) ∧ (↑j : ℕ) = (↑j' : ℕ) ∧ (((↑t : ℕ) + 1) % 6 = (↑t' : ℕ) ∨ ((↑t' : ℕ) + 1) % 6 = (↑t : ℕ)))\n  | ConwayThrackle.G13Vert.hx i j t, ConwayThrackle.G13Vert.la i' j' e' =>\n    decide\n      ((↑j : ℕ) = (↑j' : ℕ) ∧\n        ((↑e' : ℕ) = 0 ∧ (↑t : ℕ) = 0 ∧ (↑i : ℕ) = (↑i' : ℕ) ∨ (↑e' : ℕ) = 1 ∧ (↑t : ℕ) = 3 ∧ (↑i : ℕ) = (↑i' : ℕ) + 1))\n  | ConwayThrackle.G13Vert.hx i j t, ConwayThrackle.G13Vert.lc i' j' =>\n    decide ((↑i : ℕ) = (↑i' : ℕ) ∧ ((↑t : ℕ) = 1 ∧ (↑j : ℕ) = (↑j' : ℕ) ∨ (↑t : ℕ) = 4 ∧ (↑j : ℕ) = (↑j' : ℕ) + 1))\n  | ConwayThrackle.G13Vert.hx i j t, ConwayThrackle.G13Vert.ld i' j' =>\n    decide\n      ((↑t : ℕ) = 2 ∧ (↑i : ℕ) = (↑i' : ℕ) + 1 ∧ (↑j : ℕ) = (↑j' : ℕ) ∨\n        (↑t : ℕ) = 5 ∧ (↑i : ℕ) = (↑i' : ℕ) ∧ (↑j : ℕ) = (↑j' : ℕ) + 1)\n  | ConwayThrackle.G13Vert.la i j e, ConwayThrackle.G13Vert.hx i' j' t' =>\n    decide\n      ((↑j' : ℕ) = (↑j : ℕ) ∧\n        ((↑e : ℕ) = 0 ∧ (↑t' : ℕ) = 0 ∧ (↑i' : ℕ) = (↑i : ℕ) ∨ (↑e : ℕ) = 1 ∧ (↑t' : ℕ) = 3 ∧ (↑i' : ℕ) = (↑i : ℕ) + 1))\n  | ConwayThrackle.G13Vert.la i j e, ConwayThrackle.G13Vert.la i' j' e' =>\n    decide ((↑i : ℕ) = (↑i' : ℕ) ∧ (↑j : ℕ) = (↑j' : ℕ) ∧ (↑e : ℕ) ≠ (↑e' : ℕ))\n  | ConwayThrackle.G13Vert.la i j e, ConwayThrackle.G13Vert.lc i_1 j_1 => false\n  | ConwayThrackle.G13Vert.la i j e, ConwayThrackle.G13Vert.ld i_1 j_1 => false\n  | ConwayThrackle.G13Vert.lc i j, ConwayThrackle.G13Vert.hx i' j' t' =>\n    decide ((↑i' : ℕ) = (↑i : ℕ) ∧ ((↑t' : ℕ) = 1 ∧ (↑j' : ℕ) = (↑j : ℕ) ∨ (↑t' : ℕ) = 4 ∧ (↑j' : ℕ) = (↑j : ℕ) + 1))\n  | ConwayThrackle.G13Vert.lc i j, ConwayThrackle.G13Vert.la i_1 j_1 e => false\n  | ConwayThrackle.G13Vert.lc i j, ConwayThrackle.G13Vert.lc i_1 j_1 => false\n  | ConwayThrackle.G13Vert.lc i j, ConwayThrackle.G13Vert.ld i_1 j_1 => false\n  | ConwayThrackle.G13Vert.ld i j, ConwayThrackle.G13Vert.hx i' j' t' =>\n    decide\n      ((↑t' : ℕ) = 2 ∧ (↑i' : ℕ) = (↑i : ℕ) + 1 ∧ (↑j' : ℕ) = (↑j : ℕ) ∨\n        (↑t' : ℕ) = 5 ∧ (↑i' : ℕ) = (↑i : ℕ) ∧ (↑j' : ℕ) = (↑j : ℕ) + 1)\n  | ConwayThrackle.G13Vert.ld i j, ConwayThrackle.G13Vert.la i_1 j_1 e => false\n  | ConwayThrackle.G13Vert.ld i j, ConwayThrackle.G13Vert.lc i_1 j_1 => false\n  | ConwayThrackle.G13Vert.ld i j, ConwayThrackle.G13Vert.ld i_1 j_1 => false"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "i",
+              "type": "Fin r"
+            },
+            {
+              "binder": "explicit",
+              "name": "j",
+              "type": "Fin r"
+            },
+            {
+              "binder": "explicit",
+              "name": "t",
+              "type": "Fin 6"
+            }
+          ],
+          "name": "ConwayThrackle.G13Vert.hx",
+          "type": "{r : ℕ} → Fin r → Fin r → Fin 6 → ConwayThrackle.G13Vert r"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "i",
+              "type": "Fin (r - 1)"
+            },
+            {
+              "binder": "explicit",
+              "name": "j",
+              "type": "Fin r"
+            },
+            {
+              "binder": "explicit",
+              "name": "e",
+              "type": "Fin 2"
+            }
+          ],
+          "name": "ConwayThrackle.G13Vert.la",
+          "type": "{r : ℕ} → Fin (r - 1) → Fin r → Fin 2 → ConwayThrackle.G13Vert r"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "i",
+              "type": "Fin r"
+            },
+            {
+              "binder": "explicit",
+              "name": "j",
+              "type": "Fin (r - 1)"
+            }
+          ],
+          "name": "ConwayThrackle.G13Vert.lc",
+          "type": "{r : ℕ} → Fin r → Fin (r - 1) → ConwayThrackle.G13Vert r"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "i",
+              "type": "Fin (r - 1)"
+            },
+            {
+              "binder": "explicit",
+              "name": "j",
+              "type": "Fin (r - 1)"
+            }
+          ],
+          "name": "ConwayThrackle.G13Vert.ld",
+          "type": "{r : ℕ} → Fin (r - 1) → Fin (r - 1) → ConwayThrackle.G13Vert r"
+        }
+      ],
+      "kind": "inductive",
+      "name": "ConwayThrackle.G13Vert",
+      "type": "ℕ → Type"
+    },
+    {
+      "equations": [
+        {
+          "name": "ConwayThrackle.G13Vert.equivSum.eq_1",
+          "statement": "∀ (r : ℕ),\n  ConwayThrackle.G13Vert.equivSum r =\n    {\n      toFun := fun (v : ConwayThrackle.G13Vert r) =>\n        match v with\n        | ConwayThrackle.G13Vert.hx i j t => Sum.inl (i, j, t)\n        | ConwayThrackle.G13Vert.la i j e => Sum.inr (Sum.inl (i, j, e))\n        | ConwayThrackle.G13Vert.lc i j => Sum.inr (Sum.inr (Sum.inl (i, j)))\n        | ConwayThrackle.G13Vert.ld i j => Sum.inr (Sum.inr (Sum.inr (i, j))),\n      invFun := fun (z : Fin r × Fin r × Fin 6 ⊕ Fin (r - 1) × Fin r × Fin 2 ⊕ Fin r × Fin (r - 1) ⊕ Fin (r - 1) × Fin (r - 1)) =>\n        match z with\n        | Sum.inl (i, j, t) => ConwayThrackle.G13Vert.hx i j t\n        | Sum.inr (Sum.inl (i, j, e)) => ConwayThrackle.G13Vert.la i j e\n        | Sum.inr (Sum.inr (Sum.inl (i, j))) => ConwayThrackle.G13Vert.lc i j\n        | Sum.inr (Sum.inr (Sum.inr (i, j))) => ConwayThrackle.G13Vert.ld i j,\n      left_inv := ⋯, right_inv := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "ConwayThrackle.G13Vert.equivSum",
+      "type": "(r : ℕ) →\n  ConwayThrackle.G13Vert r ≃\n    Fin r × Fin r × Fin 6 ⊕ Fin (r - 1) × Fin r × Fin 2 ⊕ Fin r × Fin (r - 1) ⊕ Fin (r - 1) × Fin (r - 1)",
+      "value": "fun (r : ℕ) =>\n  {\n    toFun := fun (v : ConwayThrackle.G13Vert r) =>\n      match v with\n      | ConwayThrackle.G13Vert.hx i j t => Sum.inl (i, j, t)\n      | ConwayThrackle.G13Vert.la i j e => Sum.inr (Sum.inl (i, j, e))\n      | ConwayThrackle.G13Vert.lc i j => Sum.inr (Sum.inr (Sum.inl (i, j)))\n      | ConwayThrackle.G13Vert.ld i j => Sum.inr (Sum.inr (Sum.inr (i, j))),\n    invFun :=\n      fun (z : Fin r × Fin r × Fin 6 ⊕ Fin (r - 1) × Fin r × Fin 2 ⊕ Fin r × Fin (r - 1) ⊕ Fin (r - 1) × Fin (r - 1)) =>\n      match z with\n      | Sum.inl (i, j, t) => ConwayThrackle.G13Vert.hx i j t\n      | Sum.inr (Sum.inl (i, j, e)) => ConwayThrackle.G13Vert.la i j e\n      | Sum.inr (Sum.inr (Sum.inl (i, j))) => ConwayThrackle.G13Vert.lc i j\n      | Sum.inr (Sum.inr (Sum.inr (i, j))) => ConwayThrackle.G13Vert.ld i j,\n    left_inv := ⋯, right_inv := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.G21",
+      "type": "(r : ℕ) → SimpleGraph (ConwayThrackle.G21Vert r)",
+      "value": "fun (r : ℕ) => ConwayThrackle.G21Fam.blowWall r ConwayThrackle.G21Fam.blown21"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.G21Fam.BWAdj",
+      "type": "(ℕ → ℕ → Bool) → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Prop",
+      "value": "fun (bl : ℕ → ℕ → Bool) (x y k x' y' k' : ℕ) =>\n  x' = x ∧ y' = y ∧ bl x y = true ∧ ((k + 1) % 6 = k' ∨ (k' + 1) % 6 = k) ∨\n    x' = x + 1 ∧ y' = y ∧ k = ConwayThrackle.G21Fam.port bl x y 0 ∧ k' = ConwayThrackle.G21Fam.port bl x' y' 4 ∨\n      x = x' + 1 ∧ y = y' ∧ k' = ConwayThrackle.G21Fam.port bl x' y' 0 ∧ k = ConwayThrackle.G21Fam.port bl x y 4 ∨\n        x' = x ∧ y' = y + 1 ∧ (x + y) % 2 = 0 ∧ k = ConwayThrackle.G21Fam.port bl x y 2 ∧ k' = 0 ∨\n          x = x' ∧ y = y' + 1 ∧ (x' + y') % 2 = 0 ∧ k' = ConwayThrackle.G21Fam.port bl x' y' 2 ∧ k = 0"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.G21Fam.BWVert",
+      "type": "ℕ → (ℕ → ℕ → Bool) → Type",
+      "value": "fun (r : ℕ) (bl : ℕ → ℕ → Bool) =>\n  { v : Fin (6 * r + 2) × Fin (2 * r + 1) × Fin 6 //\n    ConwayThrackle.G21Fam.WallPt r ↑v.1 ↑v.2.1 ∧ (↑v.2.2 = 0 ∨ bl ↑v.1 ↑v.2.1 = true) }",
+      "value_typed": "fun (r : ℕ) (bl : ℕ → ℕ → Bool) =>\n  { v : Fin (6 * r + 2) × Fin (2 * r + 1) × Fin 6 //\n    ConwayThrackle.G21Fam.WallPt r (↑v.1 : ℕ) (↑v.2.1 : ℕ) ∧ ((↑v.2.2 : ℕ) = 0 ∨ bl (↑v.1 : ℕ) (↑v.2.1 : ℕ) = true) }"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.G21Fam.InBrick",
+      "type": "ℕ → ℕ → ℕ → ℕ → Prop",
+      "value": "fun (x0 y0 x y : ℕ) => x0 ≤ x ∧ x ≤ x0 + 2 ∧ y0 ≤ y ∧ y ≤ y0 + 1"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.G21Fam.WallPt",
+      "type": "ℕ → ℕ → ℕ → Prop",
+      "value": "fun (r x y : ℕ) => x ≤ 6 * r + 1 ∧ y ≤ 2 * r ∧ ¬(x = 6 * r + 1 ∧ y = 0) ∧ ¬(x = 0 ∧ y = 2 * r)"
+    },
+    {
+      "equations": [
+        {
+          "name": "ConwayThrackle.G21Fam.blowWall.eq_1",
+          "statement": "∀ (r : ℕ) (bl : ℕ → ℕ → Bool), ConwayThrackle.G21Fam.blowWall r bl = { Adj := fun (u v : ConwayThrackle.G21Fam.BWVert r bl) => ConwayThrackle.G21Fam.BWAdj bl (ConwayThrackle.G21Fam.vx u) (ConwayThrackle.G21Fam.vy u) (ConwayThrackle.G21Fam.vk u) (ConwayThrackle.G21Fam.vx v) (ConwayThrackle.G21Fam.vy v) (ConwayThrackle.G21Fam.vk v), symm := ⋯, loopless := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "ConwayThrackle.G21Fam.blowWall",
+      "type": "(r : ℕ) → (bl : ℕ → ℕ → Bool) → SimpleGraph (ConwayThrackle.G21Fam.BWVert r bl)",
+      "value": "fun (r : ℕ) (bl : ℕ → ℕ → Bool) =>\n  {\n    Adj := fun (u v : ConwayThrackle.G21Fam.BWVert r bl) =>\n      ConwayThrackle.G21Fam.BWAdj bl (ConwayThrackle.G21Fam.vx u) (ConwayThrackle.G21Fam.vy u)\n        (ConwayThrackle.G21Fam.vk u) (ConwayThrackle.G21Fam.vx v) (ConwayThrackle.G21Fam.vy v)\n        (ConwayThrackle.G21Fam.vk v),\n    symm := ⋯, loopless := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.G21Fam.blown21",
+      "type": "ℕ → ℕ → Bool",
+      "value": "fun (x y : ℕ) => decide ((x + y) % 2 = 0 ∧ (x + 3 * y) % 6 ≠ 0)"
+    },
+    {
+      "equations": [
+        {
+          "name": "ConwayThrackle.G21Fam.instDecidableRelBlowWall.eq_1",
+          "statement": "∀ (r : ℕ) (bl : ℕ → ℕ → Bool) (u v : ConwayThrackle.G21Fam.BWVert r bl), ConwayThrackle.G21Fam.instDecidableRelBlowWall r bl u v = { decide := decide (ConwayThrackle.G21Fam.vx v = ConwayThrackle.G21Fam.vx u ∧ ConwayThrackle.G21Fam.vy v = ConwayThrackle.G21Fam.vy u ∧ bl (ConwayThrackle.G21Fam.vx u) (ConwayThrackle.G21Fam.vy u) = true ∧ ((ConwayThrackle.G21Fam.vk u + 1) % 6 = ConwayThrackle.G21Fam.vk v ∨ (ConwayThrackle.G21Fam.vk v + 1) % 6 = ConwayThrackle.G21Fam.vk u)) || decide (ConwayThrackle.G21Fam.vx v = ConwayThrackle.G21Fam.vx u + 1 ∧ ConwayThrackle.G21Fam.vy v = ConwayThrackle.G21Fam.vy u ∧ ConwayThrackle.G21Fam.vk u = ConwayThrackle.G21Fam.port bl (ConwayThrackle.G21Fam.vx u) (ConwayThrackle.G21Fam.vy u) 0 ∧ ConwayThrackle.G21Fam.vk v = ConwayThrackle.G21Fam.port bl (ConwayThrackle.G21Fam.vx v) (ConwayThrackle.G21Fam.vy v) 4 ∨ ConwayThrackle.G21Fam.vx u = ConwayThrackle.G21Fam.vx v + 1 ∧ ConwayThrackle.G21Fam.vy u = ConwayThrackle.G21Fam.vy v ∧ ConwayThrackle.G21Fam.vk v = ConwayThrackle.G21Fam.port bl (ConwayThrackle.G21Fam.vx v) (ConwayThrackle.G21Fam.vy v) 0 ∧ ConwayThrackle.G21Fam.vk u = ConwayThrackle.G21Fam.port bl (ConwayThrackle.G21Fam.vx u) (ConwayThrackle.G21Fam.vy u) 4 ∨ ConwayThrackle.G21Fam.vx v = ConwayThrackle.G21Fam.vx u ∧ ConwayThrackle.G21Fam.vy v = ConwayThrackle.G21Fam.vy u + 1 ∧ (ConwayThrackle.G21Fam.vx u + ConwayThrackle.G21Fam.vy u) % 2 = 0 ∧ ConwayThrackle.G21Fam.vk u = ConwayThrackle.G21Fam.port bl (ConwayThrackle.G21Fam.vx u) (ConwayThrackle.G21Fam.vy u) 2 ∧ ConwayThrackle.G21Fam.vk v = 0 ∨ ConwayThrackle.G21Fam.vx u = ConwayThrackle.G21Fam.vx v ∧ ConwayThrackle.G21Fam.vy u = ConwayThrackle.G21Fam.vy v + 1 ∧ (ConwayThrackle.G21Fam.vx v + ConwayThrackle.G21Fam.vy v) % 2 = 0 ∧ ConwayThrackle.G21Fam.vk v = ConwayThrackle.G21Fam.port bl (ConwayThrackle.G21Fam.vx v) (ConwayThrackle.G21Fam.vy v) 2 ∧ ConwayThrackle.G21Fam.vk u = 0), reflects_decide := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "ConwayThrackle.G21Fam.instDecidableRelBlowWall",
+      "type": "(r : ℕ) → (bl : ℕ → ℕ → Bool) → DecidableRel (ConwayThrackle.G21Fam.blowWall r bl).Adj",
+      "value": "fun (r : ℕ) (bl : ℕ → ℕ → Bool) (u v : ConwayThrackle.G21Fam.BWVert r bl) =>\n  {\n    decide :=\n      decide\n          (ConwayThrackle.G21Fam.vx v = ConwayThrackle.G21Fam.vx u ∧\n            ConwayThrackle.G21Fam.vy v = ConwayThrackle.G21Fam.vy u ∧\n              bl (ConwayThrackle.G21Fam.vx u) (ConwayThrackle.G21Fam.vy u) = true ∧\n                ((ConwayThrackle.G21Fam.vk u + 1) % 6 = ConwayThrackle.G21Fam.vk v ∨\n                  (ConwayThrackle.G21Fam.vk v + 1) % 6 = ConwayThrackle.G21Fam.vk u)) ||\n        decide\n          (ConwayThrackle.G21Fam.vx v = ConwayThrackle.G21Fam.vx u + 1 ∧\n              ConwayThrackle.G21Fam.vy v = ConwayThrackle.G21Fam.vy u ∧\n                ConwayThrackle.G21Fam.vk u =\n                    ConwayThrackle.G21Fam.port bl (ConwayThrackle.G21Fam.vx u) (ConwayThrackle.G21Fam.vy u) 0 ∧\n                  ConwayThrackle.G21Fam.vk v =\n                    ConwayThrackle.G21Fam.port bl (ConwayThrackle.G21Fam.vx v) (ConwayThrackle.G21Fam.vy v) 4 ∨\n            ConwayThrackle.G21Fam.vx u = ConwayThrackle.G21Fam.vx v + 1 ∧\n                ConwayThrackle.G21Fam.vy u = ConwayThrackle.G21Fam.vy v ∧\n                  ConwayThrackle.G21Fam.vk v =\n                      ConwayThrackle.G21Fam.port bl (ConwayThrackle.G21Fam.vx v) (ConwayThrackle.G21Fam.vy v) 0 ∧\n                    ConwayThrackle.G21Fam.vk u =\n                      ConwayThrackle.G21Fam.port bl (ConwayThrackle.G21Fam.vx u) (ConwayThrackle.G21Fam.vy u) 4 ∨\n              ConwayThrackle.G21Fam.vx v = ConwayThrackle.G21Fam.vx u ∧\n                  ConwayThrackle.G21Fam.vy v = ConwayThrackle.G21Fam.vy u + 1 ∧\n                    (ConwayThrackle.G21Fam.vx u + ConwayThrackle.G21Fam.vy u) % 2 = 0 ∧\n                      ConwayThrackle.G21Fam.vk u =\n                          ConwayThrackle.G21Fam.port bl (ConwayThrackle.G21Fam.vx u) (ConwayThrackle.G21Fam.vy u) 2 ∧\n                        ConwayThrackle.G21Fam.vk v = 0 ∨\n                ConwayThrackle.G21Fam.vx u = ConwayThrackle.G21Fam.vx v ∧\n                  ConwayThrackle.G21Fam.vy u = ConwayThrackle.G21Fam.vy v + 1 ∧\n                    (ConwayThrackle.G21Fam.vx v + ConwayThrackle.G21Fam.vy v) % 2 = 0 ∧\n                      ConwayThrackle.G21Fam.vk v =\n                          ConwayThrackle.G21Fam.port bl (ConwayThrackle.G21Fam.vx v) (ConwayThrackle.G21Fam.vy v) 2 ∧\n                        ConwayThrackle.G21Fam.vk u = 0),\n    reflects_decide := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "ConwayThrackle.G21Fam.instDecidableWallPt.eq_1",
+          "statement": "∀ (r x y : ℕ), ConwayThrackle.G21Fam.instDecidableWallPt r x y = { decide := decide (x ≤ 6 * r + 1) && decide (y ≤ 2 * r ∧ ¬(x = 6 * r + 1 ∧ y = 0) ∧ ¬(x = 0 ∧ y = 2 * r)), reflects_decide := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "ConwayThrackle.G21Fam.instDecidableWallPt",
+      "type": "(r x y : ℕ) → Decidable (ConwayThrackle.G21Fam.WallPt r x y)",
+      "value": "fun (r x y : ℕ) =>\n  { decide := decide (x ≤ 6 * r + 1) && decide (y ≤ 2 * r ∧ ¬(x = 6 * r + 1 ∧ y = 0) ∧ ¬(x = 0 ∧ y = 2 * r)),\n    reflects_decide := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.G21Fam.port",
+      "type": "(ℕ → ℕ → Bool) → ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (bl : ℕ → ℕ → Bool) (x y d : ℕ) => if bl x y = true then d else 0"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.G21Fam.vk",
+      "type": "{r : ℕ} → {bl : ℕ → ℕ → Bool} → ConwayThrackle.G21Fam.BWVert r bl → ℕ",
+      "value": "fun {r : ℕ} {bl : ℕ → ℕ → Bool} (v : ConwayThrackle.G21Fam.BWVert r bl) => ↑(↑v).2.2",
+      "value_typed": "fun {r : ℕ} {bl : ℕ → ℕ → Bool} (v : ConwayThrackle.G21Fam.BWVert r bl) =>\n  (↑(↑v : Fin (6 * r + 2) × Fin (2 * r + 1) × Fin 6).2.2 : ℕ)"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.G21Fam.vx",
+      "type": "{r : ℕ} → {bl : ℕ → ℕ → Bool} → ConwayThrackle.G21Fam.BWVert r bl → ℕ",
+      "value": "fun {r : ℕ} {bl : ℕ → ℕ → Bool} (v : ConwayThrackle.G21Fam.BWVert r bl) => ↑(↑v).1",
+      "value_typed": "fun {r : ℕ} {bl : ℕ → ℕ → Bool} (v : ConwayThrackle.G21Fam.BWVert r bl) =>\n  (↑(↑v : Fin (6 * r + 2) × Fin (2 * r + 1) × Fin 6).1 : ℕ)"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.G21Fam.vy",
+      "type": "{r : ℕ} → {bl : ℕ → ℕ → Bool} → ConwayThrackle.G21Fam.BWVert r bl → ℕ",
+      "value": "fun {r : ℕ} {bl : ℕ → ℕ → Bool} (v : ConwayThrackle.G21Fam.BWVert r bl) => ↑(↑v).2.1",
+      "value_typed": "fun {r : ℕ} {bl : ℕ → ℕ → Bool} (v : ConwayThrackle.G21Fam.BWVert r bl) =>\n  (↑(↑v : Fin (6 * r + 2) × Fin (2 * r + 1) × Fin 6).2.1 : ℕ)"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.G21Vert",
+      "type": "ℕ → Type",
+      "value": "fun (r : ℕ) => ConwayThrackle.G21Fam.BWVert r ConwayThrackle.G21Fam.blown21"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "three_le",
+              "type": "3 ≤ k"
+            },
+            {
+              "binder": "explicit",
+              "name": "vert",
+              "type": "Fin k → V"
+            },
+            {
+              "binder": "explicit",
+              "name": "inj",
+              "type": "Function.Injective vert"
+            },
+            {
+              "binder": "explicit",
+              "name": "adj",
+              "type": "∀ (i : Fin k), G.Adj (vert i) (vert (ConwayThrackle.cycNext ⋯ i))"
+            }
+          ],
+          "name": "ConwayThrackle.GraphCycle.mk",
+          "type": "{V : Type u_1} →\n  {G : SimpleGraph V} →\n    {k : ℕ} →\n      (three_le : 3 ≤ k) →\n        (vert : Fin k → V) →\n          Function.Injective vert →\n            (∀ (i : Fin k), G.Adj (vert i) (vert (ConwayThrackle.cycNext ⋯ i))) → ConwayThrackle.GraphCycle G k"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "three_le",
+          "projection": "ConwayThrackle.GraphCycle.three_le",
+          "type": "3 ≤ k"
+        },
+        {
+          "binder": "explicit",
+          "name": "vert",
+          "projection": "ConwayThrackle.GraphCycle.vert",
+          "type": "Fin k → V"
+        },
+        {
+          "binder": "explicit",
+          "name": "inj",
+          "projection": "ConwayThrackle.GraphCycle.inj",
+          "type": "Function.Injective vert"
+        },
+        {
+          "binder": "explicit",
+          "name": "adj",
+          "projection": "ConwayThrackle.GraphCycle.adj",
+          "type": "∀ (i : Fin k), G.Adj (vert i) (vert (ConwayThrackle.cycNext ⋯ i))"
+        }
+      ],
+      "kind": "structure",
+      "name": "ConwayThrackle.GraphCycle",
+      "type": "{V : Type u_1} → SimpleGraph V → ℕ → Type u_1"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "vert",
+              "type": "Fin (l + 1) → V"
+            },
+            {
+              "binder": "explicit",
+              "name": "inj",
+              "type": "Function.Injective vert"
+            },
+            {
+              "binder": "explicit",
+              "name": "adj",
+              "type": "∀ (i : Fin l), G.Adj (vert i.castSucc) (vert i.succ)"
+            }
+          ],
+          "name": "ConwayThrackle.GraphPath.mk",
+          "type": "{V : Type u_1} →\n  {G : SimpleGraph V} →\n    {l : ℕ} →\n      (vert : Fin (l + 1) → V) →\n        Function.Injective vert → (∀ (i : Fin l), G.Adj (vert i.castSucc) (vert i.succ)) → ConwayThrackle.GraphPath G l"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "vert",
+          "projection": "ConwayThrackle.GraphPath.vert",
+          "type": "Fin (l + 1) → V"
+        },
+        {
+          "binder": "explicit",
+          "name": "inj",
+          "projection": "ConwayThrackle.GraphPath.inj",
+          "type": "Function.Injective vert"
+        },
+        {
+          "binder": "explicit",
+          "name": "adj",
+          "projection": "ConwayThrackle.GraphPath.adj",
+          "type": "∀ (i : Fin l), G.Adj (vert i.castSucc) (vert i.succ)"
+        }
+      ],
+      "kind": "structure",
+      "name": "ConwayThrackle.GraphPath",
+      "type": "{V : Type u_1} → SimpleGraph V → ℕ → Type u_1"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.HasDumbbellIn",
+      "type": "{V : Type u_1} → SimpleGraph V → Finset V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (S : Finset V) =>\n  ∃ (k₁ : ℕ) (k₂ : ℕ) (l : ℕ) (C₁ : ConwayThrackle.GraphCycle G k₁) (C₂ : ConwayThrackle.GraphCycle G k₂) (P :\n    ConwayThrackle.GraphPath G l),\n    1 ≤ l ∧\n      (∀ (i : Fin k₁) (j : Fin k₂), C₁.vert i ≠ C₂.vert j) ∧\n        P.vert 0 ∈ Set.range C₁.vert ∧\n          P.vert (Fin.last l) ∈ Set.range C₂.vert ∧\n            (∀ (t : Fin (l + 1)), 0 < ↑t → ↑t < l → P.vert t ∉ Set.range C₁.vert ∧ P.vert t ∉ Set.range C₂.vert) ∧\n              (∀ (i : Fin k₁), C₁.vert i ∈ S) ∧ (∀ (j : Fin k₂), C₂.vert j ∈ S) ∧ ∀ (t : Fin (l + 1)), P.vert t ∈ S",
+      "value_typed": "fun {V : Type u_1} (G : SimpleGraph V) (S : Finset V) =>\n  ∃ (k₁ : ℕ) (k₂ : ℕ) (l : ℕ) (C₁ : ConwayThrackle.GraphCycle G k₁) (C₂ : ConwayThrackle.GraphCycle G k₂) (P :\n    ConwayThrackle.GraphPath G l),\n    1 ≤ l ∧\n      (∀ (i : Fin k₁) (j : Fin k₂), C₁.vert i ≠ C₂.vert j) ∧\n        P.vert 0 ∈ Set.range C₁.vert ∧\n          P.vert (Fin.last l) ∈ Set.range C₂.vert ∧\n            (∀ (t : Fin (l + 1)),\n                0 < (↑t : ℕ) → (↑t : ℕ) < l → P.vert t ∉ Set.range C₁.vert ∧ P.vert t ∉ Set.range C₂.vert) ∧\n              (∀ (i : Fin k₁), C₁.vert i ∈ S) ∧ (∀ (j : Fin k₂), C₂.vert j ∈ S) ∧ ∀ (t : Fin (l + 1)), P.vert t ∈ S"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.HasEightIn",
+      "type": "{V : Type u_1} → SimpleGraph V → Finset V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (S : Finset V) =>\n  ∃ (k₁ : ℕ) (k₂ : ℕ) (C₁ : ConwayThrackle.GraphCycle G k₁) (C₂ : ConwayThrackle.GraphCycle G k₂) (i₀ : Fin k₁) (j₀ :\n    Fin k₂),\n    C₁.vert i₀ = C₂.vert j₀ ∧\n      (∀ (i : Fin k₁) (j : Fin k₂), C₁.vert i = C₂.vert j → i = i₀ ∧ j = j₀) ∧\n        (∀ (i : Fin k₁), C₁.vert i ∈ S) ∧ ∀ (j : Fin k₂), C₂.vert j ∈ S"
+    },
+    {
+      "equations": [
+        {
+          "name": "ConwayThrackle.HasThetaIn.eq_1",
+          "statement": "∀ {V : Type u_1} (G : SimpleGraph V) (S : Finset V), ConwayThrackle.HasThetaIn G S = ∃ (a : ℕ) (b : ℕ) (c : ℕ) (P : ConwayThrackle.GraphPath G a) (Q : ConwayThrackle.GraphPath G b) (R : ConwayThrackle.GraphPath G c), 1 ≤ a ∧ 1 ≤ b ∧ 1 ≤ c ∧ (2 ≤ a ∨ 2 ≤ b) ∧ (2 ≤ a ∨ 2 ≤ c) ∧ (2 ≤ b ∨ 2 ≤ c) ∧ P.vert 0 = Q.vert 0 ∧ P.vert 0 = R.vert 0 ∧ P.vert (Fin.last a) = Q.vert (Fin.last b) ∧ P.vert (Fin.last a) = R.vert (Fin.last c) ∧ (∀ (i : Fin (a + 1)) (j : Fin (b + 1)), P.vert i = Q.vert j → i = 0 ∧ j = 0 ∨ i = Fin.last a ∧ j = Fin.last b) ∧ (∀ (i : Fin (a + 1)) (j : Fin (c + 1)), P.vert i = R.vert j → i = 0 ∧ j = 0 ∨ i = Fin.last a ∧ j = Fin.last c) ∧ (∀ (i : Fin (b + 1)) (j : Fin (c + 1)), Q.vert i = R.vert j → i = 0 ∧ j = 0 ∨ i = Fin.last b ∧ j = Fin.last c) ∧ (∀ (i : Fin (a + 1)), P.vert i ∈ S) ∧ (∀ (i : Fin (b + 1)), Q.vert i ∈ S) ∧ ∀ (i : Fin (c + 1)), R.vert i ∈ S"
+        }
+      ],
+      "kind": "def",
+      "name": "ConwayThrackle.HasThetaIn",
+      "type": "{V : Type u_1} → SimpleGraph V → Finset V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (S : Finset V) =>\n  ∃ (a : ℕ) (b : ℕ) (c : ℕ) (P : ConwayThrackle.GraphPath G a) (Q : ConwayThrackle.GraphPath G b) (R :\n    ConwayThrackle.GraphPath G c),\n    1 ≤ a ∧\n      1 ≤ b ∧\n        1 ≤ c ∧\n          (2 ≤ a ∨ 2 ≤ b) ∧\n            (2 ≤ a ∨ 2 ≤ c) ∧\n              (2 ≤ b ∨ 2 ≤ c) ∧\n                P.vert 0 = Q.vert 0 ∧\n                  P.vert 0 = R.vert 0 ∧\n                    P.vert (Fin.last a) = Q.vert (Fin.last b) ∧\n                      P.vert (Fin.last a) = R.vert (Fin.last c) ∧\n                        (∀ (i : Fin (a + 1)) (j : Fin (b + 1)),\n                            P.vert i = Q.vert j → i = 0 ∧ j = 0 ∨ i = Fin.last a ∧ j = Fin.last b) ∧\n                          (∀ (i : Fin (a + 1)) (j : Fin (c + 1)),\n                              P.vert i = R.vert j → i = 0 ∧ j = 0 ∨ i = Fin.last a ∧ j = Fin.last c) ∧\n                            (∀ (i : Fin (b + 1)) (j : Fin (c + 1)),\n                                Q.vert i = R.vert j → i = 0 ∧ j = 0 ∨ i = Fin.last b ∧ j = Fin.last c) ∧\n                              (∀ (i : Fin (a + 1)), P.vert i ∈ S) ∧\n                                (∀ (i : Fin (b + 1)), Q.vert i ∈ S) ∧ ∀ (i : Fin (c + 1)), R.vert i ∈ S"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.IsCycleGraph",
+      "type": "{V : Type u_1} → SimpleGraph V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) => G.Connected ∧ ∀ (v : V), (G.neighborSet v).ncard = 2"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.IsPlaneDrawing",
+      "type": "{V : Type u_1} → SimpleGraph V → (V → ℝ × ℝ) → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (pos : V → ℝ × ℝ) =>\n  Function.Injective pos ∧\n    (∀ (u v w : V), G.Adj u v → pos w ∈ segment ℝ (pos u) (pos v) → w = u ∨ w = v) ∧\n      ∀ (u₁ v₁ u₂ v₂ : V),\n        G.Adj u₁ v₁ →\n          G.Adj u₂ v₂ →\n            s(u₁, v₁) ≠ s(u₂, v₂) →\n              ∀ p ∈ segment ℝ (pos u₁) (pos v₁),\n                p ∈ segment ℝ (pos u₂) (pos v₂) → ∃ (w : V), (w = u₁ ∨ w = v₁) ∧ (w = u₂ ∨ w = v₂) ∧ p = pos w"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.IsStraightLinePlanar",
+      "type": "{V : Type u_1} → SimpleGraph V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) => ∃ (pos : V → ℝ × ℝ), ConwayThrackle.IsPlaneDrawing G pos"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "toCellularEmbedding",
+              "type": "ConwayThrackle.CellularEmbedding"
+            },
+            {
+              "binder": "explicit",
+              "name": "no_octagons",
+              "type": "∀ (f : toCellularEmbedding.Face), toCellularEmbedding.faceDeg f ≠ 8"
+            },
+            {
+              "binder": "explicit",
+              "name": "sixEdges",
+              "type": "toCellularEmbedding.Face → ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "six_balance",
+              "type": "∑ f : toCellularEmbedding.Face with toCellularEmbedding.faceDeg f = 6, 6 ≤ ∑ f : toCellularEmbedding.Face with 10 ≤ toCellularEmbedding.faceDeg f, sixEdges f"
+            }
+          ],
+          "name": "ConwayThrackle.LoadedEmbedding.mk",
+          "type": "(toCellularEmbedding : ConwayThrackle.CellularEmbedding) →\n  (∀ (f : toCellularEmbedding.Face), toCellularEmbedding.faceDeg f ≠ 8) →\n    (sixEdges : toCellularEmbedding.Face → ℕ) →\n      ∑ f : toCellularEmbedding.Face with toCellularEmbedding.faceDeg f = 6, 6 ≤\n          ∑ f : toCellularEmbedding.Face with 10 ≤ toCellularEmbedding.faceDeg f, sixEdges f →\n        ConwayThrackle.LoadedEmbedding"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "toCellularEmbedding",
+          "projection": "ConwayThrackle.LoadedEmbedding.toCellularEmbedding",
+          "subobject": "ConwayThrackle.CellularEmbedding",
+          "type": "ConwayThrackle.CellularEmbedding"
+        },
+        {
+          "binder": "explicit",
+          "name": "no_octagons",
+          "projection": "ConwayThrackle.LoadedEmbedding.no_octagons",
+          "type": "∀ (f : toCellularEmbedding.Face), toCellularEmbedding.faceDeg f ≠ 8"
+        },
+        {
+          "binder": "explicit",
+          "name": "sixEdges",
+          "projection": "ConwayThrackle.LoadedEmbedding.sixEdges",
+          "type": "toCellularEmbedding.Face → ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "six_balance",
+          "projection": "ConwayThrackle.LoadedEmbedding.six_balance",
+          "type": "∑ f : toCellularEmbedding.Face with toCellularEmbedding.faceDeg f = 6, 6 ≤ ∑ f : toCellularEmbedding.Face with 10 ≤ toCellularEmbedding.faceDeg f, sixEdges f"
+        }
+      ],
+      "kind": "structure",
+      "name": "ConwayThrackle.LoadedEmbedding",
+      "type": "Type 1"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.MaxRunLe",
+      "type": "{d : ℕ} → 0 < d → ℕ → (Fin d → Bool) → Prop",
+      "value": "fun {d : ℕ} (hd : 0 < d) (R : ℕ) (isSix : Fin d → Bool) =>\n  ∀ (i : Fin d), ∃ (t : Fin (R + 1)), isSix (ConwayThrackle.cycShift hd i ↑t) = false",
+      "value_typed": "fun {d : ℕ} (hd : 0 < d) (R : ℕ) (isSix : Fin d → Bool) =>\n  ∀ (i : Fin d), ∃ (t : Fin (R + 1)), isSix (ConwayThrackle.cycShift hd i (↑t : ℕ)) = false"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.MinDegreeTwo",
+      "type": "{V : Type u_1} → SimpleGraph V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) => ∀ (v : V), ∃ (a : V) (b : V), a ≠ b ∧ G.Adj v a ∧ G.Adj v b"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.NoDoubleGap",
+      "type": "{d : ℕ} → 0 < d → (Fin d → Bool) → Prop",
+      "value": "fun {d : ℕ} (hd : 0 < d) (isSix : Fin d → Bool) =>\n  ∀ (k : Fin d),\n    ¬(isSix (ConwayThrackle.cycPrev hd k) = true ∧\n        isSix k = false ∧\n          isSix (ConwayThrackle.cycNext hd k) = false ∧\n            isSix (ConwayThrackle.cycNext hd (ConwayThrackle.cycNext hd k)) = true)"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.NoUnitGap",
+      "type": "{d : ℕ} → 0 < d → (Fin d → Bool) → Prop",
+      "value": "fun {d : ℕ} (hd : 0 < d) (isSix : Fin d → Bool) =>\n  ∀ (k : Fin d),\n    ¬(isSix (ConwayThrackle.cycPrev hd k) = true ∧ isSix k = false ∧ isSix (ConwayThrackle.cycNext hd k) = true)"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "edges_le_vertices",
+              "type": "∀ {V : Type} [Finite V] (G : SimpleGraph V), T.Thrackleable G → Nat.card V ≤ 12 → Nat.card ↑G.edgeSet ≤ Nat.card V",
+              "type_typed": "∀ {V : Type} [Finite V] (G : SimpleGraph V), T.Thrackleable G → Nat.card V ≤ 12 → Nat.card (↑G.edgeSet : Type) ≤ Nat.card V"
+            }
+          ],
+          "name": "ConwayThrackle.PammerTheoremP.mk",
+          "type": "∀ {T : ConwayThrackle.ThrackleSetting},\n  (∀ {V : Type} [Finite V] (G : SimpleGraph V), T.Thrackleable G → Nat.card V ≤ 12 → Nat.card ↑G.edgeSet ≤ Nat.card V) →\n    ConwayThrackle.PammerTheoremP T"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "edges_le_vertices",
+          "projection": "ConwayThrackle.PammerTheoremP.edges_le_vertices",
+          "type": "∀ {V : Type} [Finite V] (G : SimpleGraph V), T.Thrackleable G → Nat.card V ≤ 12 → Nat.card ↑G.edgeSet ≤ Nat.card V",
+          "type_typed": "∀ {V : Type} [Finite V] (G : SimpleGraph V), T.Thrackleable G → Nat.card V ≤ 12 → Nat.card (↑G.edgeSet : Type) ≤ Nat.card V"
+        }
+      ],
+      "kind": "structure",
+      "name": "ConwayThrackle.PammerTheoremP",
+      "type": "ConwayThrackle.ThrackleSetting → Prop"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "embedding",
+              "type": "∀ {V : Type} [Finite V] (G : SimpleGraph V), T.Thrackleable G → G.Connected → ConwayThrackle.MinDegreeTwo G → ¬ConwayThrackle.IsCycleGraph G → ∃ (E : ConwayThrackle.CellularFaceWalks G), (G.IsBipartite → E.chi = 2) ∧ (¬G.IsBipartite → E.chi = 1) ∧ ConwayThrackle.SimonLemmaS E"
+            }
+          ],
+          "name": "ConwayThrackle.SimonEmbedding.mk",
+          "type": "∀ {T : ConwayThrackle.ThrackleSetting},\n  (∀ {V : Type} [Finite V] (G : SimpleGraph V),\n      T.Thrackleable G →\n        G.Connected →\n          ConwayThrackle.MinDegreeTwo G →\n            ¬ConwayThrackle.IsCycleGraph G →\n              ∃ (E : ConwayThrackle.CellularFaceWalks G),\n                (G.IsBipartite → E.chi = 2) ∧ (¬G.IsBipartite → E.chi = 1) ∧ ConwayThrackle.SimonLemmaS E) →\n    ConwayThrackle.SimonEmbedding T"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "embedding",
+          "projection": "ConwayThrackle.SimonEmbedding.embedding",
+          "type": "∀ {V : Type} [Finite V] (G : SimpleGraph V), T.Thrackleable G → G.Connected → ConwayThrackle.MinDegreeTwo G → ¬ConwayThrackle.IsCycleGraph G → ∃ (E : ConwayThrackle.CellularFaceWalks G), (G.IsBipartite → E.chi = 2) ∧ (¬G.IsBipartite → E.chi = 1) ∧ ConwayThrackle.SimonLemmaS E"
+        }
+      ],
+      "kind": "structure",
+      "name": "ConwayThrackle.SimonEmbedding",
+      "type": "ConwayThrackle.ThrackleSetting → Prop"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "deg_even",
+              "type": "∀ (f : E.Face), Even (E.deg f)"
+            },
+            {
+              "binder": "explicit",
+              "name": "deg_ge_six",
+              "type": "∀ (f : E.Face), 6 ≤ E.deg f"
+            },
+            {
+              "binder": "explicit",
+              "name": "short_simple",
+              "type": "∀ (f : E.Face), E.deg f ≤ 12 → Function.Injective (E.walk f)"
+            },
+            {
+              "binder": "explicit",
+              "name": "no_return",
+              "type": "∀ (f : E.Face) (i : Fin (E.deg f)), E.walk f (ConwayThrackle.cycPrev ⋯ i) ≠ E.walk f (ConwayThrackle.cycNext ⋯ i)"
+            },
+            {
+              "binder": "explicit",
+              "name": "hex_disjoint",
+              "type": "∀ (f g : E.Face), E.deg f = 6 → E.deg g = 6 → f ≠ g → ∀ (i : Fin (E.deg f)) (j : Fin (E.deg g)), E.walk f i ≠ E.walk g j"
+            }
+          ],
+          "name": "ConwayThrackle.SimonLemmaS.mk",
+          "type": "∀ {V : Type u_1} {G : SimpleGraph V} {E : ConwayThrackle.CellularFaceWalks G},\n  (∀ (f : E.Face), Even (E.deg f)) →\n    (∀ (f : E.Face), 6 ≤ E.deg f) →\n      (∀ (f : E.Face), E.deg f ≤ 12 → Function.Injective (E.walk f)) →\n        (∀ (f : E.Face) (i : Fin (E.deg f)),\n            E.walk f (ConwayThrackle.cycPrev ⋯ i) ≠ E.walk f (ConwayThrackle.cycNext ⋯ i)) →\n          (∀ (f g : E.Face),\n              E.deg f = 6 → E.deg g = 6 → f ≠ g → ∀ (i : Fin (E.deg f)) (j : Fin (E.deg g)), E.walk f i ≠ E.walk g j) →\n            ConwayThrackle.SimonLemmaS E"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "deg_even",
+          "projection": "ConwayThrackle.SimonLemmaS.deg_even",
+          "type": "∀ (f : E.Face), Even (E.deg f)"
+        },
+        {
+          "binder": "explicit",
+          "name": "deg_ge_six",
+          "projection": "ConwayThrackle.SimonLemmaS.deg_ge_six",
+          "type": "∀ (f : E.Face), 6 ≤ E.deg f"
+        },
+        {
+          "binder": "explicit",
+          "name": "short_simple",
+          "projection": "ConwayThrackle.SimonLemmaS.short_simple",
+          "type": "∀ (f : E.Face), E.deg f ≤ 12 → Function.Injective (E.walk f)"
+        },
+        {
+          "binder": "explicit",
+          "name": "no_return",
+          "projection": "ConwayThrackle.SimonLemmaS.no_return",
+          "type": "∀ (f : E.Face) (i : Fin (E.deg f)), E.walk f (ConwayThrackle.cycPrev ⋯ i) ≠ E.walk f (ConwayThrackle.cycNext ⋯ i)"
+        },
+        {
+          "binder": "explicit",
+          "name": "hex_disjoint",
+          "projection": "ConwayThrackle.SimonLemmaS.hex_disjoint",
+          "type": "∀ (f g : E.Face), E.deg f = 6 → E.deg g = 6 → f ≠ g → ∀ (i : Fin (E.deg f)) (j : Fin (E.deg g)), E.walk f i ≠ E.walk g j"
+        }
+      ],
+      "kind": "structure",
+      "name": "ConwayThrackle.SimonLemmaS",
+      "type": "{V : Type u_1} → {G : SimpleGraph V} → ConwayThrackle.CellularFaceWalks G → Prop"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "no_c4",
+              "type": "∀ {V : Type} (G : SimpleGraph V), T.Thrackleable G → (SimpleGraph.cycleGraph 4).Free G"
+            }
+          ],
+          "name": "ConwayThrackle.SimonNoFourCycle.mk",
+          "type": "∀ {T : ConwayThrackle.ThrackleSetting},\n  (∀ {V : Type} (G : SimpleGraph V), T.Thrackleable G → (SimpleGraph.cycleGraph 4).Free G) →\n    ConwayThrackle.SimonNoFourCycle T"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "no_c4",
+          "projection": "ConwayThrackle.SimonNoFourCycle.no_c4",
+          "type": "∀ {V : Type} (G : SimpleGraph V), T.Thrackleable G → (SimpleGraph.cycleGraph 4).Free G"
+        }
+      ],
+      "kind": "structure",
+      "name": "ConwayThrackle.SimonNoFourCycle",
+      "type": "ConwayThrackle.ThrackleSetting → Prop"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "Thrackleable",
+              "type": "{V : Type} → SimpleGraph V → Prop"
+            },
+            {
+              "binder": "explicit",
+              "name": "of_isContained",
+              "type": "∀ {V W : Type} {G : SimpleGraph V} {H : SimpleGraph W}, H.IsContained G → Thrackleable G → Thrackleable H"
+            }
+          ],
+          "name": "ConwayThrackle.ThrackleSetting.mk",
+          "type": "(Thrackleable : {V : Type} → SimpleGraph V → Prop) →\n  (∀ {V W : Type} {G : SimpleGraph V} {H : SimpleGraph W}, H.IsContained G → Thrackleable G → Thrackleable H) →\n    ConwayThrackle.ThrackleSetting"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "Thrackleable",
+          "projection": "ConwayThrackle.ThrackleSetting.Thrackleable",
+          "type": "{V : Type} → SimpleGraph V → Prop"
+        },
+        {
+          "binder": "explicit",
+          "name": "of_isContained",
+          "projection": "ConwayThrackle.ThrackleSetting.of_isContained",
+          "type": "∀ {V W : Type} {G : SimpleGraph V} {H : SimpleGraph W}, H.IsContained G → Thrackleable G → Thrackleable H"
+        }
+      ],
+      "kind": "structure",
+      "name": "ConwayThrackle.ThrackleSetting",
+      "type": "Type 1"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.TwelveVertexProperty",
+      "type": "{V : Type u_1} → SimpleGraph V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) =>\n  ∀ (S : Finset V) (A : Finset (Sym2 V)),\n    S.card ≤ 12 → (∀ e ∈ A, e ∈ G.edgeSet) → (∀ e ∈ A, ∀ v ∈ e, v ∈ S) → A.card ≤ S.card"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.adjacentEdgePairs",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Finset (Finset (Sym2 V))",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] =>\n  Finset.univ.biUnion (ConwayThrackle.vertexEdgePairs G)"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.brickWall",
+      "type": "(r : ℕ) → SimpleGraph (ConwayThrackle.G21Fam.BWVert r fun (x x_1 : ℕ) => false)",
+      "value": "fun (r : ℕ) => ConwayThrackle.G21Fam.blowWall r fun (x x_1 : ℕ) => false"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.componentIncidence",
+      "type": "{V : Type u_1} →\n  [Fintype V] →\n    [DecidableEq V] →\n      (G : SimpleGraph V) →\n        [DecidableRel G.Adj] → Matrix V (ConwayThrackle.disjointEdgeGraph G).ConnectedComponent (ZMod 2)",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] =>\n  Matrix.of fun (v : V) (K : (ConwayThrackle.disjointEdgeGraph G).ConnectedComponent) =>\n    ∑ e : ↑G.edgeSet with e ∈ K.supp, ConwayThrackle.scoppettoBv G v e",
+      "value_typed": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] =>\n  (Matrix.of :\n      (V → (ConwayThrackle.disjointEdgeGraph G).ConnectedComponent → ZMod 2) →\n        Matrix V (ConwayThrackle.disjointEdgeGraph G).ConnectedComponent (ZMod 2))\n    fun (v : V) (K : (ConwayThrackle.disjointEdgeGraph G).ConnectedComponent) =>\n    ∑ e : (↑G.edgeSet : Type u_1) with e ∈ K.supp, ConwayThrackle.scoppettoBv G v e"
+    },
+    {
+      "equations": [
+        {
+          "name": "ConwayThrackle.cycNext.eq_1",
+          "statement": "∀ {d : ℕ} (hd : 0 < d) (i : Fin d), ConwayThrackle.cycNext hd i = ⟨((↑i : ℕ) + 1) % d, ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "ConwayThrackle.cycNext",
+      "type": "{d : ℕ} → 0 < d → Fin d → Fin d",
+      "value": "fun {d : ℕ} (hd : 0 < d) (i : Fin d) => ⟨(↑i + 1) % d, ⋯⟩",
+      "value_typed": "fun {d : ℕ} (hd : 0 < d) (i : Fin d) => ⟨((↑i : ℕ) + 1) % d, ⋯⟩"
+    },
+    {
+      "equations": [
+        {
+          "name": "ConwayThrackle.cycPrev.eq_1",
+          "statement": "∀ {d : ℕ} (hd : 0 < d) (i : Fin d), ConwayThrackle.cycPrev hd i = ⟨((↑i : ℕ) + d - 1) % d, ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "ConwayThrackle.cycPrev",
+      "type": "{d : ℕ} → 0 < d → Fin d → Fin d",
+      "value": "fun {d : ℕ} (hd : 0 < d) (i : Fin d) => ⟨(↑i + d - 1) % d, ⋯⟩",
+      "value_typed": "fun {d : ℕ} (hd : 0 < d) (i : Fin d) => ⟨((↑i : ℕ) + d - 1) % d, ⋯⟩"
+    },
+    {
+      "equations": [
+        {
+          "name": "ConwayThrackle.cycShift.eq_1",
+          "statement": "∀ {d : ℕ} (hd : 0 < d) (i : Fin d) (k : ℕ), ConwayThrackle.cycShift hd i k = ⟨((↑i : ℕ) + k) % d, ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "ConwayThrackle.cycShift",
+      "type": "{d : ℕ} → 0 < d → Fin d → ℕ → Fin d",
+      "value": "fun {d : ℕ} (hd : 0 < d) (i : Fin d) (k : ℕ) => ⟨(↑i + k) % d, ⋯⟩",
+      "value_typed": "fun {d : ℕ} (hd : 0 < d) (i : Fin d) (k : ℕ) => ⟨((↑i : ℕ) + k) % d, ⋯⟩"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.db662Edges",
+      "type": "List (ℕ × ℕ)",
+      "value": "[(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 0), (6, 7), (7, 8), (8, 9), (9, 10), (10, 11), (11, 6), (0, 12), (12, 6)]"
+    },
+    {
+      "equations": [
+        {
+          "name": "ConwayThrackle.disjointEdgeGraph.eq_1",
+          "statement": "∀ {V : Type u_1} (G : SimpleGraph V), ConwayThrackle.disjointEdgeGraph G = { Adj := fun (e f : (↑G.edgeSet : Type u_1)) => e ≠ f ∧ ∀ (v : V), ¬(v ∈ (↑e : Sym2 V) ∧ v ∈ (↑f : Sym2 V)), symm := ⋯, loopless := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "ConwayThrackle.disjointEdgeGraph",
+      "type": "{V : Type u_1} → (G : SimpleGraph V) → SimpleGraph ↑G.edgeSet",
+      "type_typed": "{V : Type u_1} → (G : SimpleGraph V) → SimpleGraph (↑G.edgeSet : Type u_1)",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) =>\n  { Adj := fun (e f : ↑G.edgeSet) => e ≠ f ∧ ∀ (v : V), ¬(v ∈ ↑e ∧ v ∈ ↑f), symm := ⋯, loopless := ⋯ }",
+      "value_typed": "fun {V : Type u_1} (G : SimpleGraph V) =>\n  { Adj := fun (e f : (↑G.edgeSet : Type u_1)) => e ≠ f ∧ ∀ (v : V), ¬(v ∈ (↑e : Sym2 V) ∧ v ∈ (↑f : Sym2 V)),\n    symm := ⋯, loopless := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.disjointEdgePairs",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Finset (Finset (Sym2 V))",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] =>\n  ConwayThrackle.edgePairs G \\ ConwayThrackle.adjacentEdgePairs G"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.dumbbell662",
+      "type": "SimpleGraph (Fin 13)",
+      "value": "SimpleGraph.fromRel fun (u v : Fin 13) => (↑u, ↑v) ∈ ConwayThrackle.db662Edges",
+      "value_typed": "SimpleGraph.fromRel fun (u v : Fin 13) => ((↑u : ℕ), (↑v : ℕ)) ∈ ConwayThrackle.db662Edges"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.edgeDegSum",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ↑G.edgeSet → ℕ",
+      "type_typed": "{V : Type u_1} →\n  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (↑G.edgeSet : Type u_1) → ℕ",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (e : ↑G.edgeSet) =>\n  ∑ v ∈ (↑e).toFinset, G.degree v",
+      "value_typed": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (e : (↑G.edgeSet : Type u_1)) =>\n  ∑ v ∈ (↑e : Sym2 V).toFinset, G.degree v"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.edgePairs",
+      "type": "{V : Type u_1} → [Fintype V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Finset (Finset (Sym2 V))",
+      "value": "fun {V : Type u_1} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] => Finset.powersetCard 2 G.edgeFinset"
+    },
+    {
+      "equations": [
+        {
+          "name": "ConwayThrackle.instDecidableRelDisjointEdgeGraph.eq_1",
+          "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) (e f : (↑G.edgeSet : Type u_1)), ConwayThrackle.instDecidableRelDisjointEdgeGraph G e f = { decide := decide (e ≠ f) && decide (∀ (v : V), ¬(v ∈ (↑e : Sym2 V) ∧ v ∈ (↑f : Sym2 V))), reflects_decide := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "ConwayThrackle.instDecidableRelDisjointEdgeGraph",
+      "type": "{V : Type u_1} →\n  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → DecidableRel (ConwayThrackle.disjointEdgeGraph G).Adj",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (e f : ↑G.edgeSet) =>\n  { decide := decide (e ≠ f) && decide (∀ (v : V), ¬(v ∈ ↑e ∧ v ∈ ↑f)), reflects_decide := ⋯ }",
+      "value_typed": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (e f : (↑G.edgeSet : Type u_1)) =>\n  { decide := decide (e ≠ f) && decide (∀ (v : V), ¬(v ∈ (↑e : Sym2 V) ∧ v ∈ (↑f : Sym2 V))), reflects_decide := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "ConwayThrackle.instDecidableRelG13.eq_1",
+          "statement": "∀ (r : ℕ) (u v : ConwayThrackle.G13Vert r), ConwayThrackle.instDecidableRelG13 r u v = ConwayThrackle.instDecidableRelG13._aux_1 r u v"
+        }
+      ],
+      "kind": "instance",
+      "name": "ConwayThrackle.instDecidableRelG13",
+      "type": "(r : ℕ) → DecidableRel (ConwayThrackle.G13 r).Adj",
+      "value": "fun (r : ℕ) (u v : ConwayThrackle.G13Vert r) => ConwayThrackle.instDecidableRelG13._aux_1 r u v"
+    },
+    {
+      "kind": "instance",
+      "name": "ConwayThrackle.instFintypeG13Vert",
+      "type": "(r : ℕ) → Fintype (ConwayThrackle.G13Vert r)",
+      "value": "fun (r : ℕ) =>\n  Fintype.ofEquiv\n    (Fin r × Fin r × Fin 6 ⊕ Fin (r - 1) × Fin r × Fin 2 ⊕ Fin r × Fin (r - 1) ⊕ Fin (r - 1) × Fin (r - 1))\n    (ConwayThrackle.G13Vert.equivSum r).symm"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.sameParityCount",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] =>\n  {e : ↑G.edgeSet | ConwayThrackle.edgeDegSum G e % 2 = G.edgeFinset.card % 2}.card",
+      "value_typed": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] =>\n  {e : (↑G.edgeSet : Type u_1) | ConwayThrackle.edgeDegSum G e % 2 = G.edgeFinset.card % 2}.card"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.scoppettoB",
+      "type": "{V : Type u_1} →\n  [inst : Fintype V] →\n    [inst_1 : DecidableEq V] →\n      (G : SimpleGraph V) →\n        [inst_2 : DecidableRel G.Adj] → Matrix (V ⊕ ConwayThrackle.DisjointEdgePairSubtype G) (↑G.edgeSet) (ZMod 2)",
+      "type_typed": "{V : Type u_1} →\n  [inst : Fintype V] →\n    [inst_1 : DecidableEq V] →\n      (G : SimpleGraph V) →\n        [inst_2 : DecidableRel G.Adj] →\n          Matrix (V ⊕ ConwayThrackle.DisjointEdgePairSubtype G) (↑G.edgeSet : Type u_1) (ZMod 2)",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] =>\n  Matrix.of fun (r : V ⊕ ConwayThrackle.DisjointEdgePairSubtype G) (e : ↑G.edgeSet) =>\n    match r with\n    | Sum.inl v => ConwayThrackle.scoppettoBv G v e\n    | Sum.inr P => ConwayThrackle.scoppettoBc G P e",
+      "value_typed": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] =>\n  (Matrix.of :\n      (V ⊕ ConwayThrackle.DisjointEdgePairSubtype G → (↑G.edgeSet : Type u_1) → ZMod 2) →\n        Matrix (V ⊕ ConwayThrackle.DisjointEdgePairSubtype G) (↑G.edgeSet : Type u_1) (ZMod 2))\n    fun (r : V ⊕ ConwayThrackle.DisjointEdgePairSubtype G) (e : (↑G.edgeSet : Type u_1)) =>\n    match r with\n    | Sum.inl v => ConwayThrackle.scoppettoBv G v e\n    | Sum.inr P => ConwayThrackle.scoppettoBc G P e"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.scoppettoBc",
+      "type": "{V : Type u_1} →\n  [inst : Fintype V] →\n    [inst_1 : DecidableEq V] →\n      (G : SimpleGraph V) →\n        [inst_2 : DecidableRel G.Adj] → Matrix (ConwayThrackle.DisjointEdgePairSubtype G) (↑G.edgeSet) (ZMod 2)",
+      "type_typed": "{V : Type u_1} →\n  [inst : Fintype V] →\n    [inst_1 : DecidableEq V] →\n      (G : SimpleGraph V) →\n        [inst_2 : DecidableRel G.Adj] →\n          Matrix (ConwayThrackle.DisjointEdgePairSubtype G) (↑G.edgeSet : Type u_1) (ZMod 2)",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] =>\n  Matrix.of fun (P : ConwayThrackle.DisjointEdgePairSubtype G) (e : ↑G.edgeSet) => if ↑e ∈ ↑P then 1 else 0",
+      "value_typed": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] =>\n  (Matrix.of :\n      (ConwayThrackle.DisjointEdgePairSubtype G → (↑G.edgeSet : Type u_1) → ZMod 2) →\n        Matrix (ConwayThrackle.DisjointEdgePairSubtype G) (↑G.edgeSet : Type u_1) (ZMod 2))\n    fun (P : ConwayThrackle.DisjointEdgePairSubtype G) (e : (↑G.edgeSet : Type u_1)) =>\n    if (↑e : Sym2 V) ∈ (↑P : Finset (Sym2 V)) then 1 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.scoppettoBv",
+      "type": "{V : Type u_1} → [DecidableEq V] → (G : SimpleGraph V) → Matrix V (↑G.edgeSet) (ZMod 2)",
+      "type_typed": "{V : Type u_1} → [DecidableEq V] → (G : SimpleGraph V) → Matrix V (↑G.edgeSet : Type u_1) (ZMod 2)",
+      "value": "fun {V : Type u_1} [DecidableEq V] (G : SimpleGraph V) =>\n  Matrix.of fun (v : V) (e : ↑G.edgeSet) => if v ∈ ↑e then 1 else 0",
+      "value_typed": "fun {V : Type u_1} [DecidableEq V] (G : SimpleGraph V) =>\n  (Matrix.of : (V → (↑G.edgeSet : Type u_1) → ZMod 2) → Matrix V (↑G.edgeSet : Type u_1) (ZMod 2))\n    fun (v : V) (e : (↑G.edgeSet : Type u_1)) => if v ∈ (↑e : Sym2 V) then 1 else 0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ZMod 2"
+      ],
+      "kind": "def",
+      "name": "ConwayThrackle.scoppettoD",
+      "type": "{V : Type u_1} →\n  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Matrix (↑G.edgeSet) (↑G.edgeSet) (ZMod 2)",
+      "type_typed": "{V : Type u_1} →\n  [Fintype V] →\n    [DecidableEq V] →\n      (G : SimpleGraph V) → [DecidableRel G.Adj] → Matrix (↑G.edgeSet : Type u_1) (↑G.edgeSet : Type u_1) (ZMod 2)",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] =>\n  Matrix.diagonal fun (e : ↑G.edgeSet) => ↑G.edgeFinset.card + 1 - ↑(ConwayThrackle.edgeDegSum G e)",
+      "value_typed": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] =>\n  Matrix.diagonal fun (e : (↑G.edgeSet : Type u_1)) =>\n    (↑G.edgeFinset.card : ZMod 2) + 1 - (↑(ConwayThrackle.edgeDegSum G e) : ZMod 2)"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.scoppettoJ",
+      "type": "{V : Type u_1} → (G : SimpleGraph V) → Matrix (↑G.edgeSet) (↑G.edgeSet) (ZMod 2)",
+      "type_typed": "{V : Type u_1} → (G : SimpleGraph V) → Matrix (↑G.edgeSet : Type u_1) (↑G.edgeSet : Type u_1) (ZMod 2)",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) => Matrix.of fun (x x_1 : ↑G.edgeSet) => 1",
+      "value_typed": "fun {V : Type u_1} (G : SimpleGraph V) =>\n  (Matrix.of :\n      ((↑G.edgeSet : Type u_1) → (↑G.edgeSet : Type u_1) → ZMod 2) →\n        Matrix (↑G.edgeSet : Type u_1) (↑G.edgeSet : Type u_1) (ZMod 2))\n    fun (x x_1 : (↑G.edgeSet : Type u_1)) => 1"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.sixLoad",
+      "type": "{d : ℕ} → (Fin d → Bool) → ℕ",
+      "value": "fun {d : ℕ} (isSix : Fin d → Bool) => {i : Fin d | isSix i = true}.card"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.theta248",
+      "type": "SimpleGraph (Fin 13)",
+      "value": "SimpleGraph.fromRel fun (u v : Fin 13) => (↑u, ↑v) ∈ ConwayThrackle.theta248Edges",
+      "value_typed": "SimpleGraph.fromRel fun (u v : Fin 13) => ((↑u : ℕ), (↑v : ℕ)) ∈ ConwayThrackle.theta248Edges"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.theta248Edges",
+      "type": "List (ℕ × ℕ)",
+      "value": "[(0, 2), (2, 1), (0, 3), (3, 4), (4, 5), (5, 1), (0, 6), (6, 7), (7, 8), (8, 9), (9, 10), (10, 11), (11, 12), (12, 1)]"
+    },
+    {
+      "kind": "def",
+      "name": "ConwayThrackle.vertexEdgePairs",
+      "type": "{V : Type u_1} → [Fintype V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → V → Finset (Finset (Sym2 V))",
+      "value": "fun {V : Type u_1} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (v : V) =>\n  Finset.powersetCard 2 (G.incidenceFinset v)"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "ConwayThrackle.CellularFaceWalks.mk",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConwayThrackle.CellularFaceWalks.mk.inj",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConwayThrackle.CellularFaceWalks.mk.injEq",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConwayThrackle.CellularFaceWalks.rec",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConwayThrackle.G13Fam.adjB",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "ConwayThrackle.G13Fam.adjB",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ConwayThrackle.G13Vert.equivSum",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ConwayThrackle.G13Vert.la",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ConwayThrackle.G13Vert.la.inj",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ConwayThrackle.G13Vert.la.injEq",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ConwayThrackle.G13Vert.lc",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ConwayThrackle.G13Vert.lc.inj",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ConwayThrackle.G13Vert.lc.injEq",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ConwayThrackle.G13Vert.ld",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ConwayThrackle.G13Vert.ld.inj",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ConwayThrackle.G13Vert.ld.injEq",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ConwayThrackle.G13Vert.rec",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ConwayThrackle.G21Fam.BWAdj",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "ConwayThrackle.G21Fam.blown21",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "ConwayThrackle.G21Fam.instDecidableBWAdj",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "ConwayThrackle.G21Fam.instDecidableRelBlowWall",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "ConwayThrackle.IsCycleGraph",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConwayThrackle.PammerTheoremP.mk",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConwayThrackle.PammerTheoremP.rec",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConwayThrackle.cor_charge",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ConwayThrackle.cycNext",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "ConwayThrackle.cycPrev",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "ConwayThrackle.cycPrev",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ConwayThrackle.cycShift",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "ConwayThrackle.instDecidableEqG13Vert",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ConwayThrackle.instFintypeG13Vert",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ConwayThrackle.lem_loads",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ConwayThrackle.lem_loads3",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ConwayThrackle.lem_reduce",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ConwayThrackle.lem_reduce",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConwayThrackle.lem_wall",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "ConwayThrackle.prop_core",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConwayThrackle.prop_rank",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "ConwayThrackle.prop_rank",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ConwayThrackle.sameParityCount",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "ConwayThrackle.thm_c8",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ConwayThrackle.thm_c8",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConwayThrackle.thm_c8",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ConwayThrackle.thm_families",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ConwayThrackle.thm_families",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ConwayThrackle.thm_theta",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConwayThrackle.thm_theta",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "ConwayThrackle.G13Fam.adjB_irrefl",
+      "statement": "∀ {r : ℕ} (v : ConwayThrackle.G13Vert r), ConwayThrackle.G13Fam.adjB r v v = false",
+      "statement_sha256": "43bde59d355627ccfa6d81b275f6e36ac93378cc5a794bcfebc0bc56d26babea"
+    },
+    {
+      "name": "ConwayThrackle.G13Fam.adjB_symm",
+      "statement": "∀ {r : ℕ} (u v : ConwayThrackle.G13Vert r), ConwayThrackle.G13Fam.adjB r u v = ConwayThrackle.G13Fam.adjB r v u",
+      "statement_sha256": "be929cd913e6138b484d55d747e51e170b921fceabf5ba81295cc13fe5518389"
+    },
+    {
+      "name": "ConwayThrackle.G21Fam.BWAdj.irrefl'",
+      "statement": "∀ {bl : ℕ → ℕ → Bool} {x y k : ℕ}, ConwayThrackle.G21Fam.BWAdj bl x y k x y k → False",
+      "statement_sha256": "e6deaa14cd3124e85dadbd6cad595eeabdc26aa3832747f817ba88b150af5f50"
+    },
+    {
+      "name": "ConwayThrackle.G21Fam.BWAdj.symm'",
+      "statement": "∀ {bl : ℕ → ℕ → Bool} {x y k x' y' k' : ℕ}, ConwayThrackle.G21Fam.BWAdj bl x y k x' y' k' → ConwayThrackle.G21Fam.BWAdj bl x' y' k' x y k",
+      "statement_sha256": "1a0fe9418eb92f2efb443d87b5a5561a2c36029294cb21698df0498a57e8eb6c"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "ConwayThrackle.cor_charge",
+      "statement": "∀ (E : ConwayThrackle.LoadedEmbedding), ((∀ (f : E.Face), E.faceDeg f = 10 → E.sixEdges f ≤ 4) → (∀ (f : E.Face), 12 ≤ E.faceDeg f → E.sixEdges f ≤ E.faceDeg f - 4) → 16 * ↑E.m ≤ 21 * (↑E.n - ↑E.chi)) ∧ ((∀ (f : E.Face), E.faceDeg f = 10 → E.sixEdges f ≤ 3) → (∀ (f : E.Face), E.faceDeg f = 12 → E.sixEdges f ≤ 6) → (∀ (f : E.Face), 14 ≤ E.faceDeg f → E.sixEdges f ≤ E.faceDeg f - 4) → 10 * ↑E.m ≤ 13 * (↑E.n - ↑E.chi)) ∧ ((∀ (f : E.Face), E.faceDeg f = 10 → E.sixEdges f ≤ 2) → (∀ (f : E.Face), E.faceDeg f = 12 → E.sixEdges f ≤ 6) → (∀ (f : E.Face), 14 ≤ E.faceDeg f → E.sixEdges f ≤ E.faceDeg f - 6) → 7 * ↑E.m ≤ 9 * (↑E.n - ↑E.chi))",
+      "statement_sha256": "abd3a332dafe546fd23a6abdd5533c769ce79ac7df81e9be393d81f808555084",
+      "statement_typed": "∀ (E : ConwayThrackle.LoadedEmbedding), ((∀ (f : E.Face), E.faceDeg f = 10 → E.sixEdges f ≤ 4) → (∀ (f : E.Face), 12 ≤ E.faceDeg f → E.sixEdges f ≤ E.faceDeg f - 4) → 16 * (↑E.m : ℤ) ≤ 21 * ((↑E.n : ℤ) - (↑E.chi : ℤ))) ∧ ((∀ (f : E.Face), E.faceDeg f = 10 → E.sixEdges f ≤ 3) → (∀ (f : E.Face), E.faceDeg f = 12 → E.sixEdges f ≤ 6) → (∀ (f : E.Face), 14 ≤ E.faceDeg f → E.sixEdges f ≤ E.faceDeg f - 4) → 10 * (↑E.m : ℤ) ≤ 13 * ((↑E.n : ℤ) - (↑E.chi : ℤ))) ∧ ((∀ (f : E.Face), E.faceDeg f = 10 → E.sixEdges f ≤ 2) → (∀ (f : E.Face), E.faceDeg f = 12 → E.sixEdges f ≤ 6) → (∀ (f : E.Face), 14 ≤ E.faceDeg f → E.sixEdges f ≤ E.faceDeg f - 6) → 7 * (↑E.m : ℤ) ≤ 9 * ((↑E.n : ℤ) - (↑E.chi : ℤ)))"
+    },
+    {
+      "name": "ConwayThrackle.lem_bicyclic",
+      "statement": "∀ {W : Type u_1} [inst : Fintype W] [DecidableEq W] (K : SimpleGraph W) [inst_2 : DecidableRel K.Adj], K.Connected → Fintype.card W < K.edgeFinset.card → ConwayThrackle.BicyclicWitness K Finset.univ",
+      "statement_sha256": "e201617646dd62df6718099f1c487e6fc249cf405b88f4118e1c6dda1568fa21"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "ConwayThrackle.lem_charge",
+      "statement": "∀ (E : ConwayThrackle.LoadedEmbedding) (P T Q : ℕ), Q ≤ 6 * P + 6 * T → (∀ (f : E.Face), 10 ≤ E.faceDeg f → Q + T * E.sixEdges f ≤ P * E.faceDeg f) → (↑Q - 2 * ↑P) * ↑E.m ≤ ↑Q * (↑E.n - ↑E.chi)",
+      "statement_sha256": "8a65d92bb616f7f8bb0a8f80e016072346a1e4448ecad7fcdf2dd8cf66e2a2d7",
+      "statement_typed": "∀ (E : ConwayThrackle.LoadedEmbedding) (P T Q : ℕ), Q ≤ 6 * P + 6 * T → (∀ (f : E.Face), 10 ≤ E.faceDeg f → Q + T * E.sixEdges f ≤ P * E.faceDeg f) → ((↑Q : ℤ) - 2 * (↑P : ℤ)) * (↑E.m : ℤ) ≤ (↑Q : ℤ) * ((↑E.n : ℤ) - (↑E.chi : ℤ))"
+    },
+    {
+      "name": "ConwayThrackle.lem_loads",
+      "statement": "(∀ (isSix : Fin 10 → Bool), ConwayThrackle.NoUnitGap ⋯ isSix → ConwayThrackle.MaxRunLe ⋯ 2 isSix → ConwayThrackle.sixLoad isSix ≤ 4) ∧ (∀ (d : ℕ) (hd : 10 ≤ d) (isSix : Fin d → Bool), ConwayThrackle.NoUnitGap ⋯ isSix → ConwayThrackle.MaxRunLe ⋯ 6 isSix → ConwayThrackle.sixLoad isSix ≤ d - 4) ∧ (∀ (isSix : Fin 10 → Bool), ConwayThrackle.NoUnitGap ⋯ isSix → ConwayThrackle.MaxRunLe ⋯ 1 isSix → ConwayThrackle.sixLoad isSix ≤ 3) ∧ ∀ (isSix : Fin 12 → Bool), ConwayThrackle.NoUnitGap ⋯ isSix → ConwayThrackle.MaxRunLe ⋯ 3 isSix → ConwayThrackle.sixLoad isSix ≤ 6",
+      "statement_sha256": "ef8f23743c84347fec141edcf503e565865f48f60ef645b3b55644315cf2b22e"
+    },
+    {
+      "name": "ConwayThrackle.lem_loads3",
+      "statement": "(∀ (isSix : Fin 10 → Bool), ConwayThrackle.NoUnitGap ⋯ isSix → ConwayThrackle.NoDoubleGap ⋯ isSix → ConwayThrackle.MaxRunLe ⋯ 1 isSix → ConwayThrackle.sixLoad isSix ≤ 2) ∧ (∀ (isSix : Fin 12 → Bool), ConwayThrackle.NoUnitGap ⋯ isSix → ConwayThrackle.NoDoubleGap ⋯ isSix → ConwayThrackle.MaxRunLe ⋯ 3 isSix → ConwayThrackle.sixLoad isSix ≤ 6) ∧ ∀ (d : ℕ) (hd : 14 ≤ d) (isSix : Fin d → Bool), ConwayThrackle.NoUnitGap ⋯ isSix → ConwayThrackle.NoDoubleGap ⋯ isSix → ConwayThrackle.MaxRunLe ⋯ 6 isSix → ConwayThrackle.sixLoad isSix ≤ d - 6",
+      "statement_sha256": "7d9667605686b0e31529d22bd71c55c0f4e7849e38a5a20c94355b5b64e33a21"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "ConwayThrackle.lem_reduce",
+      "statement": "∀ (T : ConwayThrackle.ThrackleSetting), ConwayThrackle.SimonNoFourCycle T → ∀ (Mem : {V : Type} → SimpleGraph V → Prop), (∀ {V : Type} (G : SimpleGraph V), Mem G → T.Thrackleable G) → (∀ {V W : Type} {G : SimpleGraph V} {H : SimpleGraph W}, H.IsContained G → Mem G → Mem H) → ∀ (c : ℚ), 5 / 4 ≤ c → c ≤ 4 / 3 → (∀ {V : Type} [Finite V] (G : SimpleGraph V), Mem G → G.Connected → ConwayThrackle.MinDegreeTwo G → ¬ConwayThrackle.IsCycleGraph G → ↑(Nat.card ↑G.edgeSet) ≤ c * (↑(Nat.card V) - 1)) → ∀ {V : Type} [Finite V] (G : SimpleGraph V), Mem G → 5 ≤ Nat.card V → ↑(Nat.card ↑G.edgeSet) ≤ c * (↑(Nat.card V) - 1)",
+      "statement_sha256": "1286b0cf72030fb4b81d4f4350278e9ba0add183a7a15aa2f660857fe7b5f880",
+      "statement_typed": "∀ (T : ConwayThrackle.ThrackleSetting), ConwayThrackle.SimonNoFourCycle T → ∀ (Mem : {V : Type} → SimpleGraph V → Prop), (∀ {V : Type} (G : SimpleGraph V), Mem G → T.Thrackleable G) → (∀ {V W : Type} {G : SimpleGraph V} {H : SimpleGraph W}, H.IsContained G → Mem G → Mem H) → ∀ (c : ℚ), 5 / 4 ≤ c → c ≤ 4 / 3 → (∀ {V : Type} [Finite V] (G : SimpleGraph V), Mem G → G.Connected → ConwayThrackle.MinDegreeTwo G → ¬ConwayThrackle.IsCycleGraph G → (↑(Nat.card (↑G.edgeSet : Type)) : ℚ) ≤ c * ((↑(Nat.card V) : ℚ) - 1)) → ∀ {V : Type} [Finite V] (G : SimpleGraph V), Mem G → 5 ≤ Nat.card V → (↑(Nat.card (↑G.edgeSet : Type)) : ℚ) ≤ c * ((↑(Nat.card V) : ℚ) - 1)"
+    },
+    {
+      "name": "ConwayThrackle.lem_wall",
+      "statement": "∀ (r : ℕ), (∀ (k : ℕ), 3 ≤ k → (SimpleGraph.cycleGraph k).IsContained (ConwayThrackle.brickWall r) → k = 6 ∨ 10 ≤ k) ∧ ∀ (c : Fin 6 → ConwayThrackle.G21Fam.BWVert r fun (x x_1 : ℕ) => false), Function.Injective c → (∀ (s : Fin 6), (ConwayThrackle.brickWall r).Adj (c s) (c (ConwayThrackle.cycNext ⋯ s))) → ∃ (b : ℕ) (y : ℕ), b < 3 * r ∧ y < 2 * r ∧ ∀ (v : ConwayThrackle.G21Fam.BWVert r fun (x x_1 : ℕ) => false), v ∈ Set.range c ↔ ConwayThrackle.G21Fam.InBrick (2 * b + y % 2) y (ConwayThrackle.G21Fam.vx v) (ConwayThrackle.G21Fam.vy v)",
+      "statement_sha256": "35019697d7ae6d42f80f7a3581ae3fc4c72eb7e2bc341ee9aa6663de69862662"
+    },
+    {
+      "name": "ConwayThrackle.lem_words",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {E : ConwayThrackle.CellularFaceWalks G}, ConwayThrackle.SimonLemmaS E → ConwayThrackle.TwelveVertexProperty G → ∀ (f : E.Face), 10 ≤ E.deg f → ((∀ (i : Fin (E.deg f)), E.word f i = true → E.word f (ConwayThrackle.cycNext ⋯ i) = true → E.across ⟨f, i⟩ = E.across ⟨f, ConwayThrackle.cycNext ⋯ i⟩) ∧ ConwayThrackle.MaxRunLe ⋯ 6 (E.word f)) ∧ ConwayThrackle.NoUnitGap ⋯ (E.word f) ∧ (E.deg f = 10 → ConwayThrackle.MaxRunLe ⋯ 2 (E.word f)) ∧ (ConwayThrackle.theta248.Free G → (E.deg f = 10 → ConwayThrackle.MaxRunLe ⋯ 1 (E.word f)) ∧ (E.deg f = 12 → ConwayThrackle.MaxRunLe ⋯ 3 (E.word f))) ∧ (ConwayThrackle.dumbbell662.Free G → ConwayThrackle.NoDoubleGap ⋯ (E.word f))",
+      "statement_sha256": "72a41bfcfee0fde61a4bd1931fb005661c36c70f88dff6a4db5a19ba82b8b27e"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "ConwayThrackle.prop_core",
+      "statement": "∀ {V : Type u_1} [Finite V] {G : SimpleGraph V} (E : ConwayThrackle.CellularFaceWalks G), ConwayThrackle.SimonLemmaS E → ConwayThrackle.TwelveVertexProperty G → (SimpleGraph.cycleGraph 8).Free G → 16 * ↑(Nat.card ↑G.edgeSet) ≤ 21 * (↑(Nat.card V) - ↑E.chi) ∧ (ConwayThrackle.theta248.Free G → 10 * ↑(Nat.card ↑G.edgeSet) ≤ 13 * (↑(Nat.card V) - ↑E.chi)) ∧ (ConwayThrackle.theta248.Free G → ConwayThrackle.dumbbell662.Free G → 7 * ↑(Nat.card ↑G.edgeSet) ≤ 9 * (↑(Nat.card V) - ↑E.chi))",
+      "statement_sha256": "5892b8f64489db6cfaa950123e9af8d2e4133295a67600983bcbd5e954c3f21f",
+      "statement_typed": "∀ {V : Type u_1} [Finite V] {G : SimpleGraph V} (E : ConwayThrackle.CellularFaceWalks G), ConwayThrackle.SimonLemmaS E → ConwayThrackle.TwelveVertexProperty G → (SimpleGraph.cycleGraph 8).Free G → 16 * (↑(Nat.card (↑G.edgeSet : Type u_1)) : ℤ) ≤ 21 * ((↑(Nat.card V) : ℤ) - (↑E.chi : ℤ)) ∧ (ConwayThrackle.theta248.Free G → 10 * (↑(Nat.card (↑G.edgeSet : Type u_1)) : ℤ) ≤ 13 * ((↑(Nat.card V) : ℤ) - (↑E.chi : ℤ))) ∧ (ConwayThrackle.theta248.Free G → ConwayThrackle.dumbbell662.Free G → 7 * (↑(Nat.card (↑G.edgeSet : Type u_1)) : ℤ) ≤ 9 * ((↑(Nat.card V) : ℤ) - (↑E.chi : ℤ)))"
+    },
+    {
+      "name": "ConwayThrackle.prop_f2",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj], (ConwayThrackle.scoppettoB G).transpose * ConwayThrackle.scoppettoB G = ConwayThrackle.scoppettoJ G - 1 + ConwayThrackle.scoppettoD G ∧ (ConwayThrackle.scoppettoJ G - 1 + ConwayThrackle.scoppettoD G).rank ≤ (ConwayThrackle.scoppettoB G).rank",
+      "statement_sha256": "b73d5c400099543d8d6043d51136781fab1366c3ce49c791339d5cbd0bdb9eb0"
+    },
+    {
+      "name": "ConwayThrackle.prop_rank",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj], 1 ≤ G.edgeFinset.card → ((ConwayThrackle.scoppettoJ G - 1 + ConwayThrackle.scoppettoD G).rank = if 1 ≤ ConwayThrackle.sameParityCount G then G.edgeFinset.card - ConwayThrackle.sameParityCount G + 1 else if G.edgeFinset.card % 2 = 1 then G.edgeFinset.card - 1 else G.edgeFinset.card) ∧ (ConwayThrackle.scoppettoB G).rank = G.edgeFinset.card - Fintype.card (ConwayThrackle.disjointEdgeGraph G).ConnectedComponent + (ConwayThrackle.componentIncidence G).rank ∧ ((ConwayThrackle.disjointEdgeGraph G).Connected → (ConwayThrackle.scoppettoB G).rank = if ∃ (v : V), Odd (G.degree v) then G.edgeFinset.card else G.edgeFinset.card - 1)",
+      "statement_sha256": "1b80bcf8a630d64f43adc6bf83c988a50d588e5425c3224e5d8d65d287290818"
+    },
+    {
+      "name": "ConwayThrackle.thm_c8",
+      "statement": "∀ (T : ConwayThrackle.ThrackleSetting), ConwayThrackle.PammerTheoremP T → ConwayThrackle.SimonNoFourCycle T → ConwayThrackle.SimonEmbedding T → ∀ {V : Type} [Finite V] (G : SimpleGraph V), T.Thrackleable G → 5 ≤ Nat.card V → (SimpleGraph.cycleGraph 8).Free G → 16 * Nat.card ↑G.edgeSet ≤ 21 * (Nat.card V - 1) ∧ Nat.card ↑G.edgeSet ≤ 21 * (Nat.card V - 1) / 16",
+      "statement_sha256": "d6f9eec347d96c3495e1f7db8ea0337f3589373c38ffce5589372ae375e309e1",
+      "statement_typed": "∀ (T : ConwayThrackle.ThrackleSetting), ConwayThrackle.PammerTheoremP T → ConwayThrackle.SimonNoFourCycle T → ConwayThrackle.SimonEmbedding T → ∀ {V : Type} [Finite V] (G : SimpleGraph V), T.Thrackleable G → 5 ≤ Nat.card V → (SimpleGraph.cycleGraph 8).Free G → 16 * Nat.card (↑G.edgeSet : Type) ≤ 21 * (Nat.card V - 1) ∧ Nat.card (↑G.edgeSet : Type) ≤ 21 * (Nat.card V - 1) / 16"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ConwayThrackle.thm_families",
+      "statement": "(∀ (r : ℕ), 1 ≤ r → (ConwayThrackle.G21 r).Connected ∧ (ConwayThrackle.G21 r).IsBipartite ∧ ConwayThrackle.IsStraightLinePlanar (ConwayThrackle.G21 r) ∧ ConwayThrackle.MinDegreeTwo (ConwayThrackle.G21 r) ∧ Fintype.card (ConwayThrackle.G21Vert r) = 32 * r ^ 2 + 25 * r ∧ (ConwayThrackle.G21 r).edgeFinset.card = 42 * r ^ 2 + 28 * r - 1 ∧ (SimpleGraph.cycleGraph 4).Free (ConwayThrackle.G21 r) ∧ (SimpleGraph.cycleGraph 8).Free (ConwayThrackle.G21 r) ∧ ConwayThrackle.TwelveVertexProperty (ConwayThrackle.G21 r)) ∧ (∀ (r : ℕ), 2 ≤ r → (ConwayThrackle.G13 r).Connected ∧ (ConwayThrackle.G13 r).IsBipartite ∧ ConwayThrackle.IsStraightLinePlanar (ConwayThrackle.G13 r) ∧ ConwayThrackle.MinDegreeTwo (ConwayThrackle.G13 r) ∧ Fintype.card (ConwayThrackle.G13Vert r) = 10 * r ^ 2 - 5 * r + 1 ∧ (ConwayThrackle.G13 r).edgeFinset.card = 13 * r ^ 2 - 9 * r + 2 ∧ (SimpleGraph.cycleGraph 4).Free (ConwayThrackle.G13 r) ∧ (SimpleGraph.cycleGraph 8).Free (ConwayThrackle.G13 r) ∧ ConwayThrackle.theta248.Free (ConwayThrackle.G13 r) ∧ ConwayThrackle.TwelveVertexProperty (ConwayThrackle.G13 r)) ∧ Filter.Tendsto (fun (r : ℕ) => ↑(42 * r ^ 2 + 28 * r - 1) / ↑(32 * r ^ 2 + 25 * r)) Filter.atTop (nhds (21 / 16)) ∧ Filter.Tendsto (fun (r : ℕ) => ↑(13 * r ^ 2 - 9 * r + 2) / ↑(10 * r ^ 2 - 5 * r + 1)) Filter.atTop (nhds (13 / 10))",
+      "statement_sha256": "ea4c5674018c567a7ee3ab3d23b62566c0060832f9da3ef9cbc71b9596ea6d3f",
+      "statement_typed": "(∀ (r : ℕ), 1 ≤ r → (ConwayThrackle.G21 r).Connected ∧ (ConwayThrackle.G21 r).IsBipartite ∧ ConwayThrackle.IsStraightLinePlanar (ConwayThrackle.G21 r) ∧ ConwayThrackle.MinDegreeTwo (ConwayThrackle.G21 r) ∧ Fintype.card (ConwayThrackle.G21Vert r) = 32 * r ^ 2 + 25 * r ∧ (ConwayThrackle.G21 r).edgeFinset.card = 42 * r ^ 2 + 28 * r - 1 ∧ (SimpleGraph.cycleGraph 4).Free (ConwayThrackle.G21 r) ∧ (SimpleGraph.cycleGraph 8).Free (ConwayThrackle.G21 r) ∧ ConwayThrackle.TwelveVertexProperty (ConwayThrackle.G21 r)) ∧ (∀ (r : ℕ), 2 ≤ r → (ConwayThrackle.G13 r).Connected ∧ (ConwayThrackle.G13 r).IsBipartite ∧ ConwayThrackle.IsStraightLinePlanar (ConwayThrackle.G13 r) ∧ ConwayThrackle.MinDegreeTwo (ConwayThrackle.G13 r) ∧ Fintype.card (ConwayThrackle.G13Vert r) = 10 * r ^ 2 - 5 * r + 1 ∧ (ConwayThrackle.G13 r).edgeFinset.card = 13 * r ^ 2 - 9 * r + 2 ∧ (SimpleGraph.cycleGraph 4).Free (ConwayThrackle.G13 r) ∧ (SimpleGraph.cycleGraph 8).Free (ConwayThrackle.G13 r) ∧ ConwayThrackle.theta248.Free (ConwayThrackle.G13 r) ∧ ConwayThrackle.TwelveVertexProperty (ConwayThrackle.G13 r)) ∧ Filter.Tendsto (fun (r : ℕ) => (↑(42 * r ^ 2 + 28 * r - 1) : ℝ) / (↑(32 * r ^ 2 + 25 * r) : ℝ)) Filter.atTop (nhds (21 / 16)) ∧ Filter.Tendsto (fun (r : ℕ) => (↑(13 * r ^ 2 - 9 * r + 2) : ℝ) / (↑(10 * r ^ 2 - 5 * r + 1) : ℝ)) Filter.atTop (nhds (13 / 10))"
+    },
+    {
+      "name": "ConwayThrackle.thm_theta",
+      "statement": "∀ (T : ConwayThrackle.ThrackleSetting), ConwayThrackle.PammerTheoremP T → ConwayThrackle.SimonNoFourCycle T → ConwayThrackle.SimonEmbedding T → ∀ {V : Type} [Finite V] (G : SimpleGraph V), T.Thrackleable G → 5 ≤ Nat.card V → (SimpleGraph.cycleGraph 8).Free G → ConwayThrackle.theta248.Free G → 10 * Nat.card ↑G.edgeSet ≤ 13 * (Nat.card V - 1) ∧ (ConwayThrackle.dumbbell662.Free G → 7 * Nat.card ↑G.edgeSet ≤ 9 * (Nat.card V - 1))",
+      "statement_sha256": "8368bb69e99ba0044c2d406153264d6914880a4c07af43cb48929a4c569b1716",
+      "statement_typed": "∀ (T : ConwayThrackle.ThrackleSetting), ConwayThrackle.PammerTheoremP T → ConwayThrackle.SimonNoFourCycle T → ConwayThrackle.SimonEmbedding T → ∀ {V : Type} [Finite V] (G : SimpleGraph V), T.Thrackleable G → 5 ≤ Nat.card V → (SimpleGraph.cycleGraph 8).Free G → ConwayThrackle.theta248.Free G → 10 * Nat.card (↑G.edgeSet : Type) ≤ 13 * (Nat.card V - 1) ∧ (ConwayThrackle.dumbbell662.Free G → 7 * Nat.card (↑G.edgeSet : Type) ≤ 9 * (Nat.card V - 1))"
+    }
+  ]
+}

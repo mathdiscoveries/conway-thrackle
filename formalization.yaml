@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "An Edge Bound of 21/16 for Thrackles Without 8-Cycles, Bounds Under Further Excluded Subgraphs, and Limits of the Local Method"
+  description: "Conway's thrackle conjecture (1969) asks whether every thrackleable graph on n vertices has at most n edges. Under the cited local embedding hypotheses of Pammer (2014), Lovasz-Pach-Szegedy (1997), Cairns-Nikolayevsky (2009), and Simon (2026), every thrackleable graph on n >= 5 vertices with no 8-cycle satisfies 16m <= 21(n - 1). Excluding theta(2,4,8) sharpens this to 10m <= 13(n - 1), and further excluding DB(6,6,2) gives 7m <= 9(n - 1). Two explicit infinite families of connected bipartite straight-line plane graphs G_21(r) and G_13(r) satisfy the combinatorial discharging hypotheses (minimum degree >= 2, C_4- and C_8-free, twelve-vertex property; G_13(r) also theta(2,4,8)-free) with m/n -> 21/16 and 13/10 (neither family is claimed to be thrackleable), showing that the local method cannot lower those constants. Unconditionally for every finite simple graph, Scoppetto's matrix over F_2 satisfies B^T B = J - I + D, with exact closed-form ranks for J - I + D and B. All 14 compared theorems are proved in pure-kernel Lean 4 + Mathlib (zero sorry, zero native_decide, standard axioms only). Companion paper and verification archive: https://mathdiscoveries.org/results/conway-thrackle"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C10", "05C35", "05C62", "05C50", "68V20"]
+
+sources:
+  - title: "An Edge Bound of 21/16 for Thrackles Without 8-Cycles, Bounds Under Further Excluded Subgraphs, and Limits of the Local Method"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/conway-thrackle"
+    type: paper
+    location: "https://mathdiscoveries.org/results/conway-thrackle"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "Lean 4 + Mathlib formalization (zero sorry, zero native_decide, standard axioms only). Theorems thm_c8, thm_theta, lem_words, prop_core, and lem_reduce are parameterized over cited literature interfaces (PammerTheoremP, SimonNoFourCycle, SimonLemmaS, SimonEmbedding); all other theorems are unconditional."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems for mathematical discovery and Lean 4 formalization."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated review)"
+  notes: "Checked via ConwayThrackle/Verify.lean (zero sorry, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "ConwayThrackle"
+  theorems:
+    - name: "prop_f2"
+      informal: "**Proposition `prop:f2`**: for every finite simple graph `G`, Scoppetto's matrix over `F_2` satisfies `B^T B = J - I + D`, hence `rank (J - I + D) <= rank B`."
+    - name: "prop_rank"
+      informal: "**Proposition `prop:rank`**: for every finite simple graph `G` with `m >= 1` edges, exact closed-form `F_2`-ranks of `J - I + D` (via `p`, the count of edges with `d(u) + d(v) = m mod 2`) and `B` (via connected components of the disjoint-edge graph `Lbar(G)`)."
+    - name: "lem_loads"
+      informal: "**Lemma `lem:loads`**: cyclic binary word load bounds under gaps at least `2` (`h <= 4` for `d = 10`, runs `<= 2`; `h <= d - 4` for `d >= 10`, runs `<= 6`; `h <= 3` for `d = 10`, runs `<= 1`; `h <= 6` for `d = 12`, runs `<= 3`)."
+    - name: "lem_loads3"
+      informal: "**Lemma `lem:loads3`**: cyclic binary word load bounds under gaps at least `3` (`h <= 2` for `d = 10`, runs `<= 1`; `h <= 6` for `d = 12`, runs `<= 3`; `h <= d - 6` for `d >= 14`, runs `<= 6`)."
+    - name: "lem_charge"
+      informal: "**Lemma `lem:charge`**: integer face-charge discharging inequality `(Q - 2P)m <= Q(n - chi)` for a `LoadedEmbedding` without octagons when `Q <= 6P + 6T` and `Q + T h(F) <= P d(F)` for all `d(F) >= 10`."
+    - name: "cor_charge"
+      informal: "**Corollary `cor:charge`**: the three discharging instances `16m <= 21(n - chi)`, `10m <= 13(n - chi)`, and `7m <= 9(n - chi)` from the load bounds of `lem_loads` and `lem_loads3`."
+    - name: "lem_words"
+      informal: "**Lemma `lem:words`**: facial-word run and gap bounds (i)–(v) for faces of degree `d >= 10` in a cellular embedding satisfying the cited `SimonLemmaS` and `TwelveVertexProperty`."
+    - name: "prop_core"
+      informal: "**Proposition `prop:core`**: discharging bounds `16m <= 21(n - chi)`, `10m <= 13(n - chi)` (without `theta(2,4,8)`), and `7m <= 9(n - chi)` (without `theta(2,4,8)` and `DB(6,6,2)`) for a `C_8`-free cellular embedding satisfying `SimonLemmaS` and `TwelveVertexProperty`."
+    - name: "lem_reduce"
+      informal: "**Lemma `lem:reduce`**: subgraph-closed reduction from connected non-cycle `MinDegreeTwo` graphs to all graphs with `n >= 5` vertices for `5/4 <= c <= 4/3` under `SimonNoFourCycle`."
+    - name: "thm_c8"
+      informal: "**Theorem `thm:c8`**: every `C_8`-free thrackleable graph on `n >= 5` vertices satisfies `16m <= 21(n - 1)` (equivalently `m <= floor(21(n - 1)/16)`), parameterized over `PammerTheoremP`, `SimonNoFourCycle`, and `SimonEmbedding`."
+    - name: "thm_theta"
+      informal: "**Theorem `thm:theta`**: every `{C_8, theta(2,4,8)}`-free thrackleable graph on `n >= 5` vertices satisfies `10m <= 13(n - 1)`, and if also `DB(6,6,2)`-free then `7m <= 9(n - 1)`, parameterized over `PammerTheoremP`, `SimonNoFourCycle`, and `SimonEmbedding`."
+    - name: "lem_bicyclic"
+      informal: "**Lemma `lem:bicyclic`**: every connected finite graph `K` with `|V(K)| < |E(K)|` contains a theta graph, figure-eight, or dumbbell subgraph inside `V(K)`."
+    - name: "lem_wall"
+      informal: "**Lemma `lem:wall`**: every cycle of the brick wall `W_r` has length `6` or at least `10`, and its `6`-cycles are precisely its bricks."
+    - name: "thm_families"
+      informal: "**Theorem `thm:families`**: for every `r >= 1` (`G_21(r)`) and `r >= 2` (`G_13(r)`), both families are connected bipartite straight-line plane graphs of minimum degree at least `2` with exact counts `n, m`, forbidden cycles/subgraphs, `TwelveVertexProperty`, and limits `m/n -> 21/16` and `13/10`."

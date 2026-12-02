@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ConwayThrackle.prop_f2",
+    "ConwayThrackle.prop_rank",
+    "ConwayThrackle.lem_loads",
+    "ConwayThrackle.lem_loads3",
+    "ConwayThrackle.lem_charge",
+    "ConwayThrackle.cor_charge",
+    "ConwayThrackle.lem_words",
+    "ConwayThrackle.prop_core",
+    "ConwayThrackle.lem_reduce",
+    "ConwayThrackle.thm_c8",
+    "ConwayThrackle.thm_theta",
+    "ConwayThrackle.lem_bicyclic",
+    "ConwayThrackle.lem_wall",
+    "ConwayThrackle.thm_families"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

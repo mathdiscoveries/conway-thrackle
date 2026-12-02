@@ -1,0 +1,1521 @@
+@ConwayThrackle.sym2_eq_of_mem_of_ne : ∀ {V : Type u_1} {u v : V} {e : Sym2 V}, u ≠ v → u ∈ e → v ∈ e → e = s(u, v)
+@ConwayThrackle.edgePairs : {V : Type u_1} →
+  [Fintype V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Finset (Finset (Sym2 V))
+@ConwayThrackle.card_edgePairs : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+  (ConwayThrackle.edgePairs G).card = G.edgeFinset.card.choose 2
+@ConwayThrackle.vertexEdgePairs : {V : Type u_1} →
+  [Fintype V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → V → Finset (Finset (Sym2 V))
+@ConwayThrackle.card_vertexEdgePairs : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V)
+  [inst_1 : DecidableRel G.Adj] (v : V), (ConwayThrackle.vertexEdgePairs G v).card = (G.degree v).choose 2
+@ConwayThrackle.vertexEdgePairs_subset_edgePairs : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V)
+  [inst_1 : DecidableRel G.Adj] (v : V), ConwayThrackle.vertexEdgePairs G v ⊆ ConwayThrackle.edgePairs G
+@ConwayThrackle.disjoint_vertexEdgePairs : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V)
+  [inst_2 : DecidableRel G.Adj] {u v : V},
+  u ≠ v → Disjoint (ConwayThrackle.vertexEdgePairs G u) (ConwayThrackle.vertexEdgePairs G v)
+@ConwayThrackle.adjacentEdgePairs : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Finset (Finset (Sym2 V))
+@ConwayThrackle.adjacentEdgePairs_subset_edgePairs : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj], ConwayThrackle.adjacentEdgePairs G ⊆ ConwayThrackle.edgePairs G
+@ConwayThrackle.mem_adjacentEdgePairs_iff : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] {P : Finset (Sym2 V)},
+  P ∈ ConwayThrackle.adjacentEdgePairs G ↔ P ∈ ConwayThrackle.edgePairs G ∧ ∃ v, ∀ e ∈ P, v ∈ e
+@ConwayThrackle.card_adjacentEdgePairs : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],
+  (ConwayThrackle.adjacentEdgePairs G).card = ∑ v, (G.degree v).choose 2
+@ConwayThrackle.disjointEdgePairs : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Finset (Finset (Sym2 V))
+@ConwayThrackle.mem_disjointEdgePairs_iff : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] {P : Finset (Sym2 V)},
+  P ∈ ConwayThrackle.disjointEdgePairs G ↔ P ∈ ConwayThrackle.edgePairs G ∧ ∀ (v : V), ¬∀ e ∈ P, v ∈ e
+@ConwayThrackle.pair_mem_disjointEdgePairs_iff : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] {e f : Sym2 V},
+  e ∈ G.edgeFinset →
+    f ∈ G.edgeFinset → ({e, f} ∈ ConwayThrackle.disjointEdgePairs G ↔ e ≠ f ∧ ∀ (v : V), ¬(v ∈ e ∧ v ∈ f))
+@ConwayThrackle.thrackleCrossings : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ
+@ConwayThrackle.thrackleCrossings_add_sum_choose_two : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],
+  ConwayThrackle.thrackleCrossings G + ∑ v, (G.degree v).choose 2 = G.edgeFinset.card.choose 2
+@ConwayThrackle.sum_choose_two_le_choose_two_edges : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj], ∑ v, (G.degree v).choose 2 ≤ G.edgeFinset.card.choose 2
+@ConwayThrackle.thrackleCrossings_eq : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V)
+  [inst_2 : DecidableRel G.Adj],
+  ConwayThrackle.thrackleCrossings G = G.edgeFinset.card.choose 2 - ∑ v, (G.degree v).choose 2
+@ConwayThrackle.thrackleCrossings_zint : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],
+  ↑(ConwayThrackle.thrackleCrossings G) = ↑(G.edgeFinset.card.choose 2) - ∑ v, ↑((G.degree v).choose 2)
+@ConwayThrackle.disjointEdgesOf : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Sym2 V → Finset (Sym2 V)
+@ConwayThrackle.incidenceFinset_inter_eq_singleton : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] {u v : V},
+  G.Adj u v → G.incidenceFinset u ∩ G.incidenceFinset v = {s(u, v)}
+@ConwayThrackle.card_incidenceFinset_union : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] {u v : V},
+  G.Adj u v → (G.incidenceFinset u ∪ G.incidenceFinset v).card + 1 = G.degree u + G.degree v
+@ConwayThrackle.degree_add_degree_le_edges_succ : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] {u v : V},
+  G.Adj u v → G.degree u + G.degree v ≤ G.edgeFinset.card + 1
+@ConwayThrackle.disjointEdgesOf_eq_sdiff_union : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] {u v : V},
+  G.Adj u v → ConwayThrackle.disjointEdgesOf G s(u, v) = G.edgeFinset \ (G.incidenceFinset u ∪ G.incidenceFinset v)
+@ConwayThrackle.card_disjointEdgesOf_add_degrees : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] {u v : V},
+  G.Adj u v → (ConwayThrackle.disjointEdgesOf G s(u, v)).card + G.degree u + G.degree v = G.edgeFinset.card + 1
+@ConwayThrackle.card_disjointEdgesOf : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V)
+  [inst_2 : DecidableRel G.Adj] {u v : V},
+  G.Adj u v → (ConwayThrackle.disjointEdgesOf G s(u, v)).card = G.edgeFinset.card + 1 - (G.degree u + G.degree v)
+ConwayThrackle.CellularEmbedding : Type 1
+ConwayThrackle.CellularEmbedding.chi_pos : ∀ (E : ConwayThrackle.CellularEmbedding), 1 ≤ E.chi
+ConwayThrackle.CellularEmbedding.chi_le_two : ∀ (E : ConwayThrackle.CellularEmbedding), E.chi ≤ 2
+ConwayThrackle.CellularEmbedding.edge_bound_of_scaled_charge : ∀ (E : ConwayThrackle.CellularEmbedding) {P Q : ℕ},
+  1 ≤ E.n → 2 * P < Q → Q * Fintype.card E.Face ≤ 2 * P * E.m → (Q - 2 * P) * E.m ≤ Q * (E.n - 1)
+ConwayThrackle.CellularEmbedding.planar_edge_bound_of_scaled_charge : ∀ (E : ConwayThrackle.CellularEmbedding)
+  {P Q : ℕ}, E.chi = 2 → 2 ≤ E.n → 2 * P < Q → Q * Fintype.card E.Face ≤ 2 * P * E.m → (Q - 2 * P) * E.m ≤ Q * (E.n - 2)
+ConwayThrackle.CellularEmbedding.edge_bound_rat : ∀ (E : ConwayThrackle.CellularEmbedding) {dBar : ℚ},
+  2 < dBar → dBar * ↑(Fintype.card E.Face) ≤ 2 * ↑E.m → ↑E.m ≤ dBar / (dBar - 2) * (↑E.n - 1)
+ConwayThrackle.CellularEmbedding.cairns_nikolayevsky_bound : ∀ (E : ConwayThrackle.CellularEmbedding),
+  1 ≤ E.n → 2 * E.m ≤ 3 * (E.n - 1)
+ConwayThrackle.cellularC6 : ConwayThrackle.CellularEmbedding
+ConwayThrackle.cellularC5RP2 : ConwayThrackle.CellularEmbedding
+ConwayThrackle.edgeListAdjBool : (n : ℕ) → List (ℕ × ℕ) → Fin n → Fin n → Bool
+ConwayThrackle.nat_beq_comm : ∀ (a b : ℕ), a.beq b = b.beq a
+ConwayThrackle.edgeListAdjBool_symm : ∀ (n : ℕ) (edges : List (ℕ × ℕ)) (u v : Fin n),
+  ConwayThrackle.edgeListAdjBool n edges u v = ConwayThrackle.edgeListAdjBool n edges v u
+ConwayThrackle.edgeListAdjBool_irrefl : ∀ (n : ℕ) (edges : List (ℕ × ℕ)) (u : Fin n),
+  ConwayThrackle.edgeListAdjBool n edges u u = false
+ConwayThrackle.graphOfEdgeList : (n : ℕ) → List (ℕ × ℕ) → SimpleGraph (Fin n)
+ConwayThrackle.instDecidableRelGraphOfEdgeList : (n : ℕ) →
+  (edges : List (ℕ × ℕ)) → DecidableRel (ConwayThrackle.graphOfEdgeList n edges).Adj
+ConwayThrackle.twinDart : ℕ → ℕ
+ConwayThrackle.halfDart : ℕ → ℕ
+ConwayThrackle.isOddNat : ℕ → Bool
+ConwayThrackle.natLtBool : ℕ → ℕ → Bool
+ConwayThrackle.natListGet : List ℕ → ℕ → ℕ
+ConwayThrackle.pairListGet : List (ℕ × ℕ) → ℕ → ℕ × ℕ
+ConwayThrackle.natMemList : ℕ → List ℕ → Bool
+ConwayThrackle.PlanarizedDCEL : Type
+ConwayThrackle.isCycleMin : List ℕ → ℕ → ℕ → ℕ → Bool
+ConwayThrackle.countFaceOrbits : List ℕ → ℕ → ℕ
+ConwayThrackle.boolListGet : List Bool → ℕ → Bool
+ConwayThrackle.boolListSetTrue : List Bool → ℕ → List Bool
+ConwayThrackle.expandVisPairs : List ℕ → List Bool → List Bool
+ConwayThrackle.allBoolTrue : List Bool → Bool
+ConwayThrackle.reachVisLoop : ℕ → List ℕ → List Bool → Bool
+ConwayThrackle.segConnectedFromZero : ℕ → List ℕ → Bool
+ConwayThrackle.walkEdgeChain : ℕ → List ℕ → List ℕ → List ℕ → ℕ → ℕ → ℕ → ℕ → List ℕ → List ℕ → Option ℕ
+ConwayThrackle.checkEdgeChain : ℕ → ℕ → List ℕ → List ℕ → List ℕ → ℕ → ℕ → ℕ → Bool
+ConwayThrackle.checkCrossingVertex : ℕ → List ℕ → List ℕ → List ℕ → ℕ → Option (ℕ × ℕ)
+ConwayThrackle.collectCrossingPairsAux : ℕ → ℕ → List ℕ → List ℕ → List ℕ → ℕ → Option (List (ℕ × ℕ))
+ConwayThrackle.edgesShareEndpointBool : ℕ × ℕ → ℕ × ℕ → Bool
+ConwayThrackle.countPairOcc : ℕ → ℕ → List (ℕ × ℕ) → ℕ
+ConwayThrackle.countTriplePairs : ℕ → List (ℕ × ℕ) → ℕ
+ConwayThrackle.noLoopSegments : List ℕ → Bool
+ConwayThrackle.checkSphericalDCEL : ℕ → List (ℕ × ℕ) → ConwayThrackle.PlanarizedDCEL → Bool → ℕ → ℕ → ℕ → ℕ → Bool
+@ConwayThrackle.natMemList_eq_true_iff : ∀ {x : ℕ} {l : List ℕ}, ConwayThrackle.natMemList x l = true ↔ x ∈ l
+ConwayThrackle.ValidSphericalDCEL : ℕ → List (ℕ × ℕ) → ConwayThrackle.PlanarizedDCEL → Bool → ℕ → ℕ → ℕ → ℕ → Prop
+@ConwayThrackle.validSphericalDCEL_of_check : ∀ {n : ℕ} {edges : List (ℕ × ℕ)} {W : ConwayThrackle.PlanarizedDCEL}
+  {thrackleOnly : Bool} {vX eX fX expTriples : ℕ},
+  ConwayThrackle.checkSphericalDCEL n edges W thrackleOnly vX eX fX expTriples = true →
+    ConwayThrackle.ValidSphericalDCEL n edges W thrackleOnly vX eX fX expTriples
+ConwayThrackle.c3Edges : List (ℕ × ℕ)
+ConwayThrackle.c3Graph : SimpleGraph (Fin 3)
+ConwayThrackle.card_edges_c3Graph : ConwayThrackle.c3Graph.edgeFinset.card = 3
+ConwayThrackle.crossings_c3Graph : ConwayThrackle.thrackleCrossings ConwayThrackle.c3Graph = 0
+ConwayThrackle.c3DCEL : ConwayThrackle.PlanarizedDCEL
+ConwayThrackle.check_c3DCEL : ConwayThrackle.checkSphericalDCEL 3 ConwayThrackle.c3Edges ConwayThrackle.c3DCEL true 3 3
+    2 0 =
+  true
+ConwayThrackle.c3_is_thrackle : ConwayThrackle.ValidSphericalDCEL 3 ConwayThrackle.c3Edges ConwayThrackle.c3DCEL true 3
+  3 2 0
+ConwayThrackle.c5Edges : List (ℕ × ℕ)
+ConwayThrackle.c5Graph : SimpleGraph (Fin 5)
+ConwayThrackle.card_edges_c5Graph : ConwayThrackle.c5Graph.edgeFinset.card = 5
+ConwayThrackle.crossings_c5Graph : ConwayThrackle.thrackleCrossings ConwayThrackle.c5Graph = 5
+ConwayThrackle.c5DCEL : ConwayThrackle.PlanarizedDCEL
+ConwayThrackle.check_c5DCEL : ConwayThrackle.checkSphericalDCEL 5 ConwayThrackle.c5Edges ConwayThrackle.c5DCEL true 10
+    15 7 0 =
+  true
+ConwayThrackle.c5_is_thrackle : ConwayThrackle.ValidSphericalDCEL 5 ConwayThrackle.c5Edges ConwayThrackle.c5DCEL true 10
+  15 7 0
+ConwayThrackle.c6Edges : List (ℕ × ℕ)
+ConwayThrackle.c6Graph : SimpleGraph (Fin 6)
+ConwayThrackle.card_edges_c6Graph : ConwayThrackle.c6Graph.edgeFinset.card = 6
+ConwayThrackle.crossings_c6Graph : ConwayThrackle.thrackleCrossings ConwayThrackle.c6Graph = 9
+ConwayThrackle.c6DCEL : ConwayThrackle.PlanarizedDCEL
+ConwayThrackle.check_c6DCEL : ConwayThrackle.checkSphericalDCEL 6 ConwayThrackle.c6Edges ConwayThrackle.c6DCEL true 15
+    24 11 0 =
+  true
+ConwayThrackle.c6_is_thrackle : ConwayThrackle.ValidSphericalDCEL 6 ConwayThrackle.c6Edges ConwayThrackle.c6DCEL true 15
+  24 11 0
+ConwayThrackle.c3c6Edges : List (ℕ × ℕ)
+ConwayThrackle.c3DisjointC6Graph : SimpleGraph (Fin 9)
+ConwayThrackle.card_edges_c3DisjointC6 : ConwayThrackle.c3DisjointC6Graph.edgeFinset.card = 9
+ConwayThrackle.crossings_c3DisjointC6 : ConwayThrackle.thrackleCrossings ConwayThrackle.c3DisjointC6Graph = 27
+ConwayThrackle.c3c6DCEL : ConwayThrackle.PlanarizedDCEL
+ConwayThrackle.check_c3c6DCEL : ConwayThrackle.checkSphericalDCEL 9 ConwayThrackle.c3c6Edges ConwayThrackle.c3c6DCEL
+    true 36 63 29 0 =
+  true
+ConwayThrackle.c3_disjoint_c6_is_thrackle : ConwayThrackle.ValidSphericalDCEL 9 ConwayThrackle.c3c6Edges
+  ConwayThrackle.c3c6DCEL true 36 63 29 0
+'ConwayThrackle.sym2_eq_of_mem_of_ne' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.edgePairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.card_edgePairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.vertexEdgePairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.card_vertexEdgePairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.vertexEdgePairs_subset_edgePairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.disjoint_vertexEdgePairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.adjacentEdgePairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.adjacentEdgePairs_subset_edgePairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.mem_adjacentEdgePairs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.card_adjacentEdgePairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.disjointEdgePairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.mem_disjointEdgePairs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.pair_mem_disjointEdgePairs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.thrackleCrossings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.thrackleCrossings_add_sum_choose_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.sum_choose_two_le_choose_two_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.thrackleCrossings_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.thrackleCrossings_zint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.disjointEdgesOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.incidenceFinset_inter_eq_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.card_incidenceFinset_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.degree_add_degree_le_edges_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.disjointEdgesOf_eq_sdiff_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.card_disjointEdgesOf_add_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.card_disjointEdgesOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.CellularEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.CellularEmbedding.chi_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.CellularEmbedding.chi_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.CellularEmbedding.edge_bound_of_scaled_charge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConwayThrackle.CellularEmbedding.planar_edge_bound_of_scaled_charge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConwayThrackle.CellularEmbedding.edge_bound_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.CellularEmbedding.cairns_nikolayevsky_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.cellularC6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.cellularC5RP2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.edgeListAdjBool' does not depend on any axioms
+'ConwayThrackle.nat_beq_comm' depends on axioms: [propext]
+'ConwayThrackle.edgeListAdjBool_symm' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.edgeListAdjBool_irrefl' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.graphOfEdgeList' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.instDecidableRelGraphOfEdgeList' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.twinDart' does not depend on any axioms
+'ConwayThrackle.halfDart' does not depend on any axioms
+'ConwayThrackle.isOddNat' does not depend on any axioms
+'ConwayThrackle.natLtBool' does not depend on any axioms
+'ConwayThrackle.natListGet' does not depend on any axioms
+'ConwayThrackle.pairListGet' does not depend on any axioms
+'ConwayThrackle.natMemList' does not depend on any axioms
+'ConwayThrackle.PlanarizedDCEL' does not depend on any axioms
+'ConwayThrackle.isCycleMin' does not depend on any axioms
+'ConwayThrackle.countFaceOrbits' does not depend on any axioms
+'ConwayThrackle.boolListGet' does not depend on any axioms
+'ConwayThrackle.boolListSetTrue' does not depend on any axioms
+'ConwayThrackle.expandVisPairs' depends on axioms: [propext]
+'ConwayThrackle.allBoolTrue' does not depend on any axioms
+'ConwayThrackle.reachVisLoop' depends on axioms: [propext]
+'ConwayThrackle.segConnectedFromZero' depends on axioms: [propext]
+'ConwayThrackle.walkEdgeChain' does not depend on any axioms
+'ConwayThrackle.checkEdgeChain' depends on axioms: [propext]
+'ConwayThrackle.checkCrossingVertex' depends on axioms: [propext]
+'ConwayThrackle.collectCrossingPairsAux' depends on axioms: [propext]
+'ConwayThrackle.edgesShareEndpointBool' does not depend on any axioms
+'ConwayThrackle.countPairOcc' does not depend on any axioms
+'ConwayThrackle.countTriplePairs' depends on axioms: [propext]
+'ConwayThrackle.noLoopSegments' does not depend on any axioms
+'ConwayThrackle.checkSphericalDCEL' depends on axioms: [propext]
+'ConwayThrackle.natMemList_eq_true_iff' depends on axioms: [propext]
+'ConwayThrackle.ValidSphericalDCEL' depends on axioms: [propext]
+'ConwayThrackle.validSphericalDCEL_of_check' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.c3Edges' does not depend on any axioms
+'ConwayThrackle.c3Graph' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.card_edges_c3Graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.crossings_c3Graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c3DCEL' does not depend on any axioms
+'ConwayThrackle.check_c3DCEL' depends on axioms: [propext]
+'ConwayThrackle.c3_is_thrackle' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.c5Edges' does not depend on any axioms
+'ConwayThrackle.c5Graph' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.card_edges_c5Graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.crossings_c5Graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c5DCEL' does not depend on any axioms
+'ConwayThrackle.check_c5DCEL' depends on axioms: [propext]
+'ConwayThrackle.c5_is_thrackle' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.c6Edges' does not depend on any axioms
+'ConwayThrackle.c6Graph' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.card_edges_c6Graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.crossings_c6Graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c6DCEL' does not depend on any axioms
+'ConwayThrackle.check_c6DCEL' depends on axioms: [propext]
+'ConwayThrackle.c6_is_thrackle' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.c3c6Edges' does not depend on any axioms
+'ConwayThrackle.c3DisjointC6Graph' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.card_edges_c3DisjointC6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.crossings_c3DisjointC6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c3c6DCEL' does not depend on any axioms
+'ConwayThrackle.check_c3c6DCEL' depends on axioms: [propext]
+'ConwayThrackle.c3_disjoint_c6_is_thrackle' depends on axioms: [propext, Quot.sound]
+ConwayThrackle.cFromDbar : ℚ → ℚ
+ConwayThrackle.Depth1LPCert : Type
+ConwayThrackle.Depth1LPCert.weak_duality : ∀ (C : ConwayThrackle.Depth1LPCert) {ι : Type u_1} [inst : Fintype ι]
+  (d h : ι → ℕ) (p : ι → ℚ),
+  (∀ (i : ι), 0 ≤ p i) →
+    ∑ i, p i = 1 →
+      (∀ (i : ι), d i = 6 ∧ h i = 0 ∨ 8 ≤ d i ∧ Even (d i) ∧ C.admissible (d i) (h i)) →
+        (C.indepSix = true → ∑ i with d i = 6, 6 * p i ≤ ∑ i with 8 ≤ d i, ↑(h i) * p i) → C.dBarOpt ≤ ∑ i, ↑(d i) * p i
+ConwayThrackle.regimeR0 : ConwayThrackle.Depth1LPCert
+ConwayThrackle.regimeR1 : ConwayThrackle.Depth1LPCert
+ConwayThrackle.FPLPCert : Type
+ConwayThrackle.regimeR2a : ConwayThrackle.FPLPCert
+ConwayThrackle.regimeR2b : ConwayThrackle.FPLPCert
+ConwayThrackle.regimeR3 : ConwayThrackle.Depth1LPCert
+ConwayThrackle.regimeR4 : ConwayThrackle.Depth1LPCert
+ConwayThrackle.regimeR5Oct : ConwayThrackle.Depth1LPCert
+ConwayThrackle.regimeR5HexDec : ConwayThrackle.Depth1LPCert
+ConwayThrackle.regimeR6 : ConwayThrackle.Depth1LPCert
+ConwayThrackle.lp_ladder_strict_chain : ConwayThrackle.regimeR6.cOpt < ConwayThrackle.regimeR5Oct.cOpt ∧
+  ConwayThrackle.regimeR5Oct.cOpt < ConwayThrackle.regimeR4.cOpt ∧
+    ConwayThrackle.regimeR4.cOpt < ConwayThrackle.regimeR3.cOpt ∧
+      ConwayThrackle.regimeR3.cOpt < ConwayThrackle.regimeR2b.cOpt ∧
+        ConwayThrackle.regimeR2b.cOpt < ConwayThrackle.regimeR2a.cOpt ∧
+          ConwayThrackle.regimeR2a.cOpt < 337 / 241 ∧
+            337 / 241 < ConwayThrackle.regimeR1.cOpt ∧ ConwayThrackle.regimeR1.cOpt < ConwayThrackle.regimeR0.cOpt
+ConwayThrackle.FulekPachEmbedding : Type 1
+ConwayThrackle.fpFinalCharge : (E : ConwayThrackle.FulekPachEmbedding) → E.Face → ℤ
+ConwayThrackle.fpFinalCharge_ge_204 : ∀ (E : ConwayThrackle.FulekPachEmbedding) (f : E.Face),
+  204 ≤ ConwayThrackle.fpFinalCharge E f
+ConwayThrackle.fulek_pach_scaled_charge_bound : ∀ (E : ConwayThrackle.FulekPachEmbedding),
+  204 * Fintype.card E.Face ≤ 58 * E.m
+ConwayThrackle.fulek_pach_102_73_bound : ∀ (E : ConwayThrackle.FulekPachEmbedding), 1 ≤ E.n → 73 * E.m ≤ 102 * (E.n - 1)
+ConwayThrackle.fulek_pach_planar_102_73_bound : ∀ (E : ConwayThrackle.FulekPachEmbedding),
+  E.chi = 2 → 2 ≤ E.n → 73 * E.m ≤ 102 * (E.n - 2)
+ConwayThrackle.fulek_pach_exceptional_cases : 73 * 6 ≤ 102 * (6 - 1) ∧ 73 * 14 ≤ 102 * (12 - 1)
+@ConwayThrackle.fulek_pach_block_component_induction : ∀ {n₁ m₁ n₂ m₂ : ℕ},
+  1 ≤ n₁ →
+    1 ≤ n₂ →
+      73 * m₁ ≤ 102 * (n₁ - 1) →
+        73 * m₂ ≤ 102 * (n₂ - 1) → 73 * (m₁ + m₂) ≤ 102 * (n₁ + n₂ - 1 - 1) ∧ 73 * (m₁ + m₂) ≤ 102 * (n₁ + n₂ - 1)
+@ConwayThrackle.fulek_pach_general_102_73 : ∀ {n m m' : ℕ},
+  4 ≤ n →
+    m ≤ m' + 1 →
+      73 * m' ≤ 102 * (n - 1) → 73 * m ≤ 102 * n - 29 ∧ ↑m ≤ (102 * ↑n - 29) / 73 ∧ (102 * ↑n - 29) / 73 < 102 / 73 * ↑n
+ConwayThrackle.fulekPachWitnessRP2 : ConwayThrackle.FulekPachEmbedding
+@ConwayThrackle.HexCycle : {V : Type u_1} → SimpleGraph V → Type u_1
+@ConwayThrackle.HexCycle.edgeSet : {V : Type u_1} → (G : SimpleGraph V) → ConwayThrackle.HexCycle G → Set (Sym2 V)
+@ConwayThrackle.HasChordedHexagon : {V : Type u_1} → SimpleGraph V → Prop
+@ConwayThrackle.HasDB66Plus1 : {V : Type u_1} → SimpleGraph V → Prop
+@ConwayThrackle.inter_run_gap_ge_two : ∀ {V : Type u_1} (G : SimpleGraph V),
+  ¬ConwayThrackle.HasChordedHexagon G →
+    ¬ConwayThrackle.HasDB66Plus1 G →
+      ∀ {Q₁ Q₂ : ConwayThrackle.HexCycle G},
+        Q₁ = Q₂ ∨ Disjoint (Set.range ⇑Q₁.v) (Set.range ⇑Q₂.v) →
+          ∀ {i j : Fin 6} {gapLen : ℕ},
+            1 ≤ gapLen →
+              (gapLen = 1 →
+                  G.Adj (Q₁.v i) (Q₂.v j) ∧
+                    s(Q₁.v i, Q₂.v j) ∉ ConwayThrackle.HexCycle.edgeSet G Q₁ ∪ ConwayThrackle.HexCycle.edgeSet G Q₂) →
+                2 ≤ gapLen
+@ConwayThrackle.cycNext : {d : ℕ} → 0 < d → Fin d → Fin d
+@ConwayThrackle.cycPrev : {d : ℕ} → 0 < d → Fin d → Fin d
+@ConwayThrackle.cycShift : {d : ℕ} → 0 < d → Fin d → ℕ → Fin d
+@ConwayThrackle.cycNext_cycPrev : ∀ {d : ℕ} (hd : 0 < d) (i : Fin d),
+  ConwayThrackle.cycNext hd (ConwayThrackle.cycPrev hd i) = i
+@ConwayThrackle.cycPrev_cycNext : ∀ {d : ℕ} (hd : 0 < d) (i : Fin d),
+  ConwayThrackle.cycPrev hd (ConwayThrackle.cycNext hd i) = i
+@ConwayThrackle.cycPrev_injective : ∀ {d : ℕ} (hd : 0 < d), Function.Injective (ConwayThrackle.cycPrev hd)
+@ConwayThrackle.cycShift_zero : ∀ {d : ℕ} (hd : 0 < d) (i : Fin d), ConwayThrackle.cycShift hd i 0 = i
+@ConwayThrackle.cycShift_succ : ∀ {d : ℕ} (hd : 0 < d) (i : Fin d) (k : ℕ),
+  ConwayThrackle.cycShift hd i (k + 1) = ConwayThrackle.cycNext hd (ConwayThrackle.cycShift hd i k)
+@ConwayThrackle.cycShift_iterate_prev : ∀ {d : ℕ} (hd : 0 < d) (k : Fin d) (m s : ℕ),
+  s ≤ m → ConwayThrackle.cycShift hd ((ConwayThrackle.cycPrev hd)^[m] k) s = (ConwayThrackle.cycPrev hd)^[m - s] k
+@ConwayThrackle.sixLoad : {d : ℕ} → (Fin d → Bool) → ℕ
+@ConwayThrackle.NoUnitGap : {d : ℕ} → 0 < d → (Fin d → Bool) → Prop
+@ConwayThrackle.MaxRunLe : {d : ℕ} → 0 < d → ℕ → (Fin d → Bool) → Prop
+@ConwayThrackle.runStarts : {d : ℕ} → 0 < d → (Fin d → Bool) → Finset (Fin d)
+@ConwayThrackle.two_mul_runStarts_le_nonSix : ∀ {d : ℕ} (hd : 0 < d) {isSix : Fin d → Bool},
+  ConwayThrackle.NoUnitGap hd isSix → 2 * (ConwayThrackle.runStarts hd isSix).card ≤ d - ConwayThrackle.sixLoad isSix
+@ConwayThrackle.exists_runStart_shift : ∀ {d : ℕ} (hd : 0 < d) (isSix : Fin d → Bool) (fuel : ℕ) (k : Fin d),
+  isSix k = true →
+    (∃ m ≤ fuel, isSix ((ConwayThrackle.cycPrev hd)^[m + 1] k) = false) →
+      ∃ i ∈ ConwayThrackle.runStarts hd isSix, ∃ t < fuel + 1, ConwayThrackle.cycShift hd i t = k
+@ConwayThrackle.sixLoad_le_mul_runStarts : ∀ {d : ℕ} (hd : 0 < d) {R : ℕ} {isSix : Fin d → Bool},
+  ConwayThrackle.MaxRunLe hd R isSix → ConwayThrackle.sixLoad isSix ≤ R * (ConwayThrackle.runStarts hd isSix).card
+@ConwayThrackle.decagon_load_le_four : ∀ {isSix : Fin 10 → Bool},
+  ConwayThrackle.NoUnitGap ConwayThrackle.decagon_load_le_four._proof_2 isSix →
+    ConwayThrackle.MaxRunLe ConwayThrackle.decagon_load_le_four._proof_2 2 isSix → ConwayThrackle.sixLoad isSix ≤ 4
+@ConwayThrackle.face_load_le_sub_four : ∀ {d : ℕ} (hd : 10 ≤ d) {isSix : Fin d → Bool},
+  ConwayThrackle.NoUnitGap ⋯ isSix → ConwayThrackle.MaxRunLe ⋯ 6 isSix → ConwayThrackle.sixLoad isSix ≤ d - 4
+ConwayThrackle.decagonTightWalk : Fin 10 → Bool
+ConwayThrackle.decagonTightWalk_sharp : ConwayThrackle.sixLoad ConwayThrackle.decagonTightWalk = 4 ∧
+  (∀ (k : Fin 10),
+      ¬(ConwayThrackle.decagonTightWalk (ConwayThrackle.cycPrev ConwayThrackle.decagon_load_le_four._proof_2 k) = true ∧
+          ConwayThrackle.decagonTightWalk k = false ∧
+            ConwayThrackle.decagonTightWalk (ConwayThrackle.cycNext ConwayThrackle.decagon_load_le_four._proof_2 k) =
+              true)) ∧
+    ∀ (i : Fin 10),
+      ∃ t,
+        ConwayThrackle.decagonTightWalk (ConwayThrackle.cycShift ConwayThrackle.decagon_load_le_four._proof_2 i ↑t) =
+          false
+ConwayThrackle.C8FreeEmbedding : Type 1
+ConwayThrackle.c8FreeFinalCharge : (E : ConwayThrackle.C8FreeEmbedding) → E.Face → ℤ
+ConwayThrackle.c8FreeFinalCharge_ge_42 : ∀ (E : ConwayThrackle.C8FreeEmbedding) (f : E.Face),
+  42 ≤ ConwayThrackle.c8FreeFinalCharge E f
+ConwayThrackle.c8_free_scaled_charge_bound : ∀ (E : ConwayThrackle.C8FreeEmbedding), 42 * Fintype.card E.Face ≤ 10 * E.m
+ConwayThrackle.c8_free_21_16_bound : ∀ (E : ConwayThrackle.C8FreeEmbedding), 1 ≤ E.n → 16 * E.m ≤ 21 * (E.n - 1)
+ConwayThrackle.c8_free_planar_21_16_bound : ∀ (E : ConwayThrackle.C8FreeEmbedding),
+  E.chi = 2 → 2 ≤ E.n → 16 * E.m ≤ 21 * (E.n - 2)
+@ConwayThrackle.c8_free_general_21_16 : ∀ {n m m' : ℕ},
+  4 ≤ n →
+    m ≤ m' + 1 →
+      16 * m' ≤ 21 * (n - 1) → 16 * m ≤ 21 * n - 5 ∧ ↑m ≤ (21 * ↑n - 5) / 16 ∧ (21 * ↑n - 5) / 16 < 21 / 16 * ↑n
+@ConwayThrackle.multi_c3_component_slack : ∀ {j n m : ℕ},
+  2 ≤ j → j ≤ n → 16 * m ≤ 21 * (n - j) + 6 * j → 6 * j ≤ 21 * (j - 1) ∧ 16 * m ≤ 21 * (n - 1)
+ConwayThrackle.c8FreeWitnessRP2 : ConwayThrackle.C8FreeEmbedding
+ConwayThrackle.Depth2Embedding : ℕ → Type 1
+@ConwayThrackle.depth2_dodecagon_exact_slack : ∀ {k8 : ℕ},
+  k8 ≤ 7 → 12 * (58 - 5 * ↑k8) - 8 * (22 - 2 * ↑k8) - 4 * 2 = 480 - 42 * ↑k8 + (32 - 2 * ↑k8) ∧ 0 < 32 - 2 * ↑k8
+@ConwayThrackle.depth2FinalCharge : {k8 : ℕ} → (E : ConwayThrackle.Depth2Embedding k8) → E.Face → ℤ
+@ConwayThrackle.depth2FinalCharge_ge_target : ∀ {k8 : ℕ} (E : ConwayThrackle.Depth2Embedding k8) (f : E.Face),
+  480 - 42 * ↑k8 ≤ ConwayThrackle.depth2FinalCharge E f
+@ConwayThrackle.depth2_octagon_curve : ∀ {k8 : ℕ} (E : ConwayThrackle.Depth2Embedding k8),
+  1 ≤ E.n → (182 - 16 * k8) * E.m ≤ (240 - 21 * k8) * (E.n - 1)
+@ConwayThrackle.depth2_strict_sub_four_thirds_and_primal : ∀ {k8 : ℕ},
+  k8 ≤ 7 →
+    3 * (240 - 21 * k8) < 4 * (182 - 16 * k8) ∧
+      (240 - 21 * ↑k8) / (182 - 16 * ↑k8) < 4 / 3 ∧
+        have denom := 58 - 5 * ↑k8;
+        have p6 := (16 - 2 * ↑k8) / denom;
+        have p8 := 18 / denom;
+        have p10 := (24 - 3 * ↑k8) / denom;
+        p6 + p8 + p10 = 1 ∧
+          6 * p6 = 4 * p10 ∧ (8 - ↑k8) * p8 = 6 * p10 ∧ 6 * p6 + 8 * p8 + 10 * p10 = (480 - 42 * ↑k8) / denom
+'ConwayThrackle.cFromDbar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.Depth1LPCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.Depth1LPCert.weak_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.regimeR0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.regimeR1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.FPLPCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.regimeR2a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.regimeR2b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.regimeR3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.regimeR4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.regimeR5Oct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.regimeR5HexDec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.regimeR6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.lp_ladder_strict_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.FulekPachEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.fpFinalCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.fpFinalCharge_ge_204' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.fulek_pach_scaled_charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.fulek_pach_102_73_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.fulek_pach_planar_102_73_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.fulek_pach_exceptional_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.fulek_pach_block_component_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.fulek_pach_general_102_73' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.fulekPachWitnessRP2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.HexCycle' does not depend on any axioms
+'ConwayThrackle.HexCycle.edgeSet' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.HasChordedHexagon' does not depend on any axioms
+'ConwayThrackle.HasDB66Plus1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.inter_run_gap_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.cycNext' does not depend on any axioms
+'ConwayThrackle.cycPrev' does not depend on any axioms
+'ConwayThrackle.cycShift' does not depend on any axioms
+'ConwayThrackle.cycNext_cycPrev' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.cycPrev_cycNext' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.cycPrev_injective' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.cycShift_zero' depends on axioms: [propext]
+'ConwayThrackle.cycShift_succ' depends on axioms: [propext]
+'ConwayThrackle.cycShift_iterate_prev' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.sixLoad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.NoUnitGap' does not depend on any axioms
+'ConwayThrackle.MaxRunLe' does not depend on any axioms
+'ConwayThrackle.runStarts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.two_mul_runStarts_le_nonSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.exists_runStart_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.sixLoad_le_mul_runStarts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.decagon_load_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.face_load_le_sub_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.decagonTightWalk' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.decagonTightWalk_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.C8FreeEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c8FreeFinalCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c8FreeFinalCharge_ge_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c8_free_scaled_charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c8_free_21_16_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c8_free_planar_21_16_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c8_free_general_21_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.multi_c3_component_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c8FreeWitnessRP2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.Depth2Embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.depth2_dodecagon_exact_slack' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.depth2FinalCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.depth2FinalCharge_ge_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.depth2_octagon_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.depth2_strict_sub_four_thirds_and_primal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ConwayThrackle.HasSimpleCycle : {V : Type u_1} → SimpleGraph V → ℕ → Prop
+@ConwayThrackle.even_of_coloring_two_cycle : ∀ {V : Type u_1} {G : SimpleGraph V} (col : G.Coloring (Fin 2)) {k : ℕ},
+  ConwayThrackle.HasSimpleCycle G k → Even k
+@ConwayThrackle.cycNext_ne_self_of_ge_two : ∀ {k : ℕ} (hk : 2 ≤ k) (s : Fin k), ConwayThrackle.cycNext ⋯ s ≠ s
+@ConwayThrackle.cycNext_cycNext_ne_self_of_ge_three : ∀ {k : ℕ} (hk : 3 ≤ k) (s : Fin k),
+  ConwayThrackle.cycNext ⋯ (ConwayThrackle.cycNext ⋯ s) ≠ s
+@ConwayThrackle.cycPrev_ne_cycNext_of_ge_three : ∀ {k : ℕ} (hk : 3 ≤ k) (s : Fin k),
+  ConwayThrackle.cycPrev ⋯ s ≠ ConwayThrackle.cycNext ⋯ s
+ConwayThrackle.HDVert : ℕ → Type
+ConwayThrackle.card_hdVert : ∀ (r : ℕ), Fintype.card (ConwayThrackle.HDVert r) = 6 * r ^ 2
+ConwayThrackle.hexStepAdjBool : Fin 6 → Fin 6 → Bool
+ConwayThrackle.hexDecAdjBool : (r : ℕ) → ConwayThrackle.HDVert r → ConwayThrackle.HDVert r → Bool
+ConwayThrackle.hexDecAdjBool_symm : ∀ (r : ℕ) (u v : ConwayThrackle.HDVert r),
+  ConwayThrackle.hexDecAdjBool r u v = ConwayThrackle.hexDecAdjBool r v u
+ConwayThrackle.hexDecAdjBool_irrefl : ∀ (r : ℕ) (u : ConwayThrackle.HDVert r),
+  ConwayThrackle.hexDecAdjBool r u u = false
+ConwayThrackle.HexDecGrid : (r : ℕ) → SimpleGraph (ConwayThrackle.HDVert r)
+ConwayThrackle.instDecidableRelHexDecGrid : (r : ℕ) → DecidableRel (ConwayThrackle.HexDecGrid r).Adj
+ConwayThrackle.hexDecGrid_adj_iff : ∀ (r : ℕ) (u v : ConwayThrackle.HDVert r),
+  (ConwayThrackle.HexDecGrid r).Adj u v ↔
+    u.1 = v.1 ∧ u.2.1 = v.2.1 ∧ ((↑u.2.2 + 1) % 6 = ↑v.2.2 ∨ (↑v.2.2 + 1) % 6 = ↑u.2.2) ∨
+      ↑u.1 + 1 = ↑v.1 ∧ u.2.1 = v.2.1 ∧ ↑u.2.2 = 0 ∧ ↑v.2.2 = 3 ∨
+        ↑v.1 + 1 = ↑u.1 ∧ v.2.1 = u.2.1 ∧ ↑v.2.2 = 0 ∧ ↑u.2.2 = 3 ∨
+          u.1 = v.1 ∧ ↑u.2.1 + 1 = ↑v.2.1 ∧ ↑u.2.2 = 2 ∧ ↑v.2.2 = 5 ∨
+            v.1 = u.1 ∧ ↑v.2.1 + 1 = ↑u.2.1 ∧ ↑v.2.2 = 2 ∧ ↑u.2.2 = 5
+ConwayThrackle.hdColor : (r : ℕ) → ConwayThrackle.HDVert r → Fin 2
+@ConwayThrackle.hdColor_ne_of_adj : ∀ {r : ℕ} {u v : ConwayThrackle.HDVert r},
+  (ConwayThrackle.HexDecGrid r).Adj u v → ConwayThrackle.hdColor r u ≠ ConwayThrackle.hdColor r v
+ConwayThrackle.hexDecColoring : (r : ℕ) → (ConwayThrackle.HexDecGrid r).Coloring (Fin 2)
+ConwayThrackle.hexDecGrid_isBipartite : ∀ (r : ℕ), (ConwayThrackle.HexDecGrid r).IsBipartite
+ConwayThrackle.hdHexEdges : (r : ℕ) → Finset (Sym2 (ConwayThrackle.HDVert r))
+ConwayThrackle.hdHorizEdges : (r : ℕ) → Finset (Sym2 (ConwayThrackle.HDVert r))
+ConwayThrackle.hdVertEdges : (r : ℕ) → Finset (Sym2 (ConwayThrackle.HDVert r))
+ConwayThrackle.card_hdHexEdges : ∀ (r : ℕ), (ConwayThrackle.hdHexEdges r).card = 6 * r ^ 2
+ConwayThrackle.card_hdHorizEdges : ∀ (r : ℕ), (ConwayThrackle.hdHorizEdges r).card = (r - 1) * r
+ConwayThrackle.card_hdVertEdges : ∀ (r : ℕ), (ConwayThrackle.hdVertEdges r).card = r * (r - 1)
+ConwayThrackle.hexDecGrid_edgeFinset_eq_union : ∀ (r : ℕ),
+  (ConwayThrackle.HexDecGrid r).edgeFinset =
+    ConwayThrackle.hdHexEdges r ∪ ConwayThrackle.hdHorizEdges r ∪ ConwayThrackle.hdVertEdges r
+@ConwayThrackle.card_edges_hexDecGrid : ∀ {r : ℕ},
+  1 ≤ r → (ConwayThrackle.HexDecGrid r).edgeFinset.card = 8 * r ^ 2 - 2 * r
+@ConwayThrackle.hexDecGrid_asymptotic_law : ∀ {r : ℕ},
+  1 ≤ r → 3 * (ConwayThrackle.HexDecGrid r).edgeFinset.card + 6 * r = 4 * Fintype.card (ConwayThrackle.HDVert r)
+ConwayThrackle.no_four_cycle_in_fin6 : ¬∃ f,
+    Function.Injective f ∧
+      ∀ (s : Fin 4),
+        ConwayThrackle.hexStepAdjBool (f s)
+            (f (ConwayThrackle.cycNext ConwayThrackle.no_four_cycle_in_fin6._proof_2 s)) =
+          true
+@ConwayThrackle.exists_step_into_and_out_of_max : ∀ {k : ℕ} (hk : 1 ≤ k) (g : Fin k → ℕ),
+  (∀ (s : Fin k), g (ConwayThrackle.cycNext hk s) ≤ g s + 1 ∧ g s ≤ g (ConwayThrackle.cycNext hk s) + 1) →
+    ∀ {s_lo s_hi : Fin k},
+      g s_lo < g s_hi →
+        (∀ (s : Fin k), g s ≤ g s_hi) →
+          (∃ s_in, g s_in + 1 = g s_hi ∧ g (ConwayThrackle.cycNext hk s_in) = g s_hi) ∧
+            ∃ s_out, g s_out = g s_hi ∧ g (ConwayThrackle.cycNext hk s_out) + 1 = g s_hi
+ConwayThrackle.hdOffset : Fin 6 → ℤ
+@ConwayThrackle.hdPot : {r : ℕ} → ConwayThrackle.HDVert r → ℤ
+@ConwayThrackle.hdPot_unique_down_neighbor : ∀ {r : ℕ} {u w₁ w₂ : ConwayThrackle.HDVert r},
+  ↑u.2.2 ≠ 1 ∧ ↑u.2.2 ≠ 4 →
+    ↑w₁.2.2 ≠ 1 ∧ ↑w₁.2.2 ≠ 4 →
+      ↑w₂.2.2 ≠ 1 ∧ ↑w₂.2.2 ≠ 4 →
+        (ConwayThrackle.HexDecGrid r).Adj u w₁ →
+          (ConwayThrackle.HexDecGrid r).Adj u w₂ →
+            ConwayThrackle.hdPot w₁ ≤ ConwayThrackle.hdPot u →
+              ConwayThrackle.hdPot w₂ ≤ ConwayThrackle.hdPot u → w₁ = w₂
+@ConwayThrackle.exists_deg2_hex_vert_on_cycle : ∀ {r k : ℕ} (hk : 3 ≤ k) (c : Fin k → ConwayThrackle.HDVert r),
+  Function.Injective c →
+    (∀ (s : Fin k), (ConwayThrackle.HexDecGrid r).Adj (c s) (c (ConwayThrackle.cycNext ⋯ s))) →
+      ∃ s, ↑(c s).2.2 = 1 ∨ ↑(c s).2.2 = 4
+@ConwayThrackle.hexDecGrid_cycle_dichotomy : ∀ {r k : ℕ} (hk : 3 ≤ k) (c : Fin k → ConwayThrackle.HDVert r),
+  Function.Injective c →
+    (∀ (s : Fin k), (ConwayThrackle.HexDecGrid r).Adj (c s) (c (ConwayThrackle.cycNext ⋯ s))) →
+      Even k ∧
+        ((∀ (s : Fin k), (c s).1 = (c ⟨0, ⋯⟩).1 ∧ (c s).2.1 = (c ⟨0, ⋯⟩).2.1) ∧ k = 6 ∨
+          (∃ s, (c s).1 ≠ (c ⟨0, ⋯⟩).1 ∨ (c s).2.1 ≠ (c ⟨0, ⋯⟩).2.1) ∧
+            4 ≤
+                {s |
+                    (c s).1 ≠ (c (ConwayThrackle.cycNext ⋯ s)).1 ∨
+                      (c s).2.1 ≠ (c (ConwayThrackle.cycNext ⋯ s)).2.1}.card ∧
+              10 ≤ k)
+@ConwayThrackle.hexDecGrid_no_cycle_le_nine_ne_six : ∀ {r k : ℕ},
+  k ≤ 9 → k ≠ 6 → ¬ConwayThrackle.HasSimpleCycle (ConwayThrackle.HexDecGrid r) k
+ConwayThrackle.hexDecGrid_no_c3 : ∀ (r : ℕ), ¬ConwayThrackle.HasSimpleCycle (ConwayThrackle.HexDecGrid r) 3
+ConwayThrackle.hexDecGrid_no_c4 : ∀ (r : ℕ), ¬ConwayThrackle.HasSimpleCycle (ConwayThrackle.HexDecGrid r) 4
+ConwayThrackle.hexDecGrid_no_c8 : ∀ (r : ℕ), ¬ConwayThrackle.HasSimpleCycle (ConwayThrackle.HexDecGrid r) 8
+@ConwayThrackle.hexDecSiteVert : {r : ℕ} → Fin r → Fin r → Fin 6 → ConwayThrackle.HDVert r
+@ConwayThrackle.hexDecGrid_hasSimpleCycle_six : ∀ {r : ℕ},
+  1 ≤ r → ConwayThrackle.HasSimpleCycle (ConwayThrackle.HexDecGrid r) 6
+@ConwayThrackle.hexDecSiteCycles_disjoint : ∀ {r : ℕ} {p₁ p₂ : Fin r × Fin r},
+  p₁ ≠ p₂ →
+    Disjoint (Set.range (ConwayThrackle.hexDecSiteVert p₁.1 p₁.2)) (Set.range (ConwayThrackle.hexDecSiteVert p₂.1 p₂.2))
+@ConwayThrackle.hexDecPlaquette : {r : ℕ} → 2 ≤ r → Fin 10 → ConwayThrackle.HDVert r
+@ConwayThrackle.hexDecGrid_hasSimpleCycle_ten : ∀ {r : ℕ},
+  2 ≤ r → ConwayThrackle.HasSimpleCycle (ConwayThrackle.HexDecGrid r) 10
+ConwayThrackle.hexDecGrid_calibration_r2_r3 : Fintype.card (ConwayThrackle.HDVert 2) = 24 ∧
+  (ConwayThrackle.HexDecGrid 2).edgeFinset.card = 28 ∧
+    Fintype.card (ConwayThrackle.HDVert 3) = 54 ∧ (ConwayThrackle.HexDecGrid 3).edgeFinset.card = 66
+ConwayThrackle.SGVert : ℕ → Type
+@ConwayThrackle.card_sgVert : ∀ {r : ℕ}, 1 ≤ r → Fintype.card (ConwayThrackle.SGVert r) = 3 * r ^ 2 - 2 * r
+ConwayThrackle.subdividedGridAdjBool : (r : ℕ) → ConwayThrackle.SGVert r → ConwayThrackle.SGVert r → Bool
+ConwayThrackle.subdividedGridAdjBool_symm : ∀ (r : ℕ) (u v : ConwayThrackle.SGVert r),
+  ConwayThrackle.subdividedGridAdjBool r u v = ConwayThrackle.subdividedGridAdjBool r v u
+ConwayThrackle.subdividedGridAdjBool_irrefl : ∀ (r : ℕ) (u : ConwayThrackle.SGVert r),
+  ConwayThrackle.subdividedGridAdjBool r u u = false
+ConwayThrackle.SubdividedGrid : (r : ℕ) → SimpleGraph (ConwayThrackle.SGVert r)
+ConwayThrackle.instDecidableRelSubdividedGrid : (r : ℕ) → DecidableRel (ConwayThrackle.SubdividedGrid r).Adj
+ConwayThrackle.sgColor : (r : ℕ) → ConwayThrackle.SGVert r → Fin 2
+ConwayThrackle.subdividedGridColoring : (r : ℕ) → (ConwayThrackle.SubdividedGrid r).Coloring (Fin 2)
+ConwayThrackle.subdividedGrid_isBipartite : ∀ (r : ℕ), (ConwayThrackle.SubdividedGrid r).IsBipartite
+ConwayThrackle.sgEdgeSet : (r : ℕ) → Finset (Sym2 (ConwayThrackle.SGVert r))
+@ConwayThrackle.card_edges_subdividedGrid : ∀ {r : ℕ},
+  1 ≤ r →
+    (ConwayThrackle.SubdividedGrid r).edgeFinset.card = 4 * r * (r - 1) ∧
+      3 * (ConwayThrackle.SubdividedGrid r).edgeFinset.card + 4 * r = 4 * Fintype.card (ConwayThrackle.SGVert r)
+@ConwayThrackle.subdividedGrid_unique_common_sub : ∀ {r : ℕ} {b₁ b₂ : Fin r × Fin r} {s₁ s₂ : ConwayThrackle.SGVert r},
+  b₁ ≠ b₂ →
+    (ConwayThrackle.SubdividedGrid r).Adj (Sum.inl b₁) s₁ →
+      (ConwayThrackle.SubdividedGrid r).Adj s₁ (Sum.inl b₂) →
+        (ConwayThrackle.SubdividedGrid r).Adj (Sum.inl b₁) s₂ →
+          (ConwayThrackle.SubdividedGrid r).Adj s₂ (Sum.inl b₂) → s₁ = s₂
+@ConwayThrackle.subdividedGrid_girth_ge_eight : ∀ {r k : ℕ},
+  ConwayThrackle.HasSimpleCycle (ConwayThrackle.SubdividedGrid r) k → 8 ≤ k
+@ConwayThrackle.subdividedGridOctagon : {r : ℕ} → 2 ≤ r → Fin 8 → ConwayThrackle.SGVert r
+@ConwayThrackle.subdividedGrid_hasSimpleCycle_eight : ∀ {r : ℕ},
+  2 ≤ r → ConwayThrackle.HasSimpleCycle (ConwayThrackle.SubdividedGrid r) 8
+'ConwayThrackle.HasSimpleCycle' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.even_of_coloring_two_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.cycNext_ne_self_of_ge_two' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.cycNext_cycNext_ne_self_of_ge_three' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.cycPrev_ne_cycNext_of_ge_three' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.HDVert' does not depend on any axioms
+'ConwayThrackle.card_hdVert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.hexStepAdjBool' does not depend on any axioms
+'ConwayThrackle.hexDecAdjBool' does not depend on any axioms
+'ConwayThrackle.hexDecAdjBool_symm' depends on axioms: [propext]
+'ConwayThrackle.hexDecAdjBool_irrefl' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.HexDecGrid' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.instDecidableRelHexDecGrid' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.hexDecGrid_adj_iff' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.hdColor' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.hdColor_ne_of_adj' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.hexDecColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.hexDecGrid_isBipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.hdHexEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.hdHorizEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.hdVertEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.card_hdHexEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.card_hdHorizEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.card_hdVertEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.hexDecGrid_edgeFinset_eq_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.card_edges_hexDecGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.hexDecGrid_asymptotic_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.no_four_cycle_in_fin6' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.exists_step_into_and_out_of_max' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.hdOffset' does not depend on any axioms
+'ConwayThrackle.hdPot' does not depend on any axioms
+'ConwayThrackle.hdPot_unique_down_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.exists_deg2_hex_vert_on_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.hexDecGrid_cycle_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.hexDecGrid_no_cycle_le_nine_ne_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.hexDecGrid_no_c3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.hexDecGrid_no_c4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.hexDecGrid_no_c8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.hexDecSiteVert' does not depend on any axioms
+'ConwayThrackle.hexDecGrid_hasSimpleCycle_six' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.hexDecSiteCycles_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.hexDecPlaquette' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.hexDecGrid_hasSimpleCycle_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.hexDecGrid_calibration_r2_r3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.SGVert' does not depend on any axioms
+'ConwayThrackle.card_sgVert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.subdividedGridAdjBool' depends on axioms: [propext]
+'ConwayThrackle.subdividedGridAdjBool_symm' depends on axioms: [propext]
+'ConwayThrackle.subdividedGridAdjBool_irrefl' depends on axioms: [propext]
+'ConwayThrackle.SubdividedGrid' depends on axioms: [propext]
+'ConwayThrackle.instDecidableRelSubdividedGrid' depends on axioms: [propext]
+'ConwayThrackle.sgColor' depends on axioms: [propext]
+'ConwayThrackle.subdividedGridColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.subdividedGrid_isBipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.sgEdgeSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.card_edges_subdividedGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.subdividedGrid_unique_common_sub' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.subdividedGrid_girth_ge_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.subdividedGridOctagon' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.subdividedGrid_hasSimpleCycle_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ConwayThrackle.DisjointEdgePairSubtype : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Type u_1
+@ConwayThrackle.card_disjointEdgePairSubtype : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],
+  Fintype.card (ConwayThrackle.DisjointEdgePairSubtype G) = ConwayThrackle.thrackleCrossings G
+@ConwayThrackle.scoppettoBv : {V : Type u_1} → [DecidableEq V] → (G : SimpleGraph V) → Matrix V (↑G.edgeSet) (ZMod 2)
+@ConwayThrackle.scoppettoBc : {V : Type u_1} →
+  [inst : Fintype V] →
+    [inst_1 : DecidableEq V] →
+      (G : SimpleGraph V) →
+        [inst_2 : DecidableRel G.Adj] → Matrix (ConwayThrackle.DisjointEdgePairSubtype G) (↑G.edgeSet) (ZMod 2)
+@ConwayThrackle.scoppettoB : {V : Type u_1} →
+  [inst : Fintype V] →
+    [inst_1 : DecidableEq V] →
+      (G : SimpleGraph V) →
+        [inst_2 : DecidableRel G.Adj] → Matrix (V ⊕ ConwayThrackle.DisjointEdgePairSubtype G) (↑G.edgeSet) (ZMod 2)
+@ConwayThrackle.scoppettoJ : {V : Type u_1} → (G : SimpleGraph V) → Matrix (↑G.edgeSet) (↑G.edgeSet) (ZMod 2)
+@ConwayThrackle.edgeDegSum : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ↑G.edgeSet → ℕ
+@ConwayThrackle.edgeDegSum_mk : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V)
+  [inst_2 : DecidableRel G.Adj] {u v : V} (hadj : G.Adj u v),
+  ConwayThrackle.edgeDegSum G ⟨s(u, v), hadj⟩ = G.degree u + G.degree v
+@ConwayThrackle.scoppettoD : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Matrix (↑G.edgeSet) (↑G.edgeSet) (ZMod 2)
+@ConwayThrackle.sum_ite_one_zero_zmod2 : ∀ {α : Type u_1} [inst : Fintype α] (p : α → Prop) [inst_1 : DecidablePred p],
+  (∑ x, if p x then 1 else 0) = ↑(Finset.filter p Finset.univ).card
+@ConwayThrackle.card_disjointEdgePairs_containing : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] {u v : V},
+  G.Adj u v →
+    {P ∈ ConwayThrackle.disjointEdgePairs G | s(u, v) ∈ P}.card = (ConwayThrackle.disjointEdgesOf G s(u, v)).card
+@ConwayThrackle.scoppetto_B_transpose_mul_B : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],
+  (ConwayThrackle.scoppettoB G).transpose * ConwayThrackle.scoppettoB G =
+    ConwayThrackle.scoppettoJ G - 1 + ConwayThrackle.scoppettoD G
+@ConwayThrackle.scoppetto_rank_le : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V)
+  [inst_2 : DecidableRel G.Adj],
+  (ConwayThrackle.scoppettoJ G - 1 + ConwayThrackle.scoppettoD G).rank ≤ (ConwayThrackle.scoppettoB G).rank
+@ConwayThrackle.scoppetto_rank_le_min : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V)
+  [inst_2 : DecidableRel G.Adj],
+  (ConwayThrackle.scoppettoJ G - 1 + ConwayThrackle.scoppettoD G).rank ≤
+    min G.edgeFinset.card (Fintype.card V + ConwayThrackle.thrackleCrossings G)
+ConwayThrackle.c4Edges : List (ℕ × ℕ)
+ConwayThrackle.c4Graph : SimpleGraph (Fin 4)
+ConwayThrackle.k4Graph : SimpleGraph (Fin 4)
+ConwayThrackle.k5Graph : SimpleGraph (Fin 5)
+ConwayThrackle.k33Edges : List (ℕ × ℕ)
+ConwayThrackle.k33Graph : SimpleGraph (Fin 6)
+ConwayThrackle.scoppetto_nonvacuity_c4_k4_k5_k33 : (ConwayThrackle.c4Graph.edgeFinset.card = 4 ∧
+    ConwayThrackle.thrackleCrossings ConwayThrackle.c4Graph = 2 ∧
+      (ConwayThrackle.scoppettoJ ConwayThrackle.c4Graph - 1 + ConwayThrackle.scoppettoD ConwayThrackle.c4Graph).rank ≤
+        (ConwayThrackle.scoppettoB ConwayThrackle.c4Graph).rank) ∧
+  (ConwayThrackle.k4Graph.edgeFinset.card = 6 ∧
+      ConwayThrackle.thrackleCrossings ConwayThrackle.k4Graph = 3 ∧
+        (ConwayThrackle.scoppettoJ ConwayThrackle.k4Graph - 1 + ConwayThrackle.scoppettoD ConwayThrackle.k4Graph).rank ≤
+          (ConwayThrackle.scoppettoB ConwayThrackle.k4Graph).rank) ∧
+    (ConwayThrackle.k5Graph.edgeFinset.card = 10 ∧
+        ConwayThrackle.thrackleCrossings ConwayThrackle.k5Graph = 15 ∧
+          (ConwayThrackle.scoppettoJ ConwayThrackle.k5Graph - 1 +
+                ConwayThrackle.scoppettoD ConwayThrackle.k5Graph).rank ≤
+            (ConwayThrackle.scoppettoB ConwayThrackle.k5Graph).rank) ∧
+      ConwayThrackle.k33Graph.edgeFinset.card = 9 ∧
+        ConwayThrackle.thrackleCrossings ConwayThrackle.k33Graph = 18 ∧
+          (ConwayThrackle.scoppettoJ ConwayThrackle.k33Graph - 1 +
+                ConwayThrackle.scoppettoD ConwayThrackle.k33Graph).rank ≤
+            (ConwayThrackle.scoppettoB ConwayThrackle.k33Graph).rank
+@ConwayThrackle.odd_mul_odd_mod_two : ∀ {a b : ℕ}, a % 2 = 1 → b % 2 = 1 → a * b % 2 = 1
+@ConwayThrackle.odd_odd_dumbbell_crossing_obstruction : ∀ {Ca : Type u_1} {Cb : Type u_2} [inst : Fintype Ca]
+  [inst_1 : Fintype Cb],
+  Fintype.card Ca % 2 = 1 →
+    Fintype.card Cb % 2 = 1 → ∀ (cr : Ca → Cb → ℕ), (∀ (e : Ca) (f : Cb), cr e f % 2 = 1) → (∑ e, ∑ f, cr e f) % 2 = 1
+ConwayThrackle.c3_disjoint_c3_obstructed : ∀ (cr : Fin 3 → Fin 3 → ℕ),
+  (∀ (e f : Fin 3), cr e f % 2 = 1) → (∑ e, ∑ f, cr e f) % 2 = 1
+ConwayThrackle.BicyclicParam : Type
+ConwayThrackle.BicyclicParam.numVerts : ConwayThrackle.BicyclicParam → ℕ
+ConwayThrackle.BicyclicParam.numEdges : ConwayThrackle.BicyclicParam → ℕ
+ConwayThrackle.BicyclicParam.ValidC4Free : ConwayThrackle.BicyclicParam → Prop
+ConwayThrackle.BicyclicParam.isOddOddProperDumbbell : ConwayThrackle.BicyclicParam → Bool
+ConwayThrackle.bicyclic_complementary_cellular_realization : ∀ (B : ConwayThrackle.BicyclicParam),
+  B.ValidC4Free → B.isOddOddProperDumbbell = false → ∃ E, E.n = B.numVerts ∧ E.m = B.numEdges
+ConwayThrackle.enumerateBicyclicCandidates : ℕ → List ConwayThrackle.BicyclicParam
+ConwayThrackle.bicyclic_census_n5_to_10 : (ConwayThrackle.enumerateBicyclicCandidates 10).length = 38 ∧
+  List.countP (fun B => !B.isOddOddProperDumbbell) (ConwayThrackle.enumerateBicyclicCandidates 10) = 28 ∧
+    List.countP (fun B => B.isOddOddProperDumbbell) (ConwayThrackle.enumerateBicyclicCandidates 10) = 10
+ConwayThrackle.conway_doubling_deficit_invariance : ∀ (n m k : ℕ),
+  have N := n + k;
+  have M := m + k;
+  ↑M - ↑N = ↑m - ↑n ∧ (m = n + 1 → M = N + 1)
+@ConwayThrackle.conwayDoubleWedge_odd_odd : ∀ {a b : ℕ},
+  Odd a →
+    Odd b →
+      1 ≤ a →
+        have G := ConwayThrackle.BicyclicParam.wedge a b;
+        have H := ConwayThrackle.BicyclicParam.theta a a b;
+        H.numVerts = G.numVerts + a ∧
+          H.numEdges = G.numEdges + a ∧
+            Even (a + a) ∧
+              Even (a + b) ∧
+                (ConwayThrackle.BicyclicParam.theta 3 3 3).numVerts =
+                  (ConwayThrackle.BicyclicParam.wedge 3 3).numVerts + 3
+@ConwayThrackle.conwayDoubleWedge_odd_even : ∀ {a b : ℕ},
+  Odd a →
+    Even b →
+      1 ≤ a →
+        have G := ConwayThrackle.BicyclicParam.wedge a b;
+        have H := ConwayThrackle.BicyclicParam.wedge (2 * a) b;
+        H.numVerts = G.numVerts + a ∧ H.numEdges = G.numEdges + a ∧ Even (2 * a) ∧ Even b
+@ConwayThrackle.conwayDoubleTheta_laws : ∀ {x y z : ℕ},
+  Odd x →
+    Even y →
+      1 ≤ z →
+        have G := ConwayThrackle.BicyclicParam.theta x y z;
+        have k := x + y;
+        (Even z →
+            have H := ConwayThrackle.BicyclicParam.theta y z (2 * x + y);
+            H.numVerts = G.numVerts + k ∧
+              H.numEdges = G.numEdges + k ∧ Even (y + z) ∧ Even (y + (2 * x + y)) ∧ Even (z + (2 * x + y))) ∧
+          (Odd z →
+              have H := ConwayThrackle.BicyclicParam.theta x z (x + 2 * y);
+              H.numVerts = G.numVerts + k ∧
+                H.numEdges = G.numEdges + k ∧ Even (x + z) ∧ Even (x + (x + 2 * y)) ∧ Even (z + (x + 2 * y))) ∧
+            (ConwayThrackle.BicyclicParam.theta 3 3 7).numVerts =
+              (ConwayThrackle.BicyclicParam.theta 2 3 3).numVerts + 5
+@ConwayThrackle.quasi_thrackle_excess_ge_two : ∀ {α : Type u_1} [DecidableEq α] (S : Finset α) (cr : α → ℕ),
+  (∀ p ∈ S, cr p % 2 = 1) → ∀ {p₀ : α}, p₀ ∈ S → cr p₀ ≠ 1 → S.card + 2 ≤ ∑ p ∈ S, cr p
+ConwayThrackle.bowtieEdges : List (ℕ × ℕ)
+ConwayThrackle.bowtieGraph : SimpleGraph (Fin 5)
+ConwayThrackle.card_edges_bowtieGraph : ConwayThrackle.bowtieGraph.edgeFinset.card = 6
+ConwayThrackle.crossings_bowtieGraph : ConwayThrackle.thrackleCrossings ConwayThrackle.bowtieGraph = 5
+ConwayThrackle.bowtieQuasiDCEL : ConwayThrackle.PlanarizedDCEL
+ConwayThrackle.check_bowtieQuasiDCEL : ConwayThrackle.checkSphericalDCEL 5 ConwayThrackle.bowtieEdges
+    ConwayThrackle.bowtieQuasiDCEL false 12 20 10 1 =
+  true
+ConwayThrackle.bowtie_quasi_thrackle_delta_two : ConwayThrackle.ValidSphericalDCEL 5 ConwayThrackle.bowtieEdges
+  ConwayThrackle.bowtieQuasiDCEL false 12 20 10 1
+ConwayThrackle.theta333Edges : List (ℕ × ℕ)
+ConwayThrackle.theta333Graph : SimpleGraph (Fin 8)
+ConwayThrackle.card_edges_theta333Graph : ConwayThrackle.theta333Graph.edgeFinset.card = 9
+ConwayThrackle.crossings_theta333Graph : ConwayThrackle.thrackleCrossings ConwayThrackle.theta333Graph = 24
+ConwayThrackle.theta333QuasiDCEL : ConwayThrackle.PlanarizedDCEL
+ConwayThrackle.check_theta333QuasiDCEL : ConwayThrackle.checkSphericalDCEL 8 ConwayThrackle.theta333Edges
+    ConwayThrackle.theta333QuasiDCEL false 34 61 29 1 =
+  true
+ConwayThrackle.theta333_quasi_thrackle_delta_two : ConwayThrackle.ValidSphericalDCEL 8 ConwayThrackle.theta333Edges
+  ConwayThrackle.theta333QuasiDCEL false 34 61 29 1
+'ConwayThrackle.DisjointEdgePairSubtype' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.card_disjointEdgePairSubtype' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.scoppettoBv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.scoppettoBc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.scoppettoB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.scoppettoJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.edgeDegSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.edgeDegSum_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.scoppettoD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.sum_ite_one_zero_zmod2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.card_disjointEdgePairs_containing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.scoppetto_B_transpose_mul_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.scoppetto_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.scoppetto_rank_le_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c4Edges' does not depend on any axioms
+'ConwayThrackle.c4Graph' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.k4Graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.k5Graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.k33Edges' does not depend on any axioms
+'ConwayThrackle.k33Graph' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.scoppetto_nonvacuity_c4_k4_k5_k33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.odd_mul_odd_mod_two' depends on axioms: [propext]
+'ConwayThrackle.odd_odd_dumbbell_crossing_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c3_disjoint_c3_obstructed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.BicyclicParam' does not depend on any axioms
+'ConwayThrackle.BicyclicParam.numVerts' does not depend on any axioms
+'ConwayThrackle.BicyclicParam.numEdges' does not depend on any axioms
+'ConwayThrackle.BicyclicParam.ValidC4Free' does not depend on any axioms
+'ConwayThrackle.BicyclicParam.isOddOddProperDumbbell' depends on axioms: [propext]
+'ConwayThrackle.bicyclic_complementary_cellular_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.enumerateBicyclicCandidates' does not depend on any axioms
+'ConwayThrackle.bicyclic_census_n5_to_10' depends on axioms: [propext]
+'ConwayThrackle.conway_doubling_deficit_invariance' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.conwayDoubleWedge_odd_odd' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.conwayDoubleWedge_odd_even' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.conwayDoubleTheta_laws' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.quasi_thrackle_excess_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.bowtieEdges' does not depend on any axioms
+'ConwayThrackle.bowtieGraph' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.card_edges_bowtieGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.crossings_bowtieGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.bowtieQuasiDCEL' does not depend on any axioms
+'ConwayThrackle.check_bowtieQuasiDCEL' depends on axioms: [propext]
+'ConwayThrackle.bowtie_quasi_thrackle_delta_two' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.theta333Edges' does not depend on any axioms
+'ConwayThrackle.theta333Graph' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.card_edges_theta333Graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.crossings_theta333Graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.theta333QuasiDCEL' does not depend on any axioms
+'ConwayThrackle.check_theta333QuasiDCEL' depends on axioms: [propext]
+'ConwayThrackle.theta333_quasi_thrackle_delta_two' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.LoadedEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.loadedCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.loadedCharge_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.paper_loaded_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.paper_charge_21_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.paper_charge_13_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.paper_charge_9_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.paper_face_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.paper_word_loads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.paper_f2_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.loadedWitnessRP2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.sanity_loadedWitness_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.MinDegreeTwo' does not depend on any axioms
+'ConwayThrackle.IsCycleGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.TwelveVertexProperty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.theta248Edges' does not depend on any axioms
+'ConwayThrackle.theta248Graph' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.db662Edges' does not depend on any axioms
+'ConwayThrackle.db662Graph' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.card_edges_theta248Graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.card_edges_db662Graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.cycNext_eq_add_one' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.hasSimpleCycle_iff_isContained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.GraphPath' does not depend on any axioms
+'ConwayThrackle.GraphCycle' does not depend on any axioms
+'ConwayThrackle.GraphCycle.hasSimpleCycle' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.HasThetaIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.HasEightIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.HasDumbbellIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.BicyclicWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.NoDoubleGap' does not depend on any axioms
+'ConwayThrackle.FaceSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.FaceSystem.Pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.FaceSystem.sideEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.FaceSystem.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.FaceSystem.word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.FaceSystem.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.CellularFaceWalks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.SimonLemmaS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.ThrackleSetting' does not depend on any axioms
+'ConwayThrackle.PammerTheoremP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.SimonNoFourCycle' does not depend on any axioms
+'ConwayThrackle.SimonEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.three_mul_runStarts_le_nonSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.load_le_four_of_eq_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.load_le_three_of_eq_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.load_le_six_of_eq_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.load_le_sub_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.load3_le_two_of_eq_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.load3_le_six_of_eq_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.load3_le_sub_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.paper_word_loads3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.decagonGap3Word' does not depend on any axioms
+'ConwayThrackle.decagonGap3Word_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.cycShift_congr' does not depend on any axioms
+'ConwayThrackle.cycShift_mod' depends on axioms: [propext]
+'ConwayThrackle.cycShift_add_self' depends on axioms: [propext]
+'ConwayThrackle.cycShift_inj' depends on axioms: [propext]
+'ConwayThrackle.cycShift_surj' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.cycShift_prev_succ' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.cyc_forall_of_prev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.cyc_edge_injective' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.card_inter_edges_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.copy_of_edgeList' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.thetaHexIndex' depends on axioms: [propext]
+'ConwayThrackle.thetaHexIndex_inj' depends on axioms: [propext]
+'ConwayThrackle.theta_of_hex_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.db662_of_hexes' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.CellularFaceWalks.vset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.CellularFaceWalks.eset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.CellularFaceWalks.mem_vset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.CellularFaceWalks.mem_eset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.CellularFaceWalks.walk_mem_vset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.CellularFaceWalks.sideEdge_mem_eset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.CellularFaceWalks.walk_mem_sideEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.CellularFaceWalks.walk_prev_mem_sideEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.CellularFaceWalks.mem_vset_of_mem_eset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.CellularFaceWalks.adj_walk_prev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.CellularFaceWalks.adj_walk_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.CellularFaceWalks.card_vset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.CellularFaceWalks.card_eset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.CellularFaceWalks.opp_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.CellularFaceWalks.across_opp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.CellularFaceWalks.word_eq_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.CellularFaceWalks.sideEdge_mem_eset_across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.CellularFaceWalks.across_eq_of_sideEdge_mem_eset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConwayThrackle.CellularFaceWalks.sideEdge_not_mem_eset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.CellularFaceWalks.hasSimpleCycle_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.CellularFaceWalks.handshake' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.HexRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.HexRep.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.HexRep.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.SimonLemmaS.eq_of_hex_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.SimonLemmaS.across_ne_self_of_hex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.SimonLemmaS.deg_across_hex_ge_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.SimonLemmaS.exists_hexRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.SimonLemmaS.hexPair_cards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.SimonLemmaS.no_extra_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.SimonLemmaS.hex_face_counting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.SimonLemmaS.twelve_contra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.SimonLemmaS.across_eq_of_six_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.SimonLemmaS.across_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.SimonLemmaS.maxRun_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.SimonLemmaS.noUnitGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.SimonLemmaS.maxRun_two_of_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.SimonLemmaS.theta_of_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.SimonLemmaS.dbl_gap_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.SimonLemmaS.noDoubleGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.deg_ne_eight_of_c8free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.six_balance_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.CellularFaceWalks.toLoaded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.paper_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.core_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.finrank_range_eq_of_ker_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.zmod2_eq_of_add_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.zmod2_add_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.sumRestrictMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.sumRestrictMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.diffMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.diffMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.SameParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.sameParityCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.scoppettoDiagEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.scoppettoD_eq_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.scoppettoDiagEntry_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.scoppettoDiagEntry_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.jid_mulVec_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.mem_ker_jid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.not_sameParity_of_count_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.rank_JID_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.rank_JID_of_zero_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.rank_JID_of_zero_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.rank_JID' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.disjointEdgeGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.instDecidableRelDisjointEdgeGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.disjointEdgeGraph_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.componentIncidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.componentIndicatorMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.connectedComponentMk_disjointEdgeGraph_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConwayThrackle.componentIndicatorMap_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.card_components_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.componentIncidence_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.scoppettoBc_mulVec_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.scoppettoBc_mulVec_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.eq_of_disjointEdgeGraph_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.scoppettoBc_mulVec_eq_zero_iff_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.scoppettoB_mulVec_inl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.scoppettoB_mulVec_inr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.ker_scoppettoB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.rank_B_add_card_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.rank_B_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.sum_scoppettoBv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.componentIncidence_mulVec_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.componentIncidence_apply_of_subsingleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.card_components_of_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.rank_componentIncidence_of_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.rank_B_of_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.paper_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.sameParityCount_c4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.sameParityCount_k5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.sameParityCount_k33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.rank_JID_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.edgesIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.degIn' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.restrictTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.restrictTo_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.edgeFinset_restrictTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.degree_restrictTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.degree_restrictTo_of_notMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.two_mul_edgesIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.degIn_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.two_mul_edgesIn_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.degIn_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.edgesIn_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.edgesIn_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.hasSimpleCycle_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.edgesIn_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.minDegreeTwo_induce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.not_isCycleGraph_induce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.exists_split_of_not_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.small_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.main_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.reduce_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.natCard_edgeSet_induce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.edgesIn_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.paper_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.coreChi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.twelveVertexProperty_of_pammer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.paper_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.coreChi_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.rat_bound_of_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.nat_bound_of_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.free_of_isContained' does not depend on any axioms
+'ConwayThrackle.bound_of_core_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.paper_c8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.paper_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.theta248' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.dumbbell662' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.theta248_adj_iff' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.dumbbell662_adj_iff' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.theta248_eq' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.dumbbell662_eq' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.prop_f2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.prop_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.lem_loads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.lem_loads3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.lem_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.cor_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.lem_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.prop_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.lem_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.thm_c8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.thm_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.emptyThrackle' does not depend on any axioms
+'ConwayThrackle.allThrackle' does not depend on any axioms
+'ConwayThrackle.free_bot_of_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.natCard_edgeSet_eq_zero_of_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.pammer_emptyThrackle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.cycleGraph_adj_zero_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.noFourCycle_emptyThrackle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.embedding_emptyThrackle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.emptyThrackle_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.emptyThrackle_not_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.cycleGraph_free_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.theta248_adj_zero_two' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.theta248_not_adj_zero_one' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.dumbbell662_adj_zero_one' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.dumbbell662_not_adj_zero_two' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.top4_card_edgeSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.top4_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.top4_minDegreeTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.top4_not_isCycleGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.not_pammer_allThrackle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.not_noFourCycle_allThrackle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.top4_no_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.not_embedding_allThrackle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.top3_isCycleGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.bot1_not_minDegreeTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.bot1_not_isCycleGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.twelveVertexProperty_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.top4_not_twelveVertexProperty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c7Graph' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.c7Faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c7Faces_sideEdge_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c7Faces_opp_opp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c7Faces_opp_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c7Faces_sideEdge_opp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c7Faces_two_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c7Faces_covers_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c7_card_edgeSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c7Walks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c7Walks_deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c7Faces_no_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.simonLemmaS_c7Walks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c7Tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c7Tail_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c7Tail_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c7Tail_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c7TailSym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.twelveVertexProperty_c7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.c7Walks_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.emptyWalks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.simonLemmaS_emptyWalks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.zmod2_ne_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.emptyThrackle_core_vacuous' does not depend on any axioms
+'ConwayThrackle.GraphPath.liftLE' does not depend on any axioms
+'ConwayThrackle.GraphCycle.liftLE' does not depend on any axioms
+'ConwayThrackle.bicyclicWitness_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.BicyclicProof.isChain_append_getElem_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.BicyclicProof.nodup_cons_append_singleton' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.BicyclicProof.exists_maximal_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.GraphPath.ofList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.GraphPath.ofEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.GraphPath.ofEnds_vert_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.GraphPath.ofEnds_vert_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.GraphPath.ofEnds_vert_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.GraphPath.ofEnds_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.GraphPath.ofEnds_eq_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.GraphPath.ofEnds_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.GraphCycle.ofList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.GraphCycle.ofList_vert_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.GraphCycle.ofList_vert_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.GraphCycle.ofList_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.GraphCycle.ofList_mem_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.BicyclicProof.hasThetaIn_ofEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.BicyclicProof.hasEightIn_ofList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.BicyclicProof.hasDumbbellIn_ofList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.BicyclicProof.hasThetaIn_of_cycle_ear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.BicyclicProof.rotate_cycle_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.BicyclicProof.exists_cycle_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.BicyclicProof.bicyclic_of_ear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.BicyclicProof.bicyclic_or_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.BicyclicProof.card_touching_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.BicyclicProof.fromEdgeSet_adj_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.BicyclicProof.bicyclic_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.bicyclic_of_card_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.paper_bicyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.GraphPath.vert_congr' does not depend on any axioms
+'ConwayThrackle.GraphPath.adj_succ' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.BicyclicProof.twoPathsVert' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.BicyclicProof.twoPathsVert_of_le' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.BicyclicProof.twoPathsVert_of_lt' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.BicyclicProof.twoPaths_one_le' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.BicyclicProof.twoPathsVert_injective' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.BicyclicProof.twoPathsVert_adj' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.GraphCycle.ofTwoPaths' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.GraphCycle.ofTwoPaths_mem_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.theta_card_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.HasThetaIn.exists_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.WallPt' does not depend on any axioms
+'ConwayThrackle.G21Fam.instDecidableWallPt' does not depend on any axioms
+'ConwayThrackle.G21Fam.wallPt_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.port' does not depend on any axioms
+'ConwayThrackle.G21Fam.port_of_true' depends on axioms: [propext]
+'ConwayThrackle.G21Fam.port_of_false' depends on axioms: [propext]
+'ConwayThrackle.G21Fam.port_cases' does not depend on any axioms
+'ConwayThrackle.G21Fam.port_lt' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G21Fam.port_valid' does not depend on any axioms
+'ConwayThrackle.G21Fam.port_even' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G21Fam.BWVert' does not depend on any axioms
+'ConwayThrackle.G21Fam.vx' does not depend on any axioms
+'ConwayThrackle.G21Fam.vy' does not depend on any axioms
+'ConwayThrackle.G21Fam.vk' does not depend on any axioms
+'ConwayThrackle.G21Fam.wallPt_v' does not depend on any axioms
+'ConwayThrackle.G21Fam.vk_cases' does not depend on any axioms
+'ConwayThrackle.G21Fam.vk_lt' does not depend on any axioms
+'ConwayThrackle.G21Fam.bw_ext' does not depend on any axioms
+'ConwayThrackle.G21Fam.mkV' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G21Fam.vx_mkV' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G21Fam.vy_mkV' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G21Fam.vk_mkV' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G21Fam.attV' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G21Fam.ptV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.BWAdj' does not depend on any axioms
+'ConwayThrackle.G21Fam.instDecidableBWAdj' does not depend on any axioms
+'ConwayThrackle.G21Fam.BWAdj.symm'' does not depend on any axioms
+'ConwayThrackle.G21Fam.BWAdj.irrefl'' depends on axioms: [propext]
+'ConwayThrackle.G21Fam.blowWall' depends on axioms: [propext]
+'ConwayThrackle.G21Fam.instDecidableRelBlowWall' depends on axioms: [propext]
+'ConwayThrackle.G21Fam.blowWall_adj' depends on axioms: [propext]
+'ConwayThrackle.G21Fam.adj_mk' depends on axioms: [propext]
+'ConwayThrackle.G21Fam.blown21' does not depend on any axioms
+'ConwayThrackle.G21Fam.blown21_iff' depends on axioms: [propext]
+'ConwayThrackle.G21Fam.blown21_white' depends on axioms: [propext]
+'ConwayThrackle.brickWall' depends on axioms: [propext]
+'ConwayThrackle.G21Vert' does not depend on any axioms
+'ConwayThrackle.G21' depends on axioms: [propext]
+'ConwayThrackle.G21Fam.card_subtype_add_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.WallPts' does not depend on any axioms
+'ConwayThrackle.G21Fam.MarkedPts' does not depend on any axioms
+'ConwayThrackle.G21Fam.card_WallPts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.bwEnum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.bwEnum_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.bwEnum_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.card_BWVert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.blown_mem_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.blown_mem_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.blownEnum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.blownEnum_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.blownEnum_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.card_marked21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.card_G21Vert_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.card_G21Vert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.card_marked_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.card_brickWallVert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.HorizIdx' does not depend on any axioms
+'ConwayThrackle.G21Fam.card_HorizIdx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.hexE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.horE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.wallPt_vert_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.wallPt_vert_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.verE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.sym2_eq_of_eq' does not depend on any axioms
+'ConwayThrackle.G21Fam.hexE_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.horE_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.verE_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.edgeFinset_blowWall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.hexE_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.horE_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.verE_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.disjoint_hex_hor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.disjoint_hexhor_ver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.card_edges_blowWall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.card_edges_G21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.card_edges_brickWall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21_calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.bwColor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.bwColor_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.bwColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.isBipartite_blowWall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.adj_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.adj_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.adj_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.adj_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.minDegreeTwo_blowWall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.reach_hex_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.reach_hex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.reach_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.reach_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.reach_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.reach_line'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.connected_blowWall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.isBipartite_G21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.minDegreeTwo_G21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.connected_G21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.tendsto_G21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.exists_cross' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G21Fam.card_cross_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.cyc_no_rev' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G21Fam.cyc_prev_ne_next' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G21Fam.adj_cases' depends on axioms: [propext]
+'ConwayThrackle.G21Fam.lip_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.lip_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.edge_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.odd_nbr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.same_pt_hex' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G21Fam.marked_ext' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G21Fam.cross_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.cross_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.steps_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.cyc_no_rev_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.cyc_black_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.pick_row' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G21Fam.step_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.step_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.step_horiz' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G21Fam.cyc_one_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.cyc_vert_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.cyc_column_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.cyc_two_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.cycle_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.blown_visit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.InBrick' does not depend on any axioms
+'ConwayThrackle.G21Fam.hbl_false' depends on axioms: [propext]
+'ConwayThrackle.G21Fam.bw0_eq' depends on axioms: [propext]
+'ConwayThrackle.G21Fam.brickWall_cycle_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.brickWall_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.brickWall_six_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.brickWall_lem_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.G21_hbl' depends on axioms: [propext]
+'ConwayThrackle.G21Fam.fiber_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.fiber_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.G21_cycle_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21_cycle_ge_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21_six_cycle_hexagon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21_no_c4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21_no_c8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21_cycleGraph4_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21_cycleGraph8_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.path_adj' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G21Fam.idx_cases' depends on axioms: [propext]
+'ConwayThrackle.G21Fam.theta_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.twoPathsCyc' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G21Fam.twoPathsCyc_P' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G21Fam.twoPathsCyc_Q' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G21Fam.twoPathsCyc_inj' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G21Fam.twoPathsCyc_adj' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G21Fam.cycles_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.eight_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.disj_cycles_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.path_par' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.vk_even_of_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.theta_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.G21_theta_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.hex_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.G21_eight_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21Fam.G21_dumbbell_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21_witness_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.paper_family_G21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Vert' does not depend on any axioms
+'ConwayThrackle.G13Vert.equivSum' does not depend on any axioms
+'ConwayThrackle.instDecidableEqG13Vert' depends on axioms: [Quot.sound]
+'ConwayThrackle.instFintypeG13Vert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.card_G13Vert_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.card_G13Vert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.fl' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.fr' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.fl_val' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.fr_val' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.s6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.p6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.s6_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.p6_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.adjB' does not depend on any axioms
+'ConwayThrackle.G13Fam.adjB_symm' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.adjB_irrefl' depends on axioms: [propext]
+'ConwayThrackle.G13' depends on axioms: [propext]
+'ConwayThrackle.instDecidableRelG13' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.G13_adj_iff' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.adj_hx_hx' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.adj_hx_la' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.adj_hx_lc' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.adj_hx_ld' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.adj_la_hx' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.adj_la_la' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.adj_lc_hx' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.adj_ld_hx' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.not_adj_la_lc' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.not_adj_la_ld' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.not_adj_lc_la' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.not_adj_lc_lc' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.not_adj_lc_ld' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.not_adj_ld_la' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.not_adj_ld_lc' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.not_adj_ld_ld' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.EdgeIdx' does not depend on any axioms
+'ConwayThrackle.G13Fam.edgeOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.edgeOf_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.edgeOf_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.exists_edgeOf_hx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.exists_edgeOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.edgeFinset_G13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.card_edges_G13_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.card_edges_G13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13_calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.col_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.isBipartite_G13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.minDegreeTwo_G13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.reach_in_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.reach_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.reach_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.reach_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.reach_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.connected_G13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13_ratio_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.tendsto_G13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.cycPos' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.cyc_adj_next' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.cyc_adj_prev' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.cyc_prev_ne_next' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.cycNext_bijective' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.cycPrev_bijective' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.cyc_const' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.even_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.sum_step_eq_sum_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.cyc_no_funnel' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.kind' does not depend on any axioms
+'ConwayThrackle.G13Fam.ic' does not depend on any axioms
+'ConwayThrackle.G13Fam.jc' does not depend on any axioms
+'ConwayThrackle.G13Fam.ev' does not depend on any axioms
+'ConwayThrackle.G13Fam.aI' does not depend on any axioms
+'ConwayThrackle.G13Fam.bd' does not depend on any axioms
+'ConwayThrackle.G13Fam.pi3' does not depend on any axioms
+'ConwayThrackle.G13Fam.pj' does not depend on any axioms
+'ConwayThrackle.G13Fam.sc' does not depend on any axioms
+'ConwayThrackle.G13Fam.kind_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.kind_zero' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.aI_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.ev_le' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.bd_le' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.aI_kind' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.ev_kind' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.kind_one_split' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.bd_split' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.hex_inner_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.cd_nbr_hex' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.la_inner_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.jflip' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.cd_jflip_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.iflip' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.bd_iflip_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.lala' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.la_la_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.hex_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.s1_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.s1_move' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.s1_funnel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.s2_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.s2_move' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.s2_funnel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.s3_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.s3_move' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.s3_funnel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.kcount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.npCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.inCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.outCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.kcount_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.no_two_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.la_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.cd_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.hexside_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.innerside_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.kind_ne_of_kcount_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.exists_of_kcount_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.jT' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.cdX' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.iT' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.abT' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.aX' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.eX' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.bdX' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.jcut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.icut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.ab_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.kcount_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.cycle_funnel_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.s1_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.s2_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.s3_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.s0_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.cycle_classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.cyc_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.six_cycle_hex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.hex_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13_cycle_classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13_cycle_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13_six_cycle_hexagon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13_no_c4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13_no_c8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13_cycleGraph4_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13_cycleGraph8_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13_ten_cycle_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.pvert' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.pvert_of_le' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.pvert_fin' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.pvert_zero' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.pvert_last' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.pvert_adj' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.pvert_inj' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.TwoP' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.twoP_symm' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.twoP_pv' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.pcv' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.pcv_inj' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.pcv_adj' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.pathCyc' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.pathCyc_vert_le' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.pathCyc_mem_Y' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.card_le_of_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.tri' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.three_path_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.mapPath' does not depend on any axioms
+'ConwayThrackle.G13Fam.hexSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.hexSet_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.mem_hexSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.hex_kind' does not depend on any axioms
+'ConwayThrackle.G13Fam.npCount_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.cycPrev_one' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.cycNext_one' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.twoPath_summary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.theta_hex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.theta_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.theta_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.eight_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.dumbbell_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.t248P' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.t248Q' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.t248R' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.t248P_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.t248Q_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.t248R_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13Fam.t248P_adj' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.t248Q_adj' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.t248R_adj' depends on axioms: [propext, Quot.sound]
+'ConwayThrackle.G13Fam.t248PQ' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.t248PR' depends on axioms: [propext]
+'ConwayThrackle.G13Fam.t248QR' depends on axioms: [propext]
+'ConwayThrackle.G13_theta_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13_witness_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13_theta248_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.paper_family_G13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.IsPlaneDrawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.IsStraightLinePlanar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G21_isStraightLinePlanar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.G13_isStraightLinePlanar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.k4PlanarPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.k4SquarePos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.k4_isPlaneDrawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.k4_isStraightLinePlanar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.not_k4_square_isPlaneDrawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.not_k5_isStraightLinePlanar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.lem_bicyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.twelveVertexProperty_of_witness_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.lem_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayThrackle.thm_families' depends on axioms: [propext, Classical.choice, Quot.sound]

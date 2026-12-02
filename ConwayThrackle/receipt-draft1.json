@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "target": "ConwayThrackle.PaperDraft1",
+  "mode": "full_kernel_build",
+  "verify_file": "ConwayThrackle/VerifyDraft1.lean",
+  "source_files": 6,
+  "declarations_verified": 151,
+  "allow_native_decide": false,
+  "axioms_stdout_sha256": "084bb9d867ef022a18535a4bace251606b338fd6d0e807669aaa2c26a6319f91",
+  "command": "lake build ConwayThrackle.PaperDraft1 && lake env lean ConwayThrackle/VerifyDraft1.lean > ConwayThrackle/axioms-draft1.out",
+  "exit_code": 0,
+  "note": "Receipt for the Draft 1 paper module of papers/conway-thrackle/draft1. axioms-draft1.out is the standard output of `lake env lean ConwayThrackle/VerifyDraft1.lean`; every one of its 151 entries reports a subset of [propext, Classical.choice, Quot.sound] (none reports sorryAx, Lean.ofReduceBool or Lean.trustCompiler). VerifyDraft1.lean lists every public theorem of the import closure of ConwayThrackle.PaperDraft1: the modules Basic, DischargingLadder, HexDecBarrier, BicyclicAndF2 and PaperDraft1. Definitions, structures and Mathlib declarations are not listed. The finding's receipt (receipt.json, for Verify.lean) is unchanged.",
+  "inputs_sha256": {
+    "ConwayThrackle.lean": "62e766ea5e63faa4d07777098cd83a17479ec7f4678e856e7e3ad13afabe1ec0",
+    "ConwayThrackle/Basic.lean": "9564190915d66bf6bfb91d94661a36248bc0717bc4ca7ac95e49b1a56c6c5002",
+    "ConwayThrackle/BicyclicAndF2.lean": "c3aef601d89260d3d895a106a70eac5a439667d98d57aaf14c859ec0e846420c",
+    "ConwayThrackle/DischargingLadder.lean": "eca40c049d24440904e7d376a5dedbbfa683dd45d7e065e190ee67223834533d",
+    "ConwayThrackle/HexDecBarrier.lean": "5bfce32e700e0b87353fec108771fa10450eee7013109f5105670e993535a988",
+    "ConwayThrackle/PaperDraft1.lean": "60d5fc62b89ad9555a6a7854ac423db018aac7fbf153dfc6dad142505d648146",
+    "ConwayThrackle/VerifyDraft1.lean": "a45526bc6c725a427c4ff19b166d4ad60992d41c59778092551c67f21acd0b7e",
+    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

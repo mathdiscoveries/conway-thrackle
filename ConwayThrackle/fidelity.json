@@ -1,0 +1,567 @@
+{
+  "schema_version": 2,
+  "target": "ConwayThrackle",
+  "spec_module": "Challenge",
+  "source_doc": "claims.md",
+  "sources_sha256": "76c796e10379f2de83d5caafca97fc696667c6e11cfb630ea46999d81f8a2d45",
+  "packet_sha256": "5aba142bae49a6a4cc005ba4dfe103272b512753ca18b7c4a0568e9a3e9bd681",
+  "first_reading_sha256": "14a46ca6d2f5b8823939336c9bee50739218cb832cc5447b83a18069829863fe",
+  "spec_author": {
+    "model": "antigravity-gemini",
+    "family": "google"
+  },
+  "auditors": [
+    {
+      "seat": "lean-auditor-blind",
+      "model": "claude-opus-5-5-high",
+      "family": "anthropic",
+      "harness": "agy",
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "first_reading_sha256": "14a46ca6d2f5b8823939336c9bee50739218cb832cc5447b83a18069829863fe"
+    }
+  ],
+  "scope": "All 18 Challenge.lean theorems of ConwayThrackle. 14 compared Draft 1 claims (comparator.json): 9 unconditional (prop_f2, prop_rank, lem_loads, lem_loads3, lem_charge, cor_charge, lem_bicyclic, lem_wall, thm_families, the last including crossing-free straight-line plane drawings IsStraightLinePlanar of G_21(r) and G_13(r) in R x R) and 5 parameterized over the 4 atomic published literature interfaces PammerTheoremP, SimonNoFourCycle, SimonLemmaS, SimonEmbedding (lem_words, prop_core, lem_reduce, thm_c8, thm_theta; thrackleability is an abstract subgraph-closed predicate ThrackleSetting), plus 4 unconditional SimpleGraph adjacency helpers (G21Fam.BWAdj.symm', G21Fam.BWAdj.irrefl', G13Fam.adjB_symm, G13Fam.adjB_irrefl). All 15 binder-bearing theorems carry full unstripped Sanity.lean non-vacuity witnesses (the 4 interfaces inhabited simultaneously by emptyThrackle and c7Walks/emptyWalks); lem_loads, lem_loads3 and thm_families are closed propositions. Not claimed and open: Conway's general thrackle conjecture for n >= 13, thrackleability of theta(2,4,8) and DB(6,6,2), sharpness of 9/7, and graphs containing 8-cycles; the families G_21(r), G_13(r) are not claimed to be thrackleable.",
+  "external_hypotheses": [],
+  "documented_literature_interfaces": [
+    {
+      "name": "ConwayThrackle.PammerTheoremP",
+      "class": "external_literature_not_in_mathlib",
+      "cited_result": "Theorem P: any thrackle on at most 12 vertices has at most as many edges as vertices.",
+      "citation": "J. Pammer (2014), Rotation systems and good drawings, Master's thesis, Graz University of Technology, Observation 5.16 (computer-assisted), as stated in D. G. Simon (2026), arXiv:2610.31589v2, Theorem P.",
+      "used_by": [
+        "ConwayThrackle.thm_c8",
+        "ConwayThrackle.thm_theta"
+      ],
+      "lean_field": "edges_le_vertices : forall {V : Type} [Finite V] (G : SimpleGraph V), T.Thrackleable G -> Nat.card V <= 12 -> Nat.card G.edgeSet <= Nat.card V",
+      "atomicity_audit": "Single field restating exactly the cited small-graph bound; no discharging, facial-word, excluded-subgraph or Euler content. Finite V makes both Nat.card values true counts.",
+      "nonvacuity": "Sanity.pammer_empty (emptyThrackle satisfies it) and Sanity.not_pammer_all (fails for the all-graphs predicate), so it is consistent and non-trivial; bound jointly with all other binders in thm_c8_nonvacuous and thm_theta_nonvacuous."
+    },
+    {
+      "name": "ConwayThrackle.SimonNoFourCycle",
+      "class": "external_literature_not_in_mathlib",
+      "cited_result": "Theorem E(i): a thrackleable graph contains no 4-cycle.",
+      "citation": "L. Lovasz, J. Pach, M. Szegedy (1997), On Conway's thrackle conjecture, Discrete Comput. Geom. 18, 369-376, as stated in D. G. Simon (2026), arXiv:2610.31589v2, Theorem 2(i).",
+      "used_by": [
+        "ConwayThrackle.lem_reduce",
+        "ConwayThrackle.thm_c8",
+        "ConwayThrackle.thm_theta"
+      ],
+      "lean_field": "no_c4 : forall {V : Type} (G : SimpleGraph V), T.Thrackleable G -> (SimpleGraph.cycleGraph 4).Free G",
+      "atomicity_audit": "Single field, the classical C_4 obstruction; nothing else assumed.",
+      "nonvacuity": "Sanity.noFourCycle_empty and Sanity.not_noFourCycle_all; bound jointly in lem_reduce_nonvacuous, thm_c8_nonvacuous, thm_theta_nonvacuous."
+    },
+    {
+      "name": "ConwayThrackle.SimonLemmaS",
+      "class": "external_literature_not_in_mathlib",
+      "cited_result": "The five cited assertions of Lemma S: even face degrees, face degrees >= 6, faces of degree <= 12 are simple cycles, no immediate return along an edge, distinct hexagonal faces vertex-disjoint.",
+      "citation": "D. G. Simon (2026), arXiv:2610.31589v2, proof of Lemma 4 and Lemma 5 (BARRIERS.md: Lemmas 3(i), 4, 5), drawing on Lovasz-Pach-Szegedy (1997) and Cairns-Nikolayevsky (2009).",
+      "used_by": [
+        "ConwayThrackle.lem_words",
+        "ConwayThrackle.prop_core",
+        "via SimonEmbedding: ConwayThrackle.thm_c8, ConwayThrackle.thm_theta"
+      ],
+      "lean_field": "deg_even, deg_ge_six, short_simple (deg f <= 12 -> Function.Injective (walk f)), no_return (walk f (i - 1) != walk f (i + 1)), hex_disjoint (distinct degree-6 faces share no walk vertex)",
+      "atomicity_audit": "Exactly five fields. The sixth assertion of Draft 1 Lemma S (no edge has the same hexagonal face on both sides) is NOT a field: it is derivable from short_simple, since an injective 6-walk carries each edge at exactly one position (equal side edges at positions i, j force j = i, or i - 2 = i mod 6, impossible), while opp_ne requires the opposite side to be a different position. No run/gap bound, facial-word statement, excluded-subgraph statement or discharging inequality is assumed; TwelveVertexProperty, C_8-freeness and theta/dumbbell-freeness enter lem_words/prop_core as separate graph hypotheses.",
+      "nonvacuity": "Sanity.simonLemmaS_c7 (C_7 in RP^2, one face of degree 14) and simonLemmaS_emptyWalks; negative test Sanity.simonLemmaS_no_square; bound jointly in lem_words_nonvacuous and prop_core_nonvacuous."
+    },
+    {
+      "name": "ConwayThrackle.SimonEmbedding",
+      "class": "external_literature_not_in_mathlib",
+      "cited_result": "Theorem E(ii),(iii) with Lemma S: a connected thrackleable graph of minimum degree >= 2 that is not a cycle has a cellular embedding in the sphere if bipartite and a cellular parity embedding in the projective plane otherwise, with the cited properties of Lemma S.",
+      "citation": "L. Lovasz, J. Pach, M. Szegedy (1997), Discrete Comput. Geom. 18, 369-376; G. Cairns, Y. Nikolayevsky (2009), Generalized thrackle drawings of non-bipartite graphs, Discrete Comput. Geom. 41, 119-134; D. G. Simon (2026), arXiv:2610.31589v2, Theorem 2(ii),(iii) and Lemmas 4-5.",
+      "used_by": [
+        "ConwayThrackle.thm_c8",
+        "ConwayThrackle.thm_theta"
+      ],
+      "lean_field": "embedding : forall {V : Type} [Finite V] (G : SimpleGraph V), T.Thrackleable G -> G.Connected -> MinDegreeTwo G -> not IsCycleGraph G -> exists E : CellularFaceWalks G, (G.IsBipartite -> E.chi = 2) and (not G.IsBipartite -> E.chi = 1) and SimonLemmaS E",
+      "atomicity_audit": "Asserts only existence of the combinatorial facial-walk data of the cited embedding (Euler count, double edge cover) with the five cited Lemma S assertions; it records less than a parity embedding (no rotation system, no parity condition), so it assumes no more than the literature. It assumes no TwelveVertexProperty (derived in the library from PammerTheoremP), no run/gap bounds, and not the sixth Lemma S assertion.",
+      "nonvacuity": "Sanity.embedding_empty and Sanity.not_embedding_all; bound jointly in thm_c8_nonvacuous and thm_theta_nonvacuous."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "helper_bw_adj_symm",
+      "is_main": false,
+      "role": "helper",
+      "informal_statement": "For any marking `bl : ℕ → ℕ → Bool` and coordinates `(x, y, k)` and `(x', y', k')`, the coordinate-level adjacency relation `BWAdj bl` defining `W_r` and `blowWall r bl` (and in particular `G_21(r)`) is symmetric: if `BWAdj bl x y k x' y' k'`, then `BWAdj bl x' y' k' x y k`.",
+      "lean_theorem": "ConwayThrackle.G21Fam.BWAdj.symm'",
+      "lean_statement_sha256": "1a0fe9418eb92f2efb443d87b5a5561a2c36029294cb21698df0498a57e8eb6c",
+      "nonvacuous_witness": "ConwayThrackle.Sanity.bwAdj_symm_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering: for every marking bl and all naturals x y k x' y' k', BWAdj bl x y k x' y' k' implies BWAdj bl x' y' k' x y k (symmetric on all of N^3 x N^3). Kernel statement: the same implication with all 8 binders implicit, over arbitrary naturals (strictly more general than vertices of BWVert). claims.md states exactly this. The five BWAdj clauses (hexagon edge mod 6, horizontal right/left via port 0/4, vertical up/down from x+y even via port 2) are pairwise mirrored, so symmetry is the intended well-formedness fact feeding blowWall.symm. Seat check: symmetry confirmed on a 8x8x7 coordinate box for the empty, full and blown21 markings. Witness bwAdj_symm_nonvacuous instantiates the hypothesis with the horizontal edge (0,0,0)-(1,0,0) of the empty marking."
+    },
+    {
+      "claim_id": "helper_bw_adj_irrefl",
+      "is_main": false,
+      "role": "helper",
+      "informal_statement": "For any marking `bl : ℕ → ℕ → Bool` and coordinate triple `(x, y, k)`, the coordinate-level adjacency relation `BWAdj bl` defining `W_r` and `blowWall r bl` is irreflexive (loopless): `¬ BWAdj bl x y k x y k`.",
+      "lean_theorem": "ConwayThrackle.G21Fam.BWAdj.irrefl'",
+      "lean_statement_sha256": "e6deaa14cd3124e85dadbd6cad595eeabdc26aa3832747f817ba88b150af5f50",
+      "nonvacuous_witness": "ConwayThrackle.Sanity.bwAdj_irrefl_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering: BWAdj bl x y k x y k implies False for all bl, x, y, k (stated on arbitrary naturals). Kernel statement identical (4 implicit binders). claims.md states irreflexivity of BWAdj bl on every coordinate triple. Clause 1 would need (k+1) % 6 = k, impossible for every natural k; clauses 2-5 need x = x+1 or y = y+1. This is exactly blowWall.loopless. Seat check: irreflexivity confirmed on the same coordinate box. Witness bwAdj_irrefl_nonvacuous instantiates bl, x, y, k."
+    },
+    {
+      "claim_id": "helper_g13_adj_symm",
+      "is_main": false,
+      "role": "helper",
+      "informal_statement": "For every `r : ℕ` and all vertices `u, v : G13Vert r`, the executable Boolean adjacency function `G13Fam.adjB r` defining `G_13(r)` is symmetric: `adjB r u v = adjB r v u`.",
+      "lean_theorem": "ConwayThrackle.G13Fam.adjB_symm",
+      "lean_statement_sha256": "be929cd913e6138b484d55d747e51e170b921fceabf5ba81295cc13fe5518389",
+      "nonvacuous_witness": "ConwayThrackle.Sanity.adjB_symm_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering: for every r and u v : G13Vert r, adjB r u v = adjB r v u. Kernel statement identical (r implicit, 3 binders). claims.md states exactly this. Each mixed-constructor case of adjB is mirrored by its transposed case (hx-la vs la-hx, hx-lc vs lc-hx, hx-ld vs ld-hx) with the same index equations, and the hx-hx and la-la cases are symmetric relations; this is what G13.symm uses. Seat check: symmetry verified exhaustively on G13Vert r for r = 0..4. Witness adjB_symm_nonvacuous uses r = 1 with two hexagon vertices."
+    },
+    {
+      "claim_id": "helper_g13_adj_irrefl",
+      "is_main": false,
+      "role": "helper",
+      "informal_statement": "For every `r : ℕ` and every vertex `v : G13Vert r`, the executable Boolean adjacency function `G13Fam.adjB r` defining `G_13(r)` is irreflexive (loopless): `adjB r v v = false`.",
+      "lean_theorem": "ConwayThrackle.G13Fam.adjB_irrefl",
+      "lean_statement_sha256": "43bde59d355627ccfa6d81b275f6e36ac93378cc5a794bcfebc0bc56d26babea",
+      "nonvacuous_witness": "ConwayThrackle.Sanity.adjB_irrefl_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering: adjB r v v = false for every r and v. Kernel statement identical (2 binders). claims.md states exactly this. hx-hx would need (t+1) % 6 = t for t < 6 (impossible), la-la needs e != e, and lc-lc, ld-ld are false by definition. This is G13.loopless. Seat check: irreflexivity verified exhaustively for r = 0..4. Witness adjB_irrefl_nonvacuous uses r = 1."
+    },
+    {
+      "claim_id": "prop_f2",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every finite simple graph `G`, Scoppetto's stacked incidence matrix `B = (B_v; B_c)` over `ZMod 2` satisfies `B^T B = J - I + D`, and hence `rank(J - I + D) <= rank(B)` over `ZMod 2`.",
+      "lean_theorem": "ConwayThrackle.prop_f2",
+      "lean_statement_sha256": "b73d5c400099543d8d6043d51136781fab1366c3ce49c791339d5cbd0bdb9eb0",
+      "nonvacuous_witness": "ConwayThrackle.Sanity.prop_f2_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering: for every Fintype V with decidable equality and adjacency, over ZMod 2, (scoppettoB G)^T * scoppettoB G = scoppettoJ G - 1 + scoppettoD G and rank(J - 1 + D) <= rank(B). Kernel statement: identical conjunction; 1 is the identity on G.edgeSet; scoppettoD has diagonal entry (|E| : ZMod 2) + 1 - (edgeDegSum e : ZMod 2) using ring subtraction (no truncation), and edgeDegSum of a non-loop edge s(u,v) is d(u) + d(v). claims.md: B = (B_v; B_c), B^T B = J - I + D, hence rank(J - I + D) <= rank(B), with D_ee = m + 1 - (d(u) + d(v)) in ZMod 2. All three agree. Seat check: identity and rank inequality hold on C_4, K_4, K_5, K_{3,3}, P_4 and on all 1024 labelled graphs on 5 vertices plus 600 random graphs on 6-7 vertices. Witness prop_f2_nonvacuous: Fin 1 with the empty graph."
+    },
+    {
+      "claim_id": "prop_rank",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "Let `G` be a finite simple graph with `m >= 1` edges, and let `p` be the number of edges `uv` with `d(u) + d(v) ≡ m (mod 2)`. Then `rank(J - I + D) = m - p + 1` if `p >= 1`, and if `p = 0` it equals `m - 1` for odd `m` and `m` for even `m`. Let `L̄(G)` be the disjoint-edge graph on `E(G)` in which two distinct edges are adjacent when they share no vertex, with `c` connected components `K_1, ..., K_c` and component indicator vectors `χ_i ∈ (ZMod 2)^{E(G)}`. Then `rank(B) = m - c + rank([B_v χ_1 ... B_v χ_c])`. In particular, if `L̄(G)` is connected, then `rank(B) = m` when `G` has a vertex of odd degree, and `rank(B) = m - 1` otherwise.",
+      "lean_theorem": "ConwayThrackle.prop_rank",
+      "lean_statement_sha256": "1b80bcf8a630d64f43adc6bf83c988a50d588e5425c3224e5d8d65d287290818",
+      "nonvacuous_witness": "ConwayThrackle.Sanity.prop_rank_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering: assuming 1 <= |E| and s = sameParityCount G: rank(J - 1 + D) = |E| - s + 1 if s >= 1, else |E| - 1 (|E| odd) or |E| (|E| even); rank(B) = |E| - #components(disjointEdgeGraph G) + rank(componentIncidence G); if disjointEdgeGraph G is connected then rank(B) = |E| when some vertex has odd degree and |E| - 1 otherwise. Kernel statement identical. Nat subtractions are safe: s <= |E| (s counts a subset of edges), |E| >= 1 by hypothesis hm, and #components <= |E| (each component of a graph on the nonempty edge set is nonempty). sameParityCount counts edges with edgeDegSum % 2 = |E| % 2, i.e. d(u) + d(v) = m (mod 2), matching p in claims.md; componentIncidence (v, K) = sum over e in K of (B_v)_{ve} is the column B_v chi_K. claims.md states the same three clauses. Seat check: all three clauses match direct GF(2) rank computations on C_4, K_4, K_5, K_{3,3}, P_4, all labelled 5-vertex graphs with m >= 1 and 600 random 6-7 vertex graphs (0 failures). Witness prop_rank_nonvacuous: K_2 on Fin 2."
+    },
+    {
+      "claim_id": "lem_loads",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Let `w : Fin d → Bool` be a cyclic binary word of length `d` with gaps at least `2` (`NoUnitGap`) and `h` ones (`sixLoad w`). (i) If `d = 10` and `w` has runs at most `2`, then `h <= 4`. (ii) If `d >= 10` and `w` has runs at most `6`, then `h <= d - 4`. (iii) If `d = 10` and `w` has runs at most `1`, then `h <= 3`. (iv) If `d = 12` and `w` has runs at most `3`, then `h <= 6`.",
+      "lean_theorem": "ConwayThrackle.lem_loads",
+      "lean_statement_sha256": "ef8f23743c84347fec141edcf503e565865f48f60ef645b3b55644315cf2b22e",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering: four closed clauses on cyclic Boolean words with NoUnitGap: (i) d = 10, MaxRunLe 2 -> sixLoad <= 4; (ii) every d >= 10, MaxRunLe 6 -> sixLoad <= d - 4; (iii) d = 10, MaxRunLe 1 -> sixLoad <= 3; (iv) d = 12, MaxRunLe 3 -> sixLoad <= 6. Kernel statement identical (0 binders; positivity proofs of d are Nat.zero_lt_succ terms). claims.md (i)-(iv) identical; 'gaps at least 2' = NoUnitGap (no cyclic T F T) and 'runs at most R' = MaxRunLe R (every R + 1 cyclic window contains a false). The Nat subtraction d - 4 sits under 10 <= d. Seat check (exhaustive, literal Lean predicates): all 2^10 and 2^12 words satisfy (i), (iii), (iv) and the d = 10, 12 cases of (ii), each bound attained; (ii) also holds and is attained for d = 13..16. No witness needed (closed proposition)."
+    },
+    {
+      "claim_id": "lem_loads3",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Let `w : Fin d → Bool` be a cyclic binary word of length `d` with gaps at least `3` (`NoUnitGap` and `NoDoubleGap`) and `h` ones (`sixLoad w`). If `d = 10` and `w` has runs at most `1`, then `h <= 2`; if `d = 12` and `w` has runs at most `3`, then `h <= 6`; if `d >= 14` and `w` has runs at most `6`, then `h <= d - 6`.",
+      "lean_theorem": "ConwayThrackle.lem_loads3",
+      "lean_statement_sha256": "7d9667605686b0e31529d22bd71c55c0f4e7849e38a5a20c94355b5b64e33a21",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering: three closed clauses for words with NoUnitGap and NoDoubleGap: d = 10, MaxRunLe 1 -> sixLoad <= 2; d = 12, MaxRunLe 3 -> sixLoad <= 6; d >= 14, MaxRunLe 6 -> sixLoad <= d - 6. Kernel statement identical (0 binders). claims.md identical; 'gaps at least 3' = NoUnitGap and NoDoubleGap (no T F T and no T F F T). d - 6 sits under 14 <= d. Seat check (exhaustive): d = 10 and 12 clauses hold and are attained; the d >= 14 clause holds and is attained for d = 14, 15, 16. No witness needed (closed proposition)."
+    },
+    {
+      "claim_id": "lem_charge",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Let `E` be a `LoadedEmbedding` (`n, m >= 0`, `chi ∈ {1, 2}`, finite face set `Face` with Euler formula `n + |Face| = m + chi`, handshaking `∑_f d(f) = 2m`, even face degrees `d(f) >= 6`, no face of degree `8`, and hexagonal balance `∑_{d(f) = 6} 6 <= ∑_{d(f) >= 10} h(f)`). Let `P, T, Q : ℕ` satisfy `Q <= 6P + 6T` and `Q + T * h(f) <= P * d(f)` for every face `f` with `d(f) >= 10`. Then `(Q - 2P) * m <= Q * (n - chi)` in `ℤ`.",
+      "lean_theorem": "ConwayThrackle.lem_charge",
+      "lean_statement_sha256": "8a65d92bb616f7f8bb0a8f80e016072346a1e4448ecad7fcdf2dd8cf66e2a2d7",
+      "nonvacuous_witness": "ConwayThrackle.Sanity.lem_charge_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering: for every LoadedEmbedding E and naturals P, T, Q with Q <= 6P + 6T and Q + T * sixEdges f <= P * faceDeg f for every face with faceDeg f >= 10, ((Q : Z) - 2P) * m <= Q * ((n : Z) - chi). Kernel statement identical; all subtractions are in Z after casts. claims.md: same hypotheses and consequent in Z, with LoadedEmbedding described exactly by its fields (abstract n, m : N, chi in {1, 2}, finite Face, Euler n + |Face| = m + chi, handshaking, even face degrees >= 6, no octagons, six_balance read as 6 * #hexagonal faces <= sum over faces of degree >= 10 of sixEdges). The blind reader flagged that the packet prints six_balance without parentheses; the only well-typed reading is the one claims.md gives. Witness lem_charge_nonvacuous: loadedWitnessRP2 with P = T = Q = 0."
+    },
+    {
+      "claim_id": "cor_charge",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Let `E` be a `LoadedEmbedding` as in Lemma `lem_charge`. (i) If `h(f) <= 4` whenever `d(f) = 10` and `h(f) <= d(f) - 4` whenever `d(f) >= 12`, then `16 * m <= 21 * (n - chi)` in `ℤ`. (ii) If `h(f) <= 3` whenever `d(f) = 10`, `h(f) <= 6` whenever `d(f) = 12`, and `h(f) <= d(f) - 4` whenever `d(f) >= 14`, then `10 * m <= 13 * (n - chi)` in `ℤ`. (iii) If `h(f) <= 2` whenever `d(f) = 10`, `h(f) <= 6` whenever `d(f) = 12`, and `h(f) <= d(f) - 6` whenever `d(f) >= 14`, then `7 * m <= 9 * (n - chi)` in `ℤ`.",
+      "lean_theorem": "ConwayThrackle.cor_charge",
+      "lean_statement_sha256": "abd3a332dafe546fd23a6abdd5533c769ce79ac7df81e9be393d81f808555084",
+      "nonvacuous_witness": "ConwayThrackle.Sanity.cor_charge_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering: for every LoadedEmbedding, three implications in Z: (a) degree-10 faces sixEdges <= 4 and faces of degree >= 12 sixEdges <= faceDeg - 4 -> 16m <= 21(n - chi); (b) <= 3 at 10, <= 6 at 12, <= faceDeg - 4 at >= 14 -> 10m <= 13(n - chi); (c) <= 2 at 10, <= 6 at 12, <= faceDeg - 6 at >= 14 -> 7m <= 9(n - chi). Kernel statement identical. claims.md (i)-(iii) identical, including the thresholds 12 vs 14. The Nat subtractions faceDeg f - 4 and faceDeg f - 6 are guarded by 12 <= faceDeg f or 14 <= faceDeg f. These are the instances (P, T, Q) of lem_charge. Witness cor_charge_nonvacuous: loadedWitnessRP2."
+    },
+    {
+      "claim_id": "lem_words",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Let `G` be a simple graph with `TwelveVertexProperty G` and a cellular facial-walk embedding `E : CellularFaceWalks G` satisfying `SimonLemmaS E`, and let `f` be a face of degree `d = E.deg f >= 10` with facial word `w = E.word f`. (i) Any two cyclically consecutive six-edges of `f` have the same hexagonal face across them, and `w` has runs at most `6`. (ii) `w` has gaps at least `2` (`NoUnitGap`). (iii) If `d = 10`, then `w` has runs at most `2`. (iv) If `G` is `θ(2, 4, 8)`-free, then `w` has runs at most `1` when `d = 10` and runs at most `3` when `d = 12`. (v) If `G` is `DB(6, 6, 2)`-free, then `w` has no gap of length `2` (`NoDoubleGap`, hence together with (ii), gaps at least `3`).",
+      "lean_theorem": "ConwayThrackle.lem_words",
+      "lean_statement_sha256": "72a41bfcfee0fde61a4bd1931fb005661c36c70f88dff6a4db5a19ba82b8b27e",
+      "nonvacuous_witness": "ConwayThrackle.Sanity.lem_words_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering: for any V, G, E : CellularFaceWalks G with SimonLemmaS E and TwelveVertexProperty G, every face f with deg f >= 10 and word w satisfies: (1a) consecutive six-edges have the same face across, (1b) MaxRunLe 6 w; (2) NoUnitGap w; (3) deg 10 -> MaxRunLe 2 w; (4) theta248.Free G -> (deg 10 -> MaxRunLe 1) and (deg 12 -> MaxRunLe 3); (5) dumbbell662.Free G -> NoDoubleGap w. Kernel statement identical. claims.md (i)-(v) identical; 'same hexagonal face across' is across <f,i> = across <f,i+1>, where both sides are six-edges so the common face is hexagonal. No [Finite V] binder is needed: the CellularFaceWalks fields force Nat.card V >= chi >= 1 (each face has degree >= 2 because sideEdge_mem excludes loops, each edge is carried by exactly two positions, so |Face| <= |E| and Euler gives Nat.card V = |E| + chi - |Face| >= 1), hence V is finite. SimonLemmaS supplies only the five cited assertions; TwelveVertexProperty is a hypothesis of the paper's lemma, not a cited result. Witness lem_words_nonvacuous: c7Walks (C_7 in RP^2 with one face of degree 14), with SimonLemmaS and TwelveVertexProperty proved."
+    },
+    {
+      "claim_id": "prop_core",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Let `G` be a finite simple graph with `n` vertices and `m` edges, equipped with a cellular facial-walk embedding `E : CellularFaceWalks G` of Euler characteristic `chi ∈ {1, 2}` satisfying `SimonLemmaS E`, `TwelveVertexProperty G`, and no `8`-cycle. Then `16 * m <= 21 * (n - chi)` in `ℤ`; if `G` is `θ(2, 4, 8)`-free, then `10 * m <= 13 * (n - chi)` in `ℤ`; and if `G` is both `θ(2, 4, 8)`-free and `DB(6, 6, 2)`-free, then `7 * m <= 9 * (n - chi)` in `ℤ`.",
+      "lean_theorem": "ConwayThrackle.prop_core",
+      "lean_statement_sha256": "5892b8f64489db6cfaa950123e9af8d2e4133295a67600983bcbd5e954c3f21f",
+      "nonvacuous_witness": "ConwayThrackle.Sanity.prop_core_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering: for Finite V, G, E : CellularFaceWalks G with SimonLemmaS E, TwelveVertexProperty G and (cycleGraph 8).Free G: 16|E| <= 21(|V| - chi); theta248.Free G -> 10|E| <= 13(|V| - chi); theta248.Free G -> dumbbell662.Free G -> 7|E| <= 9(|V| - chi), all in Z with Nat.card casts and chi = E.chi. Kernel statement identical. claims.md states the embedding-level form with the same three hypotheses and the same three consequents in Z; it does not claim the thrackle form (that is thm_c8/thm_theta). Because CellularFaceWalks is a purely combinatorial facial-walk record (no rotation system, no connectivity), every genuine cellular embedding of a finite connected graph in S^2 (chi = 2) or RP^2 (chi = 1) yields an instance, so the Lean theorem is at least as general as the topological statement. Nat.card is the true cardinality under [Finite V] (and finiteness is forced anyway, see lem_words). Witness prop_core_nonvacuous: Fin 1, empty graph, emptyWalks (chi = 1, no faces), all hypotheses inhabited."
+    },
+    {
+      "claim_id": "lem_reduce",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Let `T : ThrackleSetting` satisfy `SimonNoFourCycle T`, let `Mem` be a subgraph-closed class of `T`-thrackleable graphs, and let `c ∈ ℚ` satisfy `5/4 <= c <= 4/3`. If every finite connected graph `G` in `Mem` of minimum degree at least `2` that is not a cycle (`¬ IsCycleGraph G`) satisfies `m <= c * (n - 1)`, then every finite graph `G` in `Mem` with `n >= 5` vertices satisfies `m <= c * (n - 1)`.",
+      "lean_theorem": "ConwayThrackle.lem_reduce",
+      "lean_statement_sha256": "1286b0cf72030fb4b81d4f4350278e9ba0add183a7a15aa2f660857fe7b5f880",
+      "nonvacuous_witness": "ConwayThrackle.Sanity.lem_reduce_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering: for T with SimonNoFourCycle T, a class Mem of T-thrackleable graphs closed under IsContained, and rational c with 5/4 <= c <= 4/3: if every finite connected MinDegreeTwo non-IsCycleGraph member satisfies |E| <= c(|V| - 1) in Q, then every finite member with |V| >= 5 does. Kernel statement identical (V : Type, [Finite V] in both hcore and the consequent). claims.md identical. PammerTheoremP and SimonEmbedding are not assumed, matching claims.md. 5/4 and 4/3 are exact rationals; |V| - 1 is a Q subtraction. Restriction to V : Type loses nothing for finite graphs (every finite graph is isomorphic to one on Fin n). Witness lem_reduce_nonvacuous: emptyThrackle with Mem = its Thrackleable predicate, c = 5/4, and Fin 5 with the empty graph."
+    },
+    {
+      "claim_id": "thm_c8",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "Under any hereditary `ThrackleSetting T` satisfying the cited literature interfaces `PammerTheoremP T`, `SimonNoFourCycle T`, and `SimonEmbedding T`, every finite `T`-thrackleable graph `G` with `n >= 5` vertices, `m` edges, and no `8`-cycle satisfies `16 * m <= 21 * (n - 1)` and `m <= floor(21 * (n - 1) / 16)`.",
+      "lean_theorem": "ConwayThrackle.thm_c8",
+      "lean_statement_sha256": "d6f9eec347d96c3495e1f7db8ea0337f3589373c38ffce5589372ae375e309e1",
+      "nonvacuous_witness": "ConwayThrackle.Sanity.thm_c8_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering: for T with PammerTheoremP, SimonNoFourCycle, SimonEmbedding, finite V : Type and T-thrackleable G with 5 <= |V| and (cycleGraph 8).Free G: 16|E| <= 21(|V| - 1) and |E| <= 21(|V| - 1)/16 in N with floor division. Kernel statement identical; |V| - 1 does not truncate (|V| >= 5) and the floor-division conjunct is equivalent to the first for naturals. claims.md: under any hereditary ThrackleSetting with the three cited interfaces, every finite T-thrackleable graph with n >= 5 and no 8-cycle satisfies 16m <= 21(n - 1) and m <= floor(21(n - 1)/16); identical. No connectivity is assumed. The thrackle content is carried by the three atomic cited interfaces (documented in documented_literature_interfaces); ThrackleSetting is abstract and subgraph-closed, exactly as claims.md states. V : Type only: no loss for finite graphs. Witness thm_c8_nonvacuous: emptyThrackle satisfies all three interfaces, Fin 5 with the empty graph."
+    },
+    {
+      "claim_id": "thm_theta",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "Under any hereditary `ThrackleSetting T` satisfying the cited literature interfaces `PammerTheoremP T`, `SimonNoFourCycle T`, and `SimonEmbedding T`, every finite `T`-thrackleable graph `G` with `n >= 5` vertices and `m` edges containing neither an `8`-cycle nor `θ(2, 4, 8)` satisfies `10 * m <= 13 * (n - 1)`, and if `G` also contains no `DB(6, 6, 2)`, then `7 * m <= 9 * (n - 1)`.",
+      "lean_theorem": "ConwayThrackle.thm_theta",
+      "lean_statement_sha256": "8368bb69e99ba0044c2d406153264d6914880a4c07af43cb48929a4c569b1716",
+      "nonvacuous_witness": "ConwayThrackle.Sanity.thm_theta_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering: same hypotheses as thm_c8 plus theta248.Free G: 10|E| <= 13(|V| - 1), and dumbbell662.Free G -> 7|E| <= 9(|V| - 1), in N. Kernel statement identical (no truncation since |V| >= 5). claims.md identical. theta248 and dumbbell662 are the concrete 13-vertex, 14-edge graphs on Fin 13 (seat-verified: path lengths 2, 4, 8 between 0 and 1; two disjoint 6-cycles joined by the path 0-12-6), and .Free is subgraph (not induced) freeness, matching 'contains neither'. claims.md's open-scope section correctly states that 13/10 is not claimed without excluding theta(2,4,8). Witness thm_theta_nonvacuous: emptyThrackle, Fin 5, empty graph, with theta248.Free proved."
+    },
+    {
+      "claim_id": "lem_bicyclic",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Every finite connected simple graph `K` with strictly more edges than vertices (`|V(K)| < |E(K)|`) contains inside its vertex set `V(K)` a theta graph (`HasThetaIn`), or two cycles sharing exactly one common vertex (`HasEightIn`), or two vertex-disjoint cycles joined by a path of length at least `1` whose internal vertices lie on neither cycle (`HasDumbbellIn`).",
+      "lean_theorem": "ConwayThrackle.lem_bicyclic",
+      "lean_statement_sha256": "e201617646dd62df6718099f1c487e6fc249cf405b88f4118e1c6dda1568fa21",
+      "nonvacuous_witness": "ConwayThrackle.Sanity.lem_bicyclic_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering: for Fintype W and connected K with Fintype.card W < |E(K)|, BicyclicWitness K Finset.univ (theta, figure-eight or dumbbell). Kernel statement identical. claims.md identical: theta with at most one path of length 1, two cycles with exactly one common vertex, two vertex-disjoint cycles joined by a path of length >= 1 whose internal vertices avoid both cycles, all inside V(K). HasThetaIn/HasEightIn/HasDumbbellIn encode exactly these shapes (paths injective, cycles injective of length >= 3, pairwise internal disjointness). Witness lem_bicyclic_nonvacuous: K_4."
+    },
+    {
+      "claim_id": "lem_wall",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every `r : ℕ`, every cycle of the brick wall `W_r` (`brickWall r`, length `k >= 3`) has length `6` or at least `10`, and the vertex set of every `6`-cycle in `W_r` is the set of six points `InBrick (2b + (y mod 2)) y` of a brick with `b < 3r` and `y < 2r`.",
+      "lean_theorem": "ConwayThrackle.lem_wall",
+      "lean_statement_sha256": "35019697d7ae6d42f80f7a3581ae3fc4c72eb7e2bc341ee9aa6663de69862662",
+      "nonvacuous_witness": "ConwayThrackle.Sanity.lem_wall_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering: for every r, (1) cycleGraph k is contained in brickWall r with k >= 3 only if k = 6 or k >= 10; (2) every injective c : Fin 6 -> BWVert r (no marking) with cyclically consecutive images adjacent has range equal to the point set InBrick (2b + y % 2) y for some b < 3r, y < 2r. Kernel statement identical. claims.md identical. y % 2 is a constant-modulus brick offset. Seat check on W_1, W_2, W_3: no cycles of length 3, 4, 5, 7, 8 or 9; the 6-cycles (6, 24, 54) are exactly the 3r x 2r bricks with b < 3r, y < 2r. Witness lem_wall_nonvacuous: r = 1."
+    },
+    {
+      "claim_id": "thm_families",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "(i) For every `r >= 1`, `G_21(r)` is a connected bipartite graph admitting a crossing-free straight-line plane drawing in `ℝ × ℝ`, has minimum degree at least `2`, `n = 32r^2 + 25r` vertices and `m = 42r^2 + 28r - 1` edges, contains no `4`-cycle and no `8`-cycle, and has the twelve-vertex property (`TwelveVertexProperty`). (ii) For every `r >= 2`, `G_13(r)` is a connected bipartite graph admitting a crossing-free straight-line plane drawing in `ℝ × ℝ`, has minimum degree at least `2`, `n = 10r^2 - 5r + 1` vertices and `m = 13r^2 - 9r + 2` edges, contains no `4`-cycle, no `8`-cycle, and no `θ(2, 4, 8)`, and has the twelve-vertex property. As `r → ∞`, `(42r^2 + 28r - 1) / (32r^2 + 25r) → 21/16` and `(13r^2 - 9r + 2) / (10r^2 - 5r + 1) → 13/10`.",
+      "lean_theorem": "ConwayThrackle.thm_families",
+      "lean_statement_sha256": "ea4c5674018c567a7ee3ab3d23b62566c0060832f9da3ef9cbc71b9596ea6d3f",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering: (1) for r >= 1, G21 r is connected, bipartite, IsStraightLinePlanar, MinDegreeTwo, has 32r^2 + 25r vertices and 42r^2 + 28r - 1 edges, is C_4-free, C_8-free and has TwelveVertexProperty; (2) for r >= 2, G13 r has the same list plus theta248-free with 10r^2 - 5r + 1 vertices and 13r^2 - 9r + 2 edges; (3), (4) the closed-form real sequences tend to 21/16 and 13/10 along atTop. Kernel statement identical (0 binders). claims.md (i), (ii) and the two limits identical, including 'admitting a crossing-free straight-line plane drawing in R x R'. IsPlaneDrawing is the standard straight-line plane drawing (injective positions, no vertex on a non-incident closed segment, distinct closed segments meet only at the image of a common endpoint, which also excludes collinear overlaps); by Fary's theorem it is equivalent to planarity for finite graphs; Sanity.lean calibrates it with K_4 (positive), the crossing unit-square K_4 drawing (negative) and K_5 (no straight-line plane drawing). The limits are about the closed forms, which equal the proved vertex and edge counts for r >= 1 / r >= 2, so they give m/n -> 21/16 and 13/10. The Nat subtraction in 42r^2 + 28r - 1 truncates only at r = 0 (outside the card clause, irrelevant to atTop); 10r^2 - 5r and 13r^2 - 9r never truncate. TwelveVertexProperty (|A| <= |S| for every vertex set S with |S| <= 12 and edge set A inside S) is equivalent to the printed 'every connected subgraph on at most 12 vertices has at most one cycle'. Seat checks: G21(1), G21(2), G13(2), G13(3) built from the literal coordinates give 57/69, 178/223, 31/36, 76/92, connected, bipartite, minimum degree 2, cycle lengths <= 12 only 6, 10, 12, C_4- and C_8-free, TwelveVertexProperty, and G13 theta248-free; seat-built rational drawings of all four pass the literal IsPlaneDrawing test exactly. The theorem does not claim either family is thrackleable or carries a CellularFaceWalks/SimonLemmaS structure, and claims.md does not claim that either. 0-binder closed proposition: no witness needed."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "junk_value_api",
+      "declaration": "ConwayThrackle.CellularFaceWalks",
+      "justification": "Field euler: Nat.card V + Fintype.card Face = Nat.card G.edgeSet + chi. Nat.card G.edgeSet is the true count because covers maps every edge to one of the finitely many positions (Face is a Fintype, each walk has Fin (deg f) positions). sideEdge_mem forbids loops, so every face has deg f >= 2, and two_sides + opp_ne make each edge carried by exactly two positions, so 2|Face| <= sum deg = 2|E| and |Face| <= |E|. Euler then gives Nat.card V = |E| + chi - |Face| >= chi >= 1, which is impossible for the junk value 0, so V is forced finite and Nat.card V is its true cardinality. Consumers prop_core and SimonEmbedding also carry explicit [Finite V]."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ConwayThrackle.CellularFaceWalks.mk",
+      "justification": "Auto-generated constructor of CellularFaceWalks; it carries the same euler field with Nat.card V and Nat.card G.edgeSet. Any inhabitant must satisfy chi in {1, 2}, the 2-to-1 sideEdge cover and looplessness (deg f >= 2), which force |Face| <= |E| and hence Nat.card V >= chi >= 1, so the junk value Nat.card V = 0 of an infinite type can never be used to build a value."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ConwayThrackle.CellularFaceWalks.mk.inj",
+      "justification": "Auto-generated injectivity lemma of the CellularFaceWalks constructor; it only equates fields of two given structure values, so the Nat.card in the euler field is inherited, not used as a quantity. Any such value has Nat.card V >= chi >= 1 (finite V) by the Euler/double-cover argument for CellularFaceWalks."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ConwayThrackle.CellularFaceWalks.mk.injEq",
+      "justification": "Auto-generated propositional-equality form of the constructor injectivity of CellularFaceWalks; Nat.card appears only through the inherited euler field type. No statement equates or bounds a cardinality here, and every inhabitant forces Nat.card V >= 1 (finite V) as shown for the structure."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ConwayThrackle.CellularFaceWalks.rec",
+      "justification": "Auto-generated recursor of CellularFaceWalks; its minor premise receives the euler field (Nat.card V + |Face| = Nat.card E + chi) as data. Every value it eliminates satisfies Nat.card V >= chi >= 1 (looplessness gives deg f >= 2, the double cover gives |Face| <= |E|), so the Nat.card junk value 0 never occurs."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ConwayThrackle.G13Fam.adjB",
+      "justification": "(t.val + 1) % 6 = t'.val and (t'.val + 1) % 6 = t.val with constant nonzero modulus 6 on t, t' : Fin 6: the cyclic successor on the hexagon q_0 ... q_5 at site (i, j). Intended; no division by zero."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ConwayThrackle.G13Fam.adjB",
+      "justification": "The subtraction is r - 1 inside the index types Fin (r - 1) of the la, lc, ld constructors being matched; the body compares .val indices with + 1 only. For r >= 1 it is the true r - 1; at r = 0 it gives Fin 0 (no link vertices), harmless since thm_families uses G13 only for r >= 2."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ConwayThrackle.G13Vert",
+      "justification": "Constructors la (i : Fin (r - 1)), lc (j : Fin (r - 1)), ld (i j : Fin (r - 1)): r - 1 is the true number of link positions for r >= 1 (r - 1 east links per row, r - 1 north links per column) and gives Fin 0 at r = 0, 1, matching no links; thm_families requires 2 <= r, and the seat-computed counts 31 (r = 2) and 76 (r = 3) match 10r^2 - 5r + 1."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ConwayThrackle.G13Vert.equivSum",
+      "justification": "Target type (Fin r x Fin r x Fin 6) + (Fin (r - 1) x Fin r x Fin 2) + (Fin r x Fin (r - 1)) + (Fin (r - 1) x Fin (r - 1)) mirrors the constructors; r - 1 is exact for r >= 1 and the card 6r^2 + 2r(r - 1) + r(r - 1) + (r - 1)^2 = 10r^2 - 5r + 1 holds for r >= 1 (guarded by 2 <= r in thm_families)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ConwayThrackle.G13Vert.la",
+      "justification": "Constructor la (i : Fin (r - 1)) (j : Fin r) (e : Fin 2): the inner vertices of the length-3 east path from q_0(i, j) to q_3(i + 1, j), which exist exactly for i < r - 1; r - 1 is exact for r >= 1 and Fin 0 at r = 0."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ConwayThrackle.G13Vert.la.inj",
+      "justification": "Auto-generated injectivity lemma for la; Fin (r - 1) occurs only in the argument types, exact for r >= 1, Fin 0 (no la vertices) for r <= 1."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ConwayThrackle.G13Vert.la.injEq",
+      "justification": "Auto-generated equality form of la injectivity; inherits the Fin (r - 1) argument type, exact for r >= 1 and empty for r <= 1."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ConwayThrackle.G13Vert.lc",
+      "justification": "Constructor lc (i : Fin r) (j : Fin (r - 1)): the middle vertex of the length-2 north path from q_1(i, j) to q_4(i, j + 1), existing exactly for j < r - 1; r - 1 exact for r >= 1."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ConwayThrackle.G13Vert.lc.inj",
+      "justification": "Auto-generated injectivity lemma for lc; Fin (r - 1) appears only as an argument type, exact for r >= 1 and empty for r <= 1."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ConwayThrackle.G13Vert.lc.injEq",
+      "justification": "Auto-generated equality form of lc injectivity; inherits Fin (r - 1), exact for r >= 1, empty for r <= 1."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ConwayThrackle.G13Vert.ld",
+      "justification": "Constructor ld (i j : Fin (r - 1)): the middle vertex of the length-2 northwest path from q_2(i + 1, j) to q_5(i, j + 1), existing exactly for i, j < r - 1; r - 1 exact for r >= 1."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ConwayThrackle.G13Vert.ld.inj",
+      "justification": "Auto-generated injectivity lemma for ld; Fin (r - 1) only in argument types, exact for r >= 1, empty for r <= 1."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ConwayThrackle.G13Vert.ld.injEq",
+      "justification": "Auto-generated equality form of ld injectivity; inherits Fin (r - 1), exact for r >= 1, empty for r <= 1."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ConwayThrackle.G13Vert.rec",
+      "justification": "Auto-generated recursor of G13Vert; its minor premises take la/lc/ld arguments of type Fin (r - 1), exact for r >= 1 and empty for r <= 1, which only removes vacuous cases."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ConwayThrackle.G21Fam.BWAdj",
+      "justification": "Clause 1 uses (k + 1) % 6 (hexagon cycle on the six copies of a blown point) and clauses 4-5 use (x + y) % 2 = 0 (vertical edges only from white points); both moduli are the nonzero constants 6 and 2."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ConwayThrackle.G21Fam.blown21",
+      "justification": "decide ((x + y) % 2 = 0 and (x + 3y) % 6 != 0): constant nonzero moduli 2 (white point) and 6 (the G21 marking x + 3y not divisible by 6), exactly the paper's rule."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ConwayThrackle.G21Fam.instDecidableBWAdj",
+      "justification": "Decidability instance restating the five BWAdj clauses verbatim (inferInstanceAs), so it contains the same % 6 and % 2 with constant nonzero moduli; Decidable is a subsingleton, so it decides exactly BWAdj."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ConwayThrackle.G21Fam.instDecidableRelBlowWall",
+      "justification": "DecidableRel instance for blowWall r bl unfolding to BWAdj on vx, vy, vk; inherits % 6 (hexagon) and % 2 (white points) with constant nonzero moduli."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ConwayThrackle.IsCycleGraph",
+      "justification": "(G.neighborSet v).ncard = 2 for all v: Set.ncard returns 0 on infinite sets, and 2 != 0, so the condition forces every neighbour set to be finite with exactly two elements (connected and 2-regular). It is used only under explicit [Finite V] (hcore of lem_reduce, field embedding of SimonEmbedding), where connected 2-regular is exactly a cycle graph C_k with k >= 3."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ConwayThrackle.PammerTheoremP",
+      "justification": "Field edges_le_vertices quantifies over V : Type with explicit [Finite V], so Nat.card V and Nat.card G.edgeSet (a subset of the finite Sym2 V) are true cardinalities; Nat.card V <= 12 and Nat.card E <= Nat.card V are the genuine statement of Theorem P."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ConwayThrackle.PammerTheoremP.mk",
+      "justification": "Auto-generated constructor of PammerTheoremP; its single argument is the edges_le_vertices field, which carries explicit [Finite V], so both Nat.card values are true cardinalities."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ConwayThrackle.PammerTheoremP.rec",
+      "justification": "Auto-generated recursor of PammerTheoremP; the eliminated field edges_le_vertices quantifies only over [Finite V], so Nat.card V <= 12 and Nat.card G.edgeSet <= Nat.card V refer to true cardinalities."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ConwayThrackle.cor_charge",
+      "justification": "faceDeg f - 4 occurs under 12 <= faceDeg f (clause i) and 14 <= faceDeg f (clause ii), and faceDeg f - 6 under 14 <= faceDeg f (clause iii), so neither truncates; these are the paper's bounds h(f) <= d(f) - 4 and h(f) <= d(f) - 6."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ConwayThrackle.cycNext",
+      "justification": "(i.val + 1) % d with hd : 0 < d bound as an explicit argument (used for Nat.mod_lt), so the modulus is never 0; it is the cyclic successor on Fin d."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ConwayThrackle.cycPrev",
+      "justification": "(i.val + d - 1) % d with hd : 0 < d an explicit argument, so the modulus is never 0; it is the cyclic predecessor (0 maps to d - 1)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ConwayThrackle.cycPrev",
+      "justification": "(i.val + d - 1) parses as (i.val + d) - 1 with d >= 1 (hd : 0 < d), so i.val + d >= 1 and the subtraction never truncates; then % d gives the cyclic predecessor."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ConwayThrackle.cycShift",
+      "justification": "(i.val + k) % d with hd : 0 < d an explicit argument, so the modulus is never 0; it is the k-step cyclic shift used by MaxRunLe windows."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ConwayThrackle.instDecidableEqG13Vert",
+      "justification": "DecidableEq transported along G13Vert.equivSum, whose summands mention Fin (r - 1); r - 1 is exact for r >= 1 and Fin 0 otherwise, and Decidable is a subsingleton, so no value changes."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ConwayThrackle.instFintypeG13Vert",
+      "justification": "Fintype.ofEquiv through equivSum, whose summands use Fin (r - 1); exact for r >= 1, giving Fintype.card (G13Vert r) = 10r^2 - 5r + 1 for r >= 1 as asserted (with 2 <= r) in thm_families."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ConwayThrackle.lem_charge",
+      "justification": "Static-scanner false positive: the subtractions ((Q : Z) - 2 * P) and ((E.n : Z) - E.chi) are in Z after explicit casts, so nothing truncates and Q - 2P may legitimately be negative."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ConwayThrackle.lem_loads",
+      "justification": "sixLoad isSix <= d - 4 in clause (ii) sits under hd : 10 <= d, so d - 4 >= 6 never truncates."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ConwayThrackle.lem_loads3",
+      "justification": "sixLoad isSix <= d - 6 in clause (iii) sits under hd : 14 <= d, so d - 6 >= 8 never truncates."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ConwayThrackle.lem_reduce",
+      "justification": "5 / 4 <= c and c <= 4 / 3 are divisions in Q (c : Q) with nonzero constant denominators 4 and 3, i.e. the exact rationals 5/4 and 4/3 bounding the slope c."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ConwayThrackle.lem_reduce",
+      "justification": "Nat.card G.edgeSet and Nat.card V occur in hcore and in the consequent; both quantify over V : Type with explicit [Finite V], so the casts to Q are true counts (the edge set of a finite type is finite), and the hypothesis 5 <= Nat.card V is genuine."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ConwayThrackle.lem_reduce",
+      "justification": "Static-scanner false positive: ((Nat.card V : Q) - 1) is a subtraction in Q after the cast, so it never truncates (and in the consequent 5 <= Nat.card V anyway)."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ConwayThrackle.lem_wall",
+      "justification": "y % 2 in the brick corner 2b + y % 2: constant nonzero modulus 2 giving the parity offset of brick rows (bricks start at even x on even rows and odd x on odd rows, matching vertical edges at x + y even). Seat check confirms the 6-cycles of W_1, W_2, W_3 are exactly these bricks."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ConwayThrackle.prop_core",
+      "justification": "prop_core binds [Finite V], so Nat.card V and Nat.card G.edgeSet are true cardinalities in all three Z inequalities; independently the CellularFaceWalks hypothesis already forces Nat.card V >= chi >= 1."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ConwayThrackle.prop_core",
+      "justification": "Static-scanner false positive: ((Nat.card V : Z) - E.chi) is a Z subtraction after casts, in all three inequalities, so nothing truncates."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ConwayThrackle.prop_rank",
+      "justification": "G.edgeFinset.card % 2 = 1 selects the odd-m branch of the p = 0 case; constant nonzero modulus 2 (and sameParityCount inside it uses % 2 as well)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ConwayThrackle.prop_rank",
+      "justification": "Nat subtractions m - p + 1 (parsed (m - p) + 1, with p = sameParityCount <= m since it counts a subset of edges), m - 1 (hm : 1 <= m), m - c + rank (c = number of components of disjointEdgeGraph on the m >= 1 edges, each component nonempty, so c <= m), and m - 1 in the connected clause (m >= 1): none truncates."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ConwayThrackle.sameParityCount",
+      "justification": "edgeDegSum G e % 2 = G.edgeFinset.card % 2: constant nonzero modulus 2, i.e. d(u) + d(v) = m (mod 2), exactly p of Proposition prop:rank."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ConwayThrackle.thm_c8",
+      "justification": "Nat.card G.edgeSet <= 21 * (Nat.card V - 1) / 16 is intentional Nat floor division by the nonzero constant 16, expressing m <= floor(21(n - 1)/16); for naturals it is equivalent to the first conjunct 16 * m <= 21 * (n - 1), which is stated alongside it."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ConwayThrackle.thm_c8",
+      "justification": "thm_c8 binds {V : Type} [Finite V], so Nat.card V (in hn : 5 <= Nat.card V and the bound) and Nat.card G.edgeSet are true cardinalities; the hypothesis 5 <= Nat.card V could not be met by a junk 0 anyway."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ConwayThrackle.thm_c8",
+      "justification": "21 * (Nat.card V - 1) with hn : 5 <= Nat.card V, so Nat.card V - 1 >= 4 never truncates, in both conjuncts."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ConwayThrackle.thm_families",
+      "justification": "Real divisions ((42r^2 + 28r - 1 : N) : R) / ((32r^2 + 25r : N) : R) and ((13r^2 - 9r + 2 : N) : R) / ((10r^2 - 5r + 1 : N) : R) along Filter.atTop: the denominators 32r^2 + 25r (> 0 for r >= 1) and 10r^2 - 5r + 1 (>= 1 for all r) are eventually nonzero, and the targets 21 / 16 and 13 / 10 have nonzero constant denominators; the only 0/0 = 0 junk value occurs at r = 0 for the first sequence and does not affect the limit."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ConwayThrackle.thm_families",
+      "justification": "42r^2 + 28r - 1 is exact for r >= 1 (card clause guarded by 1 <= r; in the atTop limit only r = 0 truncates, which is irrelevant); 10r^2 - 5r and 13r^2 - 9r are >= 0 for every natural r (10r^2 >= 5r, 13r^2 >= 9r), so 10r^2 - 5r + 1 and 13r^2 - 9r + 2 never truncate (seat-checked for r <= 10000 and immediate algebraically)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ConwayThrackle.thm_theta",
+      "justification": "thm_theta binds {V : Type} [Finite V], so Nat.card V and Nat.card G.edgeSet in hn and in 10|E| <= 13(|V| - 1), 7|E| <= 9(|V| - 1) are true cardinalities."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ConwayThrackle.thm_theta",
+      "justification": "13 * (Nat.card V - 1) and 9 * (Nat.card V - 1) with hn : 5 <= Nat.card V, so Nat.card V - 1 >= 4 never truncates."
+    }
+  ]
+}

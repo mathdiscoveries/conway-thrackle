@@ -1,0 +1,366 @@
+{
+  "schema_version": 1,
+  "packet_sha256": "5aba142bae49a6a4cc005ba4dfe103272b512753ca18b7c4a0568e9a3e9bd681",
+  "model": "claude-opus-5-5-high",
+  "family": "anthropic",
+  "definitions": [
+    {
+      "name": "ConwayThrackle.BicyclicWitness",
+      "english": "For G on V : Type u_1 and S : Finset V, BicyclicWitness G S := HasThetaIn G S or HasEightIn G S or HasDumbbellIn G S (a theta, figure-eight or dumbbell subgraph with all vertices in S)."
+    },
+    {
+      "name": "ConwayThrackle.CellularEmbedding",
+      "english": "Structure CellularEmbedding : Type 1, purely numerical (no graph or vertex type attached), with fields: n m chi : Nat; Face : Type; Fintype Face; DecidableEq Face; faceDeg : Face -> Nat; chi_valid : chi = 1 or chi = 2; euler : n + Fintype.card Face = m + chi (Nat); handshaking : sum over all faces f of faceDeg f = 2 * m; face_even : every faceDeg f is even; face_ge_six : 6 <= faceDeg f for every face. n and m are intended as vertex and edge counts but nothing ties them to a graph; it is an abstract Euler/handshake bookkeeping record."
+    },
+    {
+      "name": "ConwayThrackle.CellularFaceWalks",
+      "english": "Structure CellularFaceWalks G for a SimpleGraph G on V : Type u_1 (lives in Type (max 1 u_1)), extending FaceSystem V (field toFaceSystem) with: chi : Nat; chi_valid : chi = 1 or chi = 2; sideEdge_mem : every side edge sideEdge p lies in G.edgeSet (hence consecutive walk vertices are distinct and adjacent in G); opp_opp : opp (opp p) = p for all positions; opp_ne : opp p != p for all p (opp is a fixed-point-free involution); sideEdge_opp : sideEdge (opp p) = sideEdge p; two_sides : if sideEdge p = sideEdge q then q = p or q = opp p; covers : every edge e of G equals sideEdge p for some position p; euler : Nat.card V + Fintype.card Face = Nat.card (G.edgeSet) + chi (all in Nat). Consequence of the fields: every edge of G is the side edge of exactly two distinct positions (p and opp p), so the sum of face degrees is 2 |E(G)|, and E(G) is finite (it is covered by finitely many positions). Edge cases: there is no Finite V field, and Nat.card V = 0 for infinite V, so for infinite V (e.g. extra isolated vertices) the euler field degenerates to |Face| = |E| + chi; no rotation-system, orientation or surface-topology condition is imposed beyond this Euler count and the double cover of edges; chi = 2 and chi = 1 are the only allowed Euler characteristics."
+    },
+    {
+      "name": "ConwayThrackle.DisjointEdgePairSubtype",
+      "english": "DisjointEdgePairSubtype G : Type u_1 is the subtype of Finset (Sym2 V) consisting of the members of disjointEdgePairs G, used as a row index type."
+    },
+    {
+      "name": "ConwayThrackle.FaceSystem",
+      "english": "Structure FaceSystem V (for V : Type u_1; lives in Type (max 1 u_1)) with fields: Face : Type (a type in universe 0); instFintypeFace : Fintype Face (finitely many faces); instDecidableEqFace : DecidableEq Face; deg : Face -> Nat; deg_pos : for every face f, 0 < deg f; walk : (f : Face) -> Fin (deg f) -> V (each face is a cyclic sequence of deg f vertices of V, i.e. a closed walk); opp : (Sigma f : Face, Fin (deg f)) -> (Sigma f : Face, Fin (deg f)), an arbitrary self-map of the set of face positions (sides). No adjacency, involution or graph condition is imposed in FaceSystem itself."
+    },
+    {
+      "name": "ConwayThrackle.FaceSystem.Pos",
+      "english": "For E : FaceSystem V, E.Pos is the dependent pair type (f : E.Face) x Fin (E.deg f): a position/side = a face together with an index into its walk. It lives in Type."
+    },
+    {
+      "name": "ConwayThrackle.FaceSystem.across",
+      "english": "For E : FaceSystem V and p : E.Pos, E.across p : E.Face is the face component of E.opp p, i.e. the face on the other side of side p."
+    },
+    {
+      "name": "ConwayThrackle.FaceSystem.sideEdge",
+      "english": "For E : FaceSystem V and p = <f, i> : E.Pos, E.sideEdge p : Sym2 V is the unordered pair s(E.walk f (cycPrev _ i), E.walk f i): the side of face f ending at walk index i, joining the previous walk vertex (cyclically) to the i-th one. The positivity proof for cycPrev comes from deg_pos. Nothing here says the pair is a non-loop or an edge of any graph."
+    },
+    {
+      "name": "ConwayThrackle.FaceSystem.word",
+      "english": "For E : FaceSystem V, a face f and i : Fin (E.deg f), E.word f i : Bool is decide (E.deg (E.across <f, i>) = 6): true exactly when the face across side i of f has degree (length) 6. So E.word f is the cyclic binary word of f recording which sides border a hexagonal face."
+    },
+    {
+      "name": "ConwayThrackle.G13",
+      "english": "G13 r : SimpleGraph (G13Vert r) with Adj u v := adjB r u v = true; symm and loopless are proved (from adjB_symm, adjB_irrefl)."
+    },
+    {
+      "name": "ConwayThrackle.G13Fam.adjB",
+      "english": "adjB r : G13Vert r -> G13Vert r -> Bool, by cases (all comparisons on Nat values of the Fin indices): hx(i,j,t)~hx(i',j',t') iff i = i', j = j' and ((t+1) % 6 = t' or (t'+1) % 6 = t) (a 6-cycle per cell); hx(i,j,t)~la(i',j',e') iff j = j' and ((e' = 0, t = 0, i = i') or (e' = 1, t = 3, i = i' + 1)); la(i,j,e)~la(i',j',e') iff i = i', j = j', e != e'; so la(i,0..1) form a path hx(i,j,0) - la(i,j,0) - la(i,j,1) - hx(i+1,j,3) of length 3; hx(i,j,t)~lc(i',j') iff i = i' and ((t = 1, j = j') or (t = 4, j = j' + 1)), so lc(i,j) is a degree-2 vertex joining hx(i,j,1) and hx(i,j+1,4); hx(i,j,t)~ld(i',j') iff (t = 2, i = i' + 1, j = j') or (t = 5, i = i', j = j' + 1), so ld(i,j) joins hx(i+1,j,2) and hx(i,j+1,5); the la/lc/ld -> hx cases are the mirrored clauses; every la-lc, la-ld, lc-lc, lc-ld, ld-ld (and lc/ld vs la) pair is false. Edge count 6r^2 + 3r(r-1) + 2r(r-1) + 2(r-1)^2 = 13r^2 - 9r + 2 for r >= 1."
+    },
+    {
+      "name": "ConwayThrackle.G13Vert",
+      "english": "Inductive type G13Vert r (r : Nat; in Type) with four constructors: hx i j t with i j : Fin r, t : Fin 6 (six hexagon vertices per cell (i, j)); la i j e with i : Fin (r - 1), j : Fin r, e : Fin 2; lc i j with i : Fin r, j : Fin (r - 1); ld i j with i j : Fin (r - 1). r - 1 is truncated Nat subtraction: for r = 0 and r = 1 the types Fin (r - 1) are empty. Cardinality 6r^2 + 2r(r-1) + r(r-1) + (r-1)^2, which equals 10r^2 - 5r + 1 for r >= 1 (6 for r = 1; 0 for r = 0)."
+    },
+    {
+      "name": "ConwayThrackle.G13Vert.equivSum",
+      "english": "equivSum r : G13Vert r equiv (Fin r x Fin r x Fin 6) + (Fin (r-1) x Fin r x Fin 2) + (Fin r x Fin (r-1)) + (Fin (r-1) x Fin (r-1)), sending hx/la/lc/ld to the four summands respectively (and back); the explicit bijection used to count vertices."
+    },
+    {
+      "name": "ConwayThrackle.G21",
+      "english": "G21 r := blowWall r blown21 : SimpleGraph (G21Vert r): the brick wall of size r with every point satisfying blown21 replaced by a hexagon."
+    },
+    {
+      "name": "ConwayThrackle.G21Fam.BWAdj",
+      "english": "For bl and Nat values x y k x' y' k', BWAdj bl x y k x' y' k' is the disjunction of five cases: (1) same point x' = x, y' = y, bl x y = true and ((k+1) % 6 = k' or (k'+1) % 6 = k) (a hexagon on the six copies of a blown point); (2) x' = x + 1, y' = y, k = port bl x y 0 and k' = port bl x' y' 4 (horizontal edge to the right, leaving at port 0 and arriving at port 4); (3) the mirror of (2): x = x' + 1, y = y', k' = port bl x' y' 0, k = port bl x y 4; (4) x' = x, y' = y + 1, (x + y) % 2 = 0, k = port bl x y 2 and k' = 0 (vertical edge upward from a point with x + y even, leaving at port 2 and arriving at copy 0); (5) the mirror of (4): x = x', y = y' + 1, (x' + y') % 2 = 0, k' = port bl x' y' 2, k = 0. All arithmetic in Nat; the relation is stated on arbitrary naturals."
+    },
+    {
+      "name": "ConwayThrackle.G21Fam.BWVert",
+      "english": "For r : Nat and bl : Nat -> Nat -> Bool, BWVert r bl is the subtype of triples v = (x, y, k) in Fin (6r+2) x Fin (2r+1) x Fin 6 such that WallPt r x y and (k = 0 or bl x y = true). Each unblown wall point contributes one vertex (k = 0); each blown wall point contributes six vertices (k = 0..5)."
+    },
+    {
+      "name": "ConwayThrackle.G21Fam.InBrick",
+      "english": "For x0 y0 x y : Nat, InBrick x0 y0 x y := x0 <= x <= x0 + 2 and y0 <= y <= y0 + 1: the point (x, y) lies in the 3 x 2 block of grid points with lower-left corner (x0, y0)."
+    },
+    {
+      "name": "ConwayThrackle.G21Fam.WallPt",
+      "english": "For r x y : Nat, WallPt r x y := x <= 6r + 1 and y <= 2r and not (x = 6r + 1 and y = 0) and not (x = 0 and y = 2r). The (6r+2) x (2r+1) integer grid of points minus two opposite corners: (12r^2 + 10r) points (for r = 0 the set is empty)."
+    },
+    {
+      "name": "ConwayThrackle.G21Fam.blowWall",
+      "english": "blowWall r bl : SimpleGraph (BWVert r bl) with Adj u v := BWAdj bl (vx u) (vy u) (vk u) (vx v) (vy v) (vk v); symmetry and looplessness are proved (via BWAdj.symm' and BWAdj.irrefl'). It is the brick-wall graph on the wall points in which every blown point is replaced by a hexagon whose ports 0, 2, 4 receive the right, upward and left edges."
+    },
+    {
+      "name": "ConwayThrackle.G21Fam.blown21",
+      "english": "blown21 x y := decide ((x + y) % 2 = 0 and (x + 3y) % 6 != 0) (Nat arithmetic). A point is blown iff x + y is even and x + 3y is not divisible by 6."
+    },
+    {
+      "name": "ConwayThrackle.G21Fam.instDecidableRelBlowWall",
+      "english": "Decidability instance for (blowWall r bl).Adj: a Boolean (decide of case 1) || (decide of cases 2-5), with the same five clauses as BWAdj written with vx, vy, vk; it decides exactly the adjacency."
+    },
+    {
+      "name": "ConwayThrackle.G21Fam.instDecidableWallPt",
+      "english": "Decidability instance for WallPt r x y: decide (x <= 6r + 1) && decide (y <= 2r and not(x = 6r+1 and y = 0) and not(x = 0 and y = 2r)); it decides exactly WallPt."
+    },
+    {
+      "name": "ConwayThrackle.G21Fam.port",
+      "english": "For bl : Nat -> Nat -> Bool and x y d : Nat, port bl x y d := if bl x y = true then d else 0. At a blown point the attachment index is d; at an unblown point it is always 0."
+    },
+    {
+      "name": "ConwayThrackle.G21Fam.vk",
+      "english": "For v : BWVert r bl, vk v : Nat is the Nat value of the third coordinate k (in 0..5)."
+    },
+    {
+      "name": "ConwayThrackle.G21Fam.vx",
+      "english": "For v : BWVert r bl, vx v : Nat is the Nat value of the first coordinate x of the underlying triple."
+    },
+    {
+      "name": "ConwayThrackle.G21Fam.vy",
+      "english": "For v : BWVert r bl, vy v : Nat is the Nat value of the second coordinate y."
+    },
+    {
+      "name": "ConwayThrackle.G21Vert",
+      "english": "G21Vert r := BWVert r blown21: the vertex type of the wall with blown points given by blown21."
+    },
+    {
+      "name": "ConwayThrackle.GraphCycle",
+      "english": "Structure GraphCycle G k (G on V : Type u_1, k : Nat; lives in Type u_1) with fields: three_le : 3 <= k; vert : Fin k -> V; inj : vert is injective; adj : for every i : Fin k, G.Adj (vert i) (vert (cycNext _ i)) (consecutive vertices cyclically adjacent, positivity of k from three_le). This is a simple cycle of length k in G, given with a starting point and direction."
+    },
+    {
+      "name": "ConwayThrackle.GraphPath",
+      "english": "Structure GraphPath G l (lives in Type u_1) with fields: vert : Fin (l + 1) -> V; inj : vert injective; adj : for every i : Fin l, G.Adj (vert i.castSucc) (vert i.succ). This is a simple path with l edges and l + 1 distinct vertices vert 0, ..., vert l; l = 0 is allowed (a single vertex)."
+    },
+    {
+      "name": "ConwayThrackle.HasDumbbellIn",
+      "english": "For G and S : Finset V, HasDumbbellIn G S says: there exist k1 k2 l : Nat, cycles C1 : GraphCycle G k1, C2 : GraphCycle G k2 and a path P : GraphPath G l with 1 <= l; C1 and C2 vertex-disjoint (C1.vert i != C2.vert j for all i, j); P.vert 0 lies on C1 and P.vert l lies on C2; every interior path vertex P.vert t with 0 < t < l lies on neither cycle; all vertices of C1, C2 and P lie in S. A dumbbell (two disjoint cycles joined by a path) within S. (1 <= l is in fact forced by disjointness of the cycles.)"
+    },
+    {
+      "name": "ConwayThrackle.HasEightIn",
+      "english": "For G and S : Finset V, HasEightIn G S says: there exist k1 k2 : Nat, cycles C1 : GraphCycle G k1, C2 : GraphCycle G k2 and indices i0 : Fin k1, j0 : Fin k2 with C1.vert i0 = C2.vert j0, and whenever C1.vert i = C2.vert j then i = i0 and j = j0 (the two cycles share exactly one vertex), and all vertices of C1 and C2 lie in S. A figure-eight subgraph within S."
+    },
+    {
+      "name": "ConwayThrackle.HasThetaIn",
+      "english": "For G on V : Type u_1 and S : Finset V, HasThetaIn G S says: there exist a b c : Nat and paths P : GraphPath G a, Q : GraphPath G b, R : GraphPath G c with 1 <= a, 1 <= b, 1 <= c, (2 <= a or 2 <= b), (2 <= a or 2 <= c), (2 <= b or 2 <= c) (at most one of the three paths is a single edge), all three paths start at the same vertex (P.vert 0 = Q.vert 0 = R.vert 0) and end at the same vertex (P.vert last = Q.vert last = R.vert last), pairwise internally disjoint: for each pair, equal vertices P.vert i = Q.vert j occur only at (i, j) = (0, 0) or (last, last), and likewise for P,R and Q,R; and every vertex of P, Q, R lies in S. This is a theta subgraph of G with all vertices in S."
+    },
+    {
+      "name": "ConwayThrackle.IsCycleGraph",
+      "english": "For G on V : Type u_1, IsCycleGraph G is: G.Connected (which in Mathlib includes V nonempty) and for every vertex v, (G.neighborSet v).ncard = 2. Set.ncard returns 0 on infinite sets, but the value 2 forces every neighbour set to be finite with exactly 2 elements, so this is 'connected and 2-regular'. For finite V this is exactly a cycle graph; for infinite V a two-way infinite path would also qualify."
+    },
+    {
+      "name": "ConwayThrackle.IsPlaneDrawing",
+      "english": "For G on V : Type u_1 and pos : V -> R x R, IsPlaneDrawing G pos is the conjunction: (1) pos is injective (distinct vertices at distinct points); (2) for all u v w, if G.Adj u v and pos w lies in the closed segment [pos u, pos v] (segment over R) then w = u or w = v (no vertex lies on an edge other than its endpoints); (3) for all u1 v1 u2 v2 with G.Adj u1 v1, G.Adj u2 v2 and s(u1,v1) != s(u2,v2) (distinct edges), every point p in both closed segments [pos u1, pos v1] and [pos u2, pos v2] equals pos w for some w that is an endpoint of both edges. So distinct straight edges meet only at a shared endpoint: a straight-line plane (crossing-free) drawing. No finiteness assumption."
+    },
+    {
+      "name": "ConwayThrackle.IsStraightLinePlanar",
+      "english": "IsStraightLinePlanar G := there exists pos : V -> R x R with IsPlaneDrawing G pos (G has a straight-line crossing-free drawing in the real plane)."
+    },
+    {
+      "name": "ConwayThrackle.LoadedEmbedding",
+      "english": "Structure LoadedEmbedding : Type 1 extending CellularEmbedding (field toCellularEmbedding) with: no_octagons : faceDeg f != 8 for every face; sixEdges : Face -> Nat (an arbitrary natural-number labelling of faces, otherwise unconstrained); six_balance : (sum over faces f with faceDeg f = 6 of the constant 6) <= (sum over faces f with 10 <= faceDeg f of sixEdges f), i.e. 6 * #(hexagonal faces) <= sum_{faceDeg f >= 10} sixEdges f. Reading note: the packet prints this as 'sum f with faceDeg f = 6, 6 <= sum f with 10 <= faceDeg f, sixEdges f' without parentheses; since the field is a Prop, the only well-typed parse is the inequality between the two sums stated above. Combined with face_even, face_ge_six and no_octagons, all face degrees lie in {6, 10, 12, 14, ...}."
+    },
+    {
+      "name": "ConwayThrackle.MaxRunLe",
+      "english": "For d : Nat, hd : 0 < d, R : Nat and a cyclic binary word isSix : Fin d -> Bool, MaxRunLe hd R isSix is the Prop: for every start index i : Fin d there exists t : Fin (R + 1) (i.e. t in {0,...,R}) with isSix (cycShift hd i t) = false. Equivalently every cyclic window of R + 1 consecutive positions i, i+1, ..., i+R (mod d) contains a false entry, i.e. there is no cyclic run of R + 1 consecutive true values (maximum cyclic run of trues is at most R). Edge cases: the window wraps and may revisit positions when R + 1 > d; the all-true word fails it for every R; R = 0 forces the word to be all false."
+    },
+    {
+      "name": "ConwayThrackle.MinDegreeTwo",
+      "english": "For a SimpleGraph G on V : Type u_1, MinDegreeTwo G is: every vertex v has two distinct neighbours a != b with G.Adj v a and G.Adj v b (minimum degree at least 2, stated without degree/cardinality functions, so it is meaningful for infinite V; vacuous for empty V)."
+    },
+    {
+      "name": "ConwayThrackle.NoDoubleGap",
+      "english": "For d : Nat, hd : 0 < d and isSix : Fin d -> Bool, NoDoubleGap hd isSix says: for every k : Fin d it is NOT the case that isSix (cycPrev k) = true, isSix k = false, isSix (cycNext k) = false and isSix (cycNext (cycNext k)) = true. So the cyclic word contains no pattern true,false,false,true (a gap of exactly two falses between trues), read cyclically; for small d the four positions may coincide."
+    },
+    {
+      "name": "ConwayThrackle.NoUnitGap",
+      "english": "For d : Nat, hd : 0 < d and isSix : Fin d -> Bool, NoUnitGap hd isSix says: for every k : Fin d it is NOT the case that isSix (cycPrev k) = true and isSix k = false and isSix (cycNext k) = true. So the cyclic word contains no pattern true,false,true (an isolated false between two trues). Edge cases: for d = 1 the pattern would require isSix 0 to be both true and false, so it holds vacuously; for d = 2, prev and next coincide."
+    },
+    {
+      "name": "ConwayThrackle.PammerTheoremP",
+      "english": "Structure (Prop) PammerTheoremP T for T : ThrackleSetting with single field edges_le_vertices : for every V : Type with [Finite V] and every simple graph G on V, if T.Thrackleable G and Nat.card V <= 12 then Nat.card (G.edgeSet) <= Nat.card V. It is an assumed hypothesis (thrackleable graphs on at most 12 vertices have at most as many edges as vertices), not proved for any concrete notion in the packet. Finite V makes Nat.card the true cardinality."
+    },
+    {
+      "name": "ConwayThrackle.SimonEmbedding",
+      "english": "Structure (Prop) SimonEmbedding T with single field embedding : for every V : Type with [Finite V] and simple graph G on V, if T.Thrackleable G, G is connected, MinDegreeTwo G and G is not IsCycleGraph, then there exists E : CellularFaceWalks G such that (G bipartite -> E.chi = 2) and (G not bipartite -> E.chi = 1) and SimonLemmaS E holds. An assumed hypothesis: every such finite thrackleable graph has a face-walk structure with Euler characteristic 2 (bipartite) or 1 (non-bipartite) whose faces are even, of length >= 6, simple when of length <= 12, without backtracking, and with pairwise vertex-disjoint hexagons."
+    },
+    {
+      "name": "ConwayThrackle.SimonLemmaS",
+      "english": "Structure (Prop) SimonLemmaS E for E : CellularFaceWalks G (G a SimpleGraph on V : Type u_1) with fields: deg_even : every face degree E.deg f is even; deg_ge_six : 6 <= E.deg f for every face; short_simple : every face with E.deg f <= 12 has an injective walk (visits deg f distinct vertices, i.e. is a simple cycle); no_return : for every face f and index i, E.walk f (cycPrev i) != E.walk f (cycNext i) (the vertices two steps apart around i differ; no immediate backtracking u-v-u); hex_disjoint : for distinct faces f != g that both have degree 6, no vertex of walk f equals any vertex of walk g (distinct hexagonal faces are vertex-disjoint)."
+    },
+    {
+      "name": "ConwayThrackle.SimonNoFourCycle",
+      "english": "Structure (Prop) SimonNoFourCycle T with single field no_c4 : for every V : Type (no finiteness assumption) and every simple graph G on V, T.Thrackleable G implies (cycleGraph 4).Free G, i.e. G contains no copy of the 4-cycle (as a not-necessarily-induced subgraph). An assumed hypothesis."
+    },
+    {
+      "name": "ConwayThrackle.ThrackleSetting",
+      "english": "Structure ThrackleSetting : Type 1 with fields: Thrackleable : {V : Type} -> SimpleGraph V -> Prop (an arbitrary predicate on simple graphs whose vertex type is in universe 0) and of_isContained : for all V W : Type, G on V, H on W, if H.IsContained G (H has an injective-homomorphism copy inside G, not necessarily induced) and Thrackleable G then Thrackleable H (closure under taking subgraphs/copies). No geometric definition of drawings, curves or thrackles appears anywhere in the packet: 'thrackleable' is any subgraph-closed graph property."
+    },
+    {
+      "name": "ConwayThrackle.TwelveVertexProperty",
+      "english": "For G on V : Type u_1, TwelveVertexProperty G is: for every Finset S of vertices and every Finset A of unordered pairs (Sym2 V), if S.card <= 12, every member of A is an edge of G, and every vertex of every member of A lies in S, then A.card <= S.card. I.e. every set of at most 12 vertices spans (induces) at most as many edges as it has vertices."
+    },
+    {
+      "name": "ConwayThrackle.adjacentEdgePairs",
+      "english": "adjacentEdgePairs G := union over all vertices v (Finset.univ.biUnion) of vertexEdgePairs G v: all pairs of distinct edges sharing at least one vertex. Requires Fintype V, DecidableEq V, DecidableRel G.Adj."
+    },
+    {
+      "name": "ConwayThrackle.brickWall",
+      "english": "brickWall r := blowWall r (fun _ _ => false), a SimpleGraph on BWVert r (fun _ _ => false): no point is blown, so vertices are the wall points (with k = 0) and edges are the horizontal edges (x,y)-(x+1,y) and vertical edges (x,y)-(x,y+1) when x + y is even (both endpoints wall points). The plain brick wall of size r."
+    },
+    {
+      "name": "ConwayThrackle.componentIncidence",
+      "english": "componentIncidence G : Matrix V ((disjointEdgeGraph G).ConnectedComponent) (ZMod 2), with entry (v, K) = sum over edges e of G lying in component K (e in K.supp) of scoppettoBv G v e, i.e. the parity of the number of edges in component K that are incident to v."
+    },
+    {
+      "name": "ConwayThrackle.cycNext",
+      "english": "Given d : Nat, a proof hd : 0 < d and i : Fin d, cycNext hd i is the element of Fin d with value (i + 1) % d (Nat modulus). It is the cyclic successor on Z/d: d-1 maps to 0. For d = 1 it is the identity on the single index 0. The proof hd is only used to show the value is < d."
+    },
+    {
+      "name": "ConwayThrackle.cycPrev",
+      "english": "Given d : Nat, hd : 0 < d and i : Fin d, cycPrev hd i is the element of Fin d with value (i + d - 1) % d, computed in Nat (left-associated: (i + d) - 1). Because d >= 1, i + d >= 1, so the Nat subtraction never truncates; this is the cyclic predecessor (0 maps to d-1). For d = 1 it is the identity."
+    },
+    {
+      "name": "ConwayThrackle.cycShift",
+      "english": "Given d : Nat, hd : 0 < d, i : Fin d and k : Nat, cycShift hd i k is the element of Fin d with value (i + k) % d: the index reached from i after k cyclic forward steps (k may exceed d; it wraps)."
+    },
+    {
+      "name": "ConwayThrackle.db662Edges",
+      "english": "The explicit list of Nat pairs [(0,1),(1,2),(2,3),(3,4),(4,5),(5,0),(6,7),(7,8),(8,9),(9,10),(10,11),(11,6),(0,12),(12,6)]: a hexagon on 0..5, a hexagon on 6..11, and the path 0-12-6."
+    },
+    {
+      "name": "ConwayThrackle.disjointEdgeGraph",
+      "english": "disjointEdgeGraph G : SimpleGraph (G.edgeSet) on the edges of G, with e ~ f iff e != f and there is no vertex v lying in both e and f: two edges are adjacent iff they are disjoint (the Kneser-type 'disjointness graph' of edges, complement of the line graph). Defined for any V."
+    },
+    {
+      "name": "ConwayThrackle.disjointEdgePairs",
+      "english": "disjointEdgePairs G := edgePairs G \\ adjacentEdgePairs G: all 2-element sets of edges of G that share no vertex (pairs of disjoint edges)."
+    },
+    {
+      "name": "ConwayThrackle.dumbbell662",
+      "english": "dumbbell662 : SimpleGraph (Fin 13) := SimpleGraph.fromRel of (u, v) in db662Edges (Nat values). Two vertex-disjoint 6-cycles (0..5 and 6..11) joined by a path of length 2 through vertex 12: 13 vertices, 14 edges."
+    },
+    {
+      "name": "ConwayThrackle.edgeDegSum",
+      "english": "edgeDegSum G e : Nat for an edge e of G (finite V) is the sum of G.degree v over v in e.toFinset; for a simple-graph edge {u, w} with u != w this is deg u + deg w."
+    },
+    {
+      "name": "ConwayThrackle.edgePairs",
+      "english": "For finite V with decidable adjacency, edgePairs G := Finset.powersetCard 2 G.edgeFinset: the Finset of all 2-element sets of distinct edges of G."
+    },
+    {
+      "name": "ConwayThrackle.instDecidableRelDisjointEdgeGraph",
+      "english": "DecidableRel instance for (disjointEdgeGraph G).Adj (needs Fintype V, DecidableEq V): decide (e != f) && decide (for all v, not (v in e and v in f)); it decides exactly that adjacency."
+    },
+    {
+      "name": "ConwayThrackle.instDecidableRelG13",
+      "english": "DecidableRel instance for (G13 r).Adj, defined as an auxiliary function instDecidableRelG13._aux_1 r u v whose body is not displayed in the packet. Since Decidable is a subsingleton, any such instance decides exactly (G13 r).Adj; it only affects computation of edgeFinset, not its value."
+    },
+    {
+      "name": "ConwayThrackle.instFintypeG13Vert",
+      "english": "Fintype instance on G13Vert r obtained by Fintype.ofEquiv from the four-summand sum type through the inverse of equivSum r; so Fintype.card (G13Vert r) is the cardinality of that sum type."
+    },
+    {
+      "name": "ConwayThrackle.sameParityCount",
+      "english": "sameParityCount G : Nat is the number of edges e of G with edgeDegSum G e % 2 = G.edgeFinset.card % 2 (Nat mod 2): the number of edges whose endpoint-degree sum has the same parity as the total number of edges."
+    },
+    {
+      "name": "ConwayThrackle.scoppettoB",
+      "english": "scoppettoB G : Matrix (V + DisjointEdgePairSubtype G) (G.edgeSet) (ZMod 2): rows indexed by the sum type; a vertex row v gives scoppettoBv G v e, a pair row P gives scoppettoBc G P e. The vertical stacking of the vertex-edge and disjoint-pair-edge incidence matrices."
+    },
+    {
+      "name": "ConwayThrackle.scoppettoBc",
+      "english": "scoppettoBc G : Matrix (DisjointEdgePairSubtype G) (G.edgeSet) (ZMod 2) with entry (P, e) = 1 if e is one of the two edges in P, else 0: the incidence matrix of disjoint edge pairs versus edges."
+    },
+    {
+      "name": "ConwayThrackle.scoppettoBv",
+      "english": "scoppettoBv G : Matrix V (G.edgeSet) (ZMod 2) (needs only DecidableEq V; no finiteness) with entry (v, e) = 1 if v is an endpoint of e, else 0: the vertex-edge incidence matrix over GF(2)."
+    },
+    {
+      "name": "ConwayThrackle.scoppettoD",
+      "english": "scoppettoD G : Matrix (G.edgeSet) (G.edgeSet) (ZMod 2) is the diagonal matrix with entry at e equal to (|E(G)| : ZMod 2) + 1 - (edgeDegSum G e : ZMod 2), where |E(G)| = G.edgeFinset.card; casts are Nat -> ZMod 2 and the subtraction is ring subtraction in ZMod 2 (no truncation). Mod 2 this is |E| + 1 + deg u + deg w, the parity of the number of edges disjoint from e."
+    },
+    {
+      "name": "ConwayThrackle.scoppettoJ",
+      "english": "scoppettoJ G : Matrix (G.edgeSet) (G.edgeSet) (ZMod 2) with every entry 1 (the all-ones matrix J on edges). No finiteness assumption on V in the definition."
+    },
+    {
+      "name": "ConwayThrackle.sixLoad",
+      "english": "For d : Nat and isSix : Fin d -> Bool, sixLoad isSix : Nat is the cardinality of the Finset {i : Fin d | isSix i = true}, i.e. the number of true entries of the word."
+    },
+    {
+      "name": "ConwayThrackle.theta248",
+      "english": "theta248 : SimpleGraph (Fin 13) := SimpleGraph.fromRel of the relation (u, v) in theta248Edges (comparing the Nat values of u, v). fromRel symmetrises and removes loops, so u ~ v iff u != v and (u,v) or (v,u) is in the list. This is the theta graph with paths of lengths 2, 4 and 8 between vertices 0 and 1: 13 vertices, 14 edges, containing cycles of lengths 6, 10 and 12."
+    },
+    {
+      "name": "ConwayThrackle.theta248Edges",
+      "english": "The explicit list of Nat pairs [(0,2),(2,1),(0,3),(3,4),(4,5),(5,1),(0,6),(6,7),(7,8),(8,9),(9,10),(10,11),(11,12),(12,1)]: 14 pairs on labels 0..12. It describes three internally disjoint paths between 0 and 1: 0-2-1 (length 2), 0-3-4-5-1 (length 4) and 0-6-7-8-9-10-11-12-1 (length 8)."
+    },
+    {
+      "name": "ConwayThrackle.vertexEdgePairs",
+      "english": "vertexEdgePairs G v := Finset.powersetCard 2 (G.incidenceFinset v): all 2-element sets of distinct edges incident to vertex v."
+    }
+  ],
+  "renderings": [
+    {
+      "lean_theorem": "ConwayThrackle.G13Fam.adjB_irrefl",
+      "english": "For every r : Nat (implicit) and every v : G13Vert r, adjB r v v = false: no vertex of the G13 construction is adjacent to itself."
+    },
+    {
+      "lean_theorem": "ConwayThrackle.G13Fam.adjB_symm",
+      "english": "For every r : Nat (implicit) and all u v : G13Vert r, adjB r u v = adjB r v u: the Boolean adjacency is symmetric."
+    },
+    {
+      "lean_theorem": "ConwayThrackle.G21Fam.BWAdj.irrefl'",
+      "english": "For every bl : Nat -> Nat -> Bool and all naturals x y k (implicit), BWAdj bl x y k x y k is false (it implies False). This is stated for arbitrary naturals, not only for vertices of BWVert."
+    },
+    {
+      "lean_theorem": "ConwayThrackle.G21Fam.BWAdj.symm'",
+      "english": "For every bl and all naturals x y k x' y' k' (implicit), BWAdj bl x y k x' y' k' implies BWAdj bl x' y' k' x y k: the relation is symmetric on all of Nat^3 x Nat^3."
+    },
+    {
+      "lean_theorem": "ConwayThrackle.cor_charge",
+      "english": "For every E : LoadedEmbedding, three implications hold (conjunction), with all consequents in Int (casts Nat -> Int of m, n, chi): (a) if every face of degree 10 has sixEdges f <= 4 and every face of degree >= 12 has sixEdges f <= faceDeg f - 4 (Nat subtraction, not truncating since faceDeg f >= 12), then 16 m <= 21 (n - chi); (b) if every degree-10 face has sixEdges <= 3, every degree-12 face has sixEdges <= 6, and every face of degree >= 14 has sixEdges <= faceDeg f - 4, then 10 m <= 13 (n - chi); (c) if every degree-10 face has sixEdges <= 2, every degree-12 face has sixEdges <= 6, and every face of degree >= 14 has sixEdges <= faceDeg f - 6 (not truncating), then 7 m <= 9 (n - chi)."
+    },
+    {
+      "lean_theorem": "ConwayThrackle.lem_bicyclic",
+      "english": "For every W : Type u_1 with [Fintype W], [DecidableEq W] and every simple graph K on W with [DecidableRel K.Adj]: if K is connected and Fintype.card W < K.edgeFinset.card (strictly more edges than vertices), then BicyclicWitness K Finset.univ holds, i.e. K contains a theta subgraph, a figure-eight (two cycles sharing exactly one vertex) or a dumbbell (two disjoint cycles joined by a path). Universe-polymorphic; S is the whole vertex set."
+    },
+    {
+      "lean_theorem": "ConwayThrackle.lem_charge",
+      "english": "For every E : LoadedEmbedding and naturals P T Q: if Q <= 6P + 6T (Nat) and for every face f with 10 <= faceDeg f we have Q + T * sixEdges f <= P * faceDeg f (Nat), then (Q - 2P) * m <= Q * (n - chi) where Q, P, m, n, chi are cast to Int (Int subtraction, no truncation; Q - 2P may be negative). Faces of degree 6 are constrained only through the structure field six_balance."
+    },
+    {
+      "lean_theorem": "ConwayThrackle.lem_loads",
+      "english": "Conjunction of four statements about cyclic Boolean words (positivity proofs for d elided as _): (i) for every isSix : Fin 10 -> Bool with NoUnitGap and MaxRunLe 2 (no cyclic run of 3 trues), sixLoad isSix <= 4; (ii) for every d : Nat with 10 <= d and every isSix : Fin d -> Bool with NoUnitGap and MaxRunLe 6 (no cyclic run of 7 trues), sixLoad isSix <= d - 4 (Nat subtraction, not truncating since d >= 10); (iii) for every isSix : Fin 10 -> Bool with NoUnitGap and MaxRunLe 1 (no two consecutive trues), sixLoad isSix <= 3; (iv) for every isSix : Fin 12 -> Bool with NoUnitGap and MaxRunLe 3, sixLoad isSix <= 6."
+    },
+    {
+      "lean_theorem": "ConwayThrackle.lem_loads3",
+      "english": "Conjunction of three statements about cyclic Boolean words that satisfy both NoUnitGap and NoDoubleGap: (i) for isSix : Fin 10 -> Bool with MaxRunLe 1, sixLoad <= 2; (ii) for isSix : Fin 12 -> Bool with MaxRunLe 3, sixLoad <= 6; (iii) for every d with 14 <= d and isSix : Fin d -> Bool with MaxRunLe 6, sixLoad <= d - 6 (Nat subtraction, not truncating since d >= 14)."
+    },
+    {
+      "lean_theorem": "ConwayThrackle.lem_reduce",
+      "english": "For every T : ThrackleSetting with SimonNoFourCycle T, every graph class Mem : {V : Type} -> SimpleGraph V -> Prop such that Mem G implies T.Thrackleable G and Mem is closed under IsContained (H a copy inside G and Mem G imply Mem H), and every rational c with 5/4 <= c <= 4/3: if every finite (Finite V, V : Type) graph G in Mem that is connected, has MinDegreeTwo and is not IsCycleGraph satisfies |E(G)| <= c (|V| - 1) (casts Nat -> Rat of Nat.card values), then every finite graph G in Mem with 5 <= Nat.card V satisfies |E(G)| <= c (|V| - 1) in Rat. PammerTheoremP and SimonEmbedding are not assumed; the 5-vertex threshold excludes small graphs (no connectivity assumed in the consequent)."
+    },
+    {
+      "lean_theorem": "ConwayThrackle.lem_wall",
+      "english": "For every r : Nat, two facts about brickWall r: (1) for every k >= 3, if cycleGraph k has a (not necessarily induced) copy in brickWall r then k = 6 or k >= 10 (so no cycles of length 3, 4, 5, 7, 8, 9); (2) for every injective map c : Fin 6 -> BWVert r (fun _ _ => false) such that c s is adjacent to c (cycNext s) for every s (a 6-cycle), there exist naturals b < 3r and y < 2r such that for every vertex v, v lies in the range of c iff InBrick (2b + y % 2) y (vx v) (vy v), i.e. the vertex set of every 6-cycle is exactly a 3 x 2 brick of grid points with lower-left corner (2b + (y mod 2), y). For r = 0 the wall is empty and both parts are vacuous."
+    },
+    {
+      "lean_theorem": "ConwayThrackle.lem_words",
+      "english": "For every V : Type u_1 (no finiteness assumption), simple graph G on V and E : CellularFaceWalks G (all implicit): if SimonLemmaS E and TwelveVertexProperty G hold, then for every face f with 10 <= E.deg f all of the following hold, writing w = E.word f (w_i true iff the face across side i has degree 6): (1a) for every index i, if w_i = true and w_{i+1} = true (cyclic successor) then across<f,i> = across<f,i+1> (two consecutive hexagon-bordered sides border the same face), and (1b) MaxRunLe 6 w (no cyclic run of 7 hexagon sides); (2) NoUnitGap w; (3) if E.deg f = 10 then MaxRunLe 2 w; (4) if theta248.Free G (G has no subgraph copy of the 2-4-8 theta graph) then (E.deg f = 10 -> MaxRunLe 1 w) and (E.deg f = 12 -> MaxRunLe 3 w); (5) if dumbbell662.Free G then NoDoubleGap w. No Euler-characteristic or finiteness input is used in the statement."
+    },
+    {
+      "lean_theorem": "ConwayThrackle.prop_core",
+      "english": "For every V : Type u_1 with [Finite V], simple graph G on V (implicit) and E : CellularFaceWalks G: if SimonLemmaS E, TwelveVertexProperty G and (cycleGraph 8).Free G (no 8-cycle subgraph), then, with |E(G)| = Nat.card G.edgeSet and |V| = Nat.card V cast to Int and chi = E.chi in {1, 2}: 16 |E(G)| <= 21 (|V| - chi); and if moreover theta248.Free G then 10 |E(G)| <= 13 (|V| - chi); and if moreover theta248.Free G and dumbbell662.Free G then 7 |E(G)| <= 9 (|V| - chi). Int subtraction; no connectivity, minimum-degree or thrackle assumption appears; the Euler data enter only through E."
+    },
+    {
+      "lean_theorem": "ConwayThrackle.prop_f2",
+      "english": "For every V : Type u_1 with [Fintype V], [DecidableEq V] and simple graph G with [DecidableRel G.Adj], over ZMod 2: (scoppettoB G)^T * scoppettoB G = scoppettoJ G - 1 + scoppettoD G (where 1 is the identity matrix on edges), and rank(scoppettoJ G - 1 + scoppettoD G) <= rank(scoppettoB G) (Matrix.rank over the field ZMod 2)."
+    },
+    {
+      "lean_theorem": "ConwayThrackle.prop_rank",
+      "english": "For every finite V with DecidableEq, simple graph G with DecidableRel adjacency, and assuming 1 <= |E(G)| (= G.edgeFinset.card), writing s = sameParityCount G, three statements hold: (1) rank_{GF(2)}(J - 1 + D) equals |E| - s + 1 if s >= 1, otherwise |E| - 1 if |E| is odd and |E| if |E| is even (Nat arithmetic; |E| - s + 1 parses as (|E| - s) + 1 and does not truncate because s <= |E|; |E| - 1 does not truncate since |E| >= 1); (2) rank(scoppettoB G) = |E| - (number of connected components of disjointEdgeGraph G, via Fintype.card of ConnectedComponent) + rank(componentIncidence G), Nat arithmetic, parsed ((|E| - c) + rank); c <= |E| because the components partition the nonempty edge set, so no truncation; (3) if disjointEdgeGraph G is connected then rank(scoppettoB G) = |E| if some vertex of G has odd degree, else |E| - 1."
+    },
+    {
+      "lean_theorem": "ConwayThrackle.thm_c8",
+      "english": "For every T : ThrackleSetting satisfying PammerTheoremP T, SimonNoFourCycle T and SimonEmbedding T (all three are hypotheses), every V : Type with [Finite V] and every simple graph G on V: if T.Thrackleable G, 5 <= Nat.card V and (cycleGraph 8).Free G, then 16 * |E(G)| <= 21 * (|V| - 1) in Nat (subtraction not truncating since |V| >= 5) and |E(G)| <= 21 * (|V| - 1) / 16 with Nat floor division (equivalent to the first conjunct for naturals). Connectivity is not assumed. Since thrackleability is an abstract subgraph-closed predicate, the result holds for any such T meeting the three assumed structures; e.g. T with Thrackleable always false satisfies them and makes the statement trivial for that T."
+    },
+    {
+      "lean_theorem": "ConwayThrackle.thm_families",
+      "english": "A conjunction of four parts. (1) For every r >= 1, G21 r is connected, bipartite, IsStraightLinePlanar (has a straight-line plane drawing in R x R), has MinDegreeTwo, has Fintype.card (G21Vert r) = 32 r^2 + 25 r vertices and edgeFinset.card = 42 r^2 + 28 r - 1 edges (Nat; no truncation for r >= 1), is (cycleGraph 4)-free, (cycleGraph 8)-free and satisfies TwelveVertexProperty. (2) For every r >= 2, G13 r is connected, bipartite, IsStraightLinePlanar, has MinDegreeTwo, has 10 r^2 - 5 r + 1 vertices and 13 r^2 - 9 r + 2 edges (Nat, parsed (10r^2 - 5r) + 1 and (13r^2 - 9r) + 2, never truncating), is C4-free, C8-free, theta248-free and satisfies TwelveVertexProperty. (3) The real sequence r |-> (42 r^2 + 28 r - 1 : Nat, cast to R) / (32 r^2 + 25 r : Nat, cast to R) tends to 21/16 as r -> infinity (Filter.atTop, nhds in R); at r = 0 the Nat numerator truncates to 0 and the value is 0/0 = 0, irrelevant to the limit. (4) The real sequence (13 r^2 - 9 r + 2) / (10 r^2 - 5 r + 1) tends to 13/10. Parts (3)-(4) are statements about the closed-form expressions, not directly about the graphs; combined with (1)-(2) they give edge/vertex ratios tending to 21/16 and 13/10. No part asserts that G21 or G13 is thrackleable for any T, admits CellularFaceWalks/SimonLemmaS, or is dumbbell662-free; G21 is not asserted theta248-free."
+    },
+    {
+      "lean_theorem": "ConwayThrackle.thm_theta",
+      "english": "For every T : ThrackleSetting with PammerTheoremP T, SimonNoFourCycle T and SimonEmbedding T, every finite V : Type and simple graph G on V: if T.Thrackleable G, 5 <= Nat.card V, (cycleGraph 8).Free G and theta248.Free G, then 10 * |E(G)| <= 13 * (|V| - 1) (Nat, not truncating), and if moreover dumbbell662.Free G then 7 * |E(G)| <= 9 * (|V| - 1) (Nat). Same abstract-hypothesis caveat as thm_c8."
+    }
+  ]
+}
