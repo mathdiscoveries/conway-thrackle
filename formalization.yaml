@@ -63,7 +63,7 @@ sources:
     location: "Discrete Applied Mathematics 259 (2019), 226-231"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). The bound 1.3984n for n > 3 (Theorem 1) (Sec. 1, Sec. 6)."
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). The bound 1.3984n for n > 3 (Theorem 1) (Sec. 1, Sec. 6). Preprint: https://arxiv.org/abs/1708.08037 (arXiv:1708.08037)."
   - title: "On Conway's thrackle conjecture"
     authors:
       - "L. Lovász"
@@ -102,6 +102,7 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Theorem 1 (4(n - 1)/3), Theorem P, Theorem 2 (Theorem E here), Lemma 3 (including Lemma 3(i), Lemma 3(ii), Lemma 3(iii)), Lemma 4, Lemma 5, Lemma 6, and Proposition 7 (limit of local method)."
+
 
 related_formalizations: []
 
@@ -165,3 +166,5 @@ alignment:
       informal: "**Lemma `lem:wall`**: every cycle of the brick wall `W_r` has length `6` or at least `10`, and its `6`-cycles are precisely its bricks."
     - name: "thm_families"
       informal: "**Theorem `thm:families`**: for every `r >= 1` (`G_21(r)`) and `r >= 2` (`G_13(r)`), both families are connected bipartite straight-line plane graphs of minimum degree at least `2` with exact counts `n, m`, forbidden cycles/subgraphs, `TwelveVertexProperty`, and limits `m/n -> 21/16` and `13/10`."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to G. Cairns, R. Fulek, L. Lovász, and J. Pammer and cited authors in sources."
