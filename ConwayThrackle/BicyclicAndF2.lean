@@ -15,9 +15,10 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.Tactic
 
 /-!
-# Theorem 3.2 (Unconditional $\mathbb{F}_2$ Refutation of Scoppetto §7.1), Bicyclic Dichotomy, Conway Doubling, & Quasi-Thrackle Witnesses
+# Theorem 3.2 (Universal $\mathbb{F}_2$ Factorization for Scoppetto §7.1), Bicyclic Parity/Face-Data/Census Helpers, Doubling Parameter Identities, & Quasi-Thrackle DCEL Witnesses
 
-Formalizes Theorems 2.1, 3.1, 3.2, and 3.3 of the `conway-thrackle` finding:
+Formalizes exploratory Theorems 2.1, 3.1, 3.2, and 3.3 (outside the 14-theorem `comparator.json`
+selection, except that `prop_f2` in `Claims.lean` re-exports Theorem 3.2):
 
 1. **Theorem 3.2 (`scoppetto_B_transpose_mul_B`, `scoppetto_rank_le`, `scoppetto_rank_le_min`)**:
    For **every** finite Mathlib simple graph `G : SimpleGraph V` (`[Fintype V] [DecidableEq V]
@@ -26,29 +27,37 @@ Formalizes Theorems 2.1, 3.1, 3.2, and 3.3 of the `conway-thrackle` finding:
    that
    $$B^T B = J_m - I_m + D_G \quad \text{in } \mathtt{Matrix\ G.edgeSet\ G.edgeSet\ (ZMod\ 2)},$$
    hence `(J_m - I_m + D_G).rank ≤ B.rank ≤ min m (n + X(G))` for **all** finite simple graphs
-   (instantiated explicitly on $C_4$, $K_4$, $K_5$, and $K_{3,3}$), unconditionally resolving
-   Scoppetto (`arXiv:2610.17508`, §7.1, Oct 2026) in the negative.
+   (instantiated explicitly on $C_4$, $K_4$, $K_5$, and $K_{3,3}$), extending Scoppetto's $C_4$
+   example (`arXiv:2610.17508`, §7.1, Oct 2026) and answering in the negative the §7.1 question
+   of whether this specific rank inequality bounds edge density $m$.
 2. **Theorem 2.1 (`odd_mul_odd_mod_two`, `odd_odd_dumbbell_crossing_obstruction`,
-   `bicyclic_complementary_cellular_realization`, `bicyclic_census_n5_to_10`)**:
-   - Proves the $\mathbb{Z}_2$ odd-odd cycle-intersection obstruction (`a % 2 = 1 → b % 2 = 1 →
-     (a * b) % 2 = 1`, and for any odd-crossing function `cr` between odd edge sets `Ca, Cb`,
-     `(∑ e, ∑ f, cr e f) % 2 = 1`), obstructing all odd-odd proper dumbbells $\mathrm{DB}(a,b,\ell)$
-     ($\ell \ge 1$) as well as $C_3 \sqcup C_3$.
-   - Constructs explicit cellular planar/parity face realizations (and `CellularEmbedding`s when
-     $C_4$-free) on all complementary bicyclic classes (bipartite or non-bipartite thetas, cycle
-     wedges, and odd-even/even-even dumbbells), and certifies the exact $5 \le n \le 10$ $C_4$-free
-     bicyclic census (`38` total = `28` generalized thrackles + `10` odd-odd proper dumbbells).
+   `c3_disjoint_c3_obstructed`, `bicyclic_complementary_cellular_realization`,
+   `bicyclic_census_n5_to_10`)**:
+   - Proves the arithmetic mod-2 odd crossing-sum identity (`a % 2 = 1 → b % 2 = 1 →
+     (a * b) % 2 = 1`, and for any odd-valued function `cr : Ca → Cb → ℕ` on odd finite types
+     `Ca, Cb`, `(∑ e, ∑ f, cr e f) % 2 = 1`); the topological parity theorem that disjoint closed
+     curves in $\mathbb{R}^2$ cross evenly is external mathematical context, not proved in Lean.
+   - Constructs numerical `CellularEmbedding` scalar face-degree data (not topological surface
+     embeddings or generalized-thrackle drawings) for every valid $C_4$-free `BicyclicParam`
+     with `isOddOddProperDumbbell = false`, and counts the `38` entries in the parameter list
+     `enumerateBicyclicCandidates 10` (`28` with `!isOddOddProperDumbbell` and `10` with
+     `isOddOddProperDumbbell`); identifying the `28` complementary tuples as generalized thrackles
+     and constructing their drawings are outside Lean.
 3. **Theorem 3.1 (`conway_doubling_deficit_invariance`, `conwayDoubleWedge_odd_odd`,
    `conwayDoubleWedge_odd_even`, `conwayDoubleTheta_laws`)**:
-   Proves edge-vertex deficit invariance $M - N = m - n$ under Conway odd-cycle doubling
-   $(n, m) \mapsto (n + k, m + k)$ and the exact bipartite bicyclic image formulas for cycle wedges
-   and theta graphs.
+   Proves arithmetic count and parity identities on `BicyclicParam` tuples — preserving
+   $M - N = m - n$ under $(n, m) \mapsto (n + k, m + k)$ and verifying vertex/edge count and
+   cycle-length parity formulas for supplied input/output parameter tuples (the graph-level
+   Conway odd-cycle doubling construction and output graph isomorphisms are outside Lean).
 4. **Theorem 3.3 (`quasi_thrackle_excess_ge_two`, `bowtie_quasi_thrackle_delta_two`,
    `theta333_quasi_thrackle_delta_two`)**:
-   Proves $\Delta X \ge 2$ on every non-thrackle quasi-thrackle drawing and certifies minimal
-   $1$-triple-crossing ($\Delta X = +2$) spherical DCEL witnesses on Bowtie $K_1 + 2K_2$
+   Proves $\Delta X \ge 2$ for any odd-valued crossing function on a finite set `S` with at least
+   one entry $\ne 1$, and checks the combinatorial `checkSphericalDCEL` / `ValidSphericalDCEL`
+   invariants on concrete $1$-triple-crossing ($\Delta X = +2$) data for Bowtie $K_1 + 2K_2$
    ($V^\times = 12, E^\times = 20, F^\times = 10$) and bipartite $\theta_{3,3,3}$
-   ($V^\times = 34, E^\times = 61, F^\times = 29$).
+   ($V^\times = 34, E^\times = 61, F^\times = 29$) (as documented in `Basic.lean`,
+   `checkSphericalDCEL` does not check single-orbit vertex rotation at original vertices `< n`;
+   that condition holds for both witnesses by separate inspection outside `checkSphericalDCEL`).
 -/
 
 @[expose] public section
@@ -245,9 +254,11 @@ theorem scoppetto_B_transpose_mul_B :
 
 /-- **Theorem 3.2 Rank Corollary (`scoppetto_rank_le`)**: For **every** finite Mathlib
 `SimpleGraph V`, $\operatorname{rank}_{\mathbb{F}_2}(J_m - I_m + D_G) \le
-\operatorname{rank}_{\mathbb{F}_2}(B)$, unconditionally refuting Scoppetto (`arXiv:2610.17508`,
-§7.1): no $\mathbb{F}_2$ rank inequality between $J_m - I_m + D_G$ and $B$ can ever exclude any
-simple graph. -/
+\operatorname{rank}_{\mathbb{F}_2}(B)$, answering in the negative the question in Scoppetto
+(`arXiv:2610.17508`, §7.1) of whether this specific $\mathbb{F}_2$ rank inequality bounds
+edge density $m$ (extending Scoppetto's $C_4$ example to every finite simple graph; this
+addresses the identity $B^T B = J_m - I_m + D_G$ and its rank inequality, not every
+possible rank constraint on geometric realizability). -/
 theorem scoppetto_rank_le :
     (scoppettoJ G - 1 + scoppettoD G).rank ≤ (scoppettoB G).rank := by
   rw [← scoppetto_B_transpose_mul_B G]
@@ -266,7 +277,7 @@ theorem scoppetto_rank_le_min :
 
 end ScoppettoUniversalF2
 
-/-! ### Non-Vacuity Instantiations of Theorem 3.2 on $C_4$, $K_4$, $K_5$, and $K_{3,3}$ -/
+/-! ### Concrete Instantiations of Theorem 3.2 on $C_4$, $K_4$, $K_5$, and $K_{3,3}$ -/
 
 /-- Edge list and `SimpleGraph (Fin 4)` for the non-thrackleable $4$-cycle $C_4$. -/
 def c4Edges : List (ℕ × ℕ) := [(0, 1), (1, 2), (2, 3), (3, 0)]
@@ -294,19 +305,19 @@ theorem scoppetto_nonvacuity_c4_k4_k5_k33 :
           ⟨by decide, by decide, scoppetto_rank_le k5Graph⟩,
           ⟨by decide, by decide, scoppetto_rank_le k33Graph⟩⟩
 
-/-! ### Part 2: Theorem 2.1 — Bicyclic Generalized-Thrackle Dichotomy & $\mathbb{Z}_2$ Obstruction -/
+/-! ### Part 2: Theorem 2.1 — Odd Crossing-Sum Identity, Bicyclic Scalar Face-Degree Data, & Parameter-List Census -/
 
 /-- Product of two odd naturals is odd (`(a * b) % 2 = 1`). -/
 theorem odd_mul_odd_mod_two {a b : ℕ} (ha : a % 2 = 1) (hb : b % 2 = 1) :
     (a * b) % 2 = 1 := by
   rw [Nat.mul_mod, ha, hb]
 
-/-- **Theorem 2.1 ($\Rightarrow$) (`odd_odd_dumbbell_crossing_obstruction`)**: Let `Ca` and `Cb` be
-finite edge sets of two vertex-disjoint odd cycles (`|Ca| % 2 = 1`, `|Cb| % 2 = 1`). For *any*
-crossing-count function `cr : Ca → Cb → ℕ` in which every non-adjacent edge pair crosses an odd
-number of times (`cr e f % 2 = 1`), the total cycle-to-cycle intersection sum is odd (`% 2 = 1`),
-violating the topological even-intersection parity (`% 2 = 0`) of disjoint closed curves in
-$\mathbb{R}^2$. -/
+/-- **Theorem 2.1 Odd Crossing-Sum Identity (`odd_odd_dumbbell_crossing_obstruction`)**: Let `Ca`
+and `Cb` be finite index types of odd cardinality (`|Ca| % 2 = 1`, `|Cb| % 2 = 1`). For any
+odd-valued function `cr : Ca → Cb → ℕ` (`cr e f % 2 = 1`), the double sum
+`(∑ e : Ca, ∑ f : Cb, cr e f) % 2 = 1` is odd. (The topological theorem that two disjoint closed
+curves in $\mathbb{R}^2$ cross an even number of times is external mathematical context and is not
+formalized in Lean.) -/
 theorem odd_odd_dumbbell_crossing_obstruction {Ca Cb : Type*} [Fintype Ca] [Fintype Cb]
     (ha : Fintype.card Ca % 2 = 1) (hb : Fintype.card Cb % 2 = 1)
     (cr : Ca → Cb → ℕ) (hodd : ∀ e f, cr e f % 2 = 1) :
@@ -342,8 +353,10 @@ theorem odd_odd_dumbbell_crossing_obstruction {Ca Cb : Type*} [Fintype Ca] [Fint
   rw [h2, zero_mul] at hcast
   exact zero_ne_one hcast
 
-/-- Disconnected $C_3 \sqcup C_3$ parity obstruction (`3 * 3 % 2 = 1`), contrasting with our
-verified topological thrackle DCEL witness `c3_disjoint_c6_is_thrackle` on $C_3 \sqcup C_6$. -/
+/-- Specializes `odd_odd_dumbbell_crossing_obstruction` to `Fin 3 → Fin 3 → ℕ` (the arithmetic
+odd-sum half of the $C_3 \sqcup C_3$ parity obstruction; the topological even-intersection step
+is outside Lean), contrasting with the combinatorial DCEL witness `c3_disjoint_c6_is_thrackle` on
+$C_3 \sqcup C_6$. -/
 theorem c3_disjoint_c3_obstructed (cr : Fin 3 → Fin 3 → ℕ) (hodd : ∀ e f, cr e f % 2 = 1) :
     (∑ e : Fin 3, ∑ f : Fin 3, cr e f) % 2 = 1 :=
   odd_odd_dumbbell_crossing_obstruction (by decide) (by decide) cr hodd
@@ -382,10 +395,12 @@ def BicyclicParam.isOddOddProperDumbbell : BicyclicParam → Bool
   | .dumbbell a b ell => Nat.ble 1 ell && Nat.beq (a % 2) 1 && Nat.beq (b % 2) 1
   | _ => false
 
-/-- **Theorem 2.1 ($\Leftarrow$) (`bicyclic_complementary_cellular_realization`)**: Every valid
-$C_4$-free bicyclic graph parameter NOT of the form `dumbbell a b ell` ($\ell \ge 1, a, b$ odd)
-explicitly admits a genuine `CellularEmbedding` ($\chi \in \{1, 2\}$, $n + |F| = m + \chi$,
-$\sum d(F) = 2 m$, all faces even and $\ge 6$). -/
+/-- **Theorem 2.1 Scalar Face-Degree Realization (`bicyclic_complementary_cellular_realization`)**:
+Every valid $C_4$-free `BicyclicParam` NOT of the form `dumbbell a b ell` ($\ell \ge 1, a, b$ odd)
+admits numerical scalar face-degree data `E : CellularEmbedding` ($\chi \in \{1, 2\}$,
+$n + |F| = m + \chi$, $\sum d(F) = 2 m$, all face degrees even and $\ge 6$). Note that
+`CellularEmbedding` records scalar face-degree counts only and does not construct a topological
+surface embedding or generalized-thrackle drawing in Lean. -/
 theorem bicyclic_complementary_cellular_realization (B : BicyclicParam)
     (hval : B.ValidC4Free) (hnot : B.isOddOddProperDumbbell = false) :
     ∃ E : CellularEmbedding, E.n = B.numVerts ∧ E.m = B.numEdges := by
@@ -566,19 +581,21 @@ def enumerateBicyclicCandidates (maxN : ℕ) : List BicyclicParam :=
         else none
     thetas ++ wedges ++ dumbbells
 
-/-- Exact $5 \le n \le 10$ $C_4$-free bicyclic census (`38` total = `28` generalized thrackles in
-$\mathcal{G}$ + `10` odd-odd proper dumbbells outside $\mathcal{G}$). -/
+/-- Exact parameter-list count over `enumerateBicyclicCandidates 10` (`38` total entries = `28`
+satisfying `!isOddOddProperDumbbell` + `10` satisfying `isOddOddProperDumbbell`). Identifying the
+`28` complementary entries as generalized thrackles or constructing drawings for them is outside
+Lean. -/
 theorem bicyclic_census_n5_to_10 :
     (enumerateBicyclicCandidates 10).length = 38 ∧
     ((enumerateBicyclicCandidates 10).countP fun B => !B.isOddOddProperDumbbell) = 28 ∧
     ((enumerateBicyclicCandidates 10).countP fun B => B.isOddOddProperDumbbell) = 10 := by
   decide
 
-/-! ### Part 3: Theorem 3.1 — Conway Odd-Cycle Doubling Deficit & Bicyclic Image Laws -/
+/-! ### Part 3: Theorem 3.1 — Arithmetic & Parameter Identities for Conway Odd-Cycle Doubling -/
 
-/-- **Theorem 3.1 Deficit Invariance (`conway_doubling_deficit_invariance`)**: Doubling an odd
-cycle of length $k$ sends $(n, m) \mapsto (N, M) = (n + k, m + k)$, preserving the edge-vertex
-deficit $M - N = m - n$ (and preserving $M = N + 1$ on bicyclic graphs). -/
+/-- **Theorem 3.1 Deficit Parameter Identity (`conway_doubling_deficit_invariance`)**: Arithmetic
+identity verifying that shifting $(n, m) \mapsto (N, M) = (n + k, m + k)$ preserves
+$M - N = m - n$ (and preserves $M = N + 1$ when $m = n + 1$). -/
 theorem conway_doubling_deficit_invariance (n m k : ℕ) :
     let N := n + k
     let M := m + k
@@ -586,9 +603,11 @@ theorem conway_doubling_deficit_invariance (n m k : ℕ) :
     (m = n + 1 → M = N + 1) := by
   refine ⟨by push_cast; ring, fun h => by omega⟩
 
-/-- **Theorem 3.1(1a) (`conwayDoubleWedge_odd_odd`)**: Doubling $C_a$ in $C_a \cdot C_b$ when $a, b$
-are both odd produces $\theta_{a, a, b}$ with $N = n + a, M = m + a$, and all three fundamental
-cycles ($2a, a + b, a + b$) even; calibrated on $D_{C_3}(K_1 + 2K_2) = \theta_{3,3,3}$. -/
+/-- **Theorem 3.1(1a) Parameter Identity (`conwayDoubleWedge_odd_odd`)**: Count and cycle-length
+parity identities comparing `BicyclicParam.wedge a b` (odd $a, b$) against the supplied output
+parameter `BicyclicParam.theta a a b` ($N = n + a, M = m + a$, with $2a$ and $a + b$ even;
+numerically checked on `(3,3) ↦ (3,3,3)`). The graph-level odd-cycle doubling operation and graph
+isomorphism $D_{C_a}(C_a \cdot C_b) \cong \theta_{a,a,b}$ are outside Lean. -/
 theorem conwayDoubleWedge_odd_odd {a b : ℕ} (ha : Odd a) (hb : Odd b) (ha1 : 1 ≤ a) :
     let G := BicyclicParam.wedge a b
     let H := BicyclicParam.theta a a b
@@ -601,9 +620,10 @@ theorem conwayDoubleWedge_odd_odd {a b : ℕ} (ha : Odd a) (hb : Odd b) (ha1 : 1
   refine ⟨?_, ?_, ⟨2 * ka + 1, by omega⟩, ⟨ka + kb + 1, by omega⟩, rfl⟩ <;>
     simp [BicyclicParam.numVerts, BicyclicParam.numEdges] <;> omega
 
-/-- **Theorem 3.1(1b) (`conwayDoubleWedge_odd_even`)**: Doubling $C_a$ in $C_a \cdot C_b$ when $a$ is
-odd and $b$ is even produces $C_{2a} \cdot C_b$ with $N = n + a, M = m + a$, and both cycles ($2a,
-b$) even; calibrated on $D_{C_3}(C_3 \cdot C_6) = C_6 \cdot C_6$. -/
+/-- **Theorem 3.1(1b) Parameter Identity (`conwayDoubleWedge_odd_even`)**: Count and cycle-length
+parity identities comparing `BicyclicParam.wedge a b` (odd $a$, even $b$) against the supplied
+output parameter `BicyclicParam.wedge (2 * a) b` ($N = n + a, M = m + a$, with $2a$ and $b$ even).
+The graph-level doubling operation and output graph isomorphism are outside Lean. -/
 theorem conwayDoubleWedge_odd_even {a b : ℕ} (_ha : Odd a) (hb : Even b) (ha1 : 1 ≤ a) :
     let G := BicyclicParam.wedge a b
     let H := BicyclicParam.wedge (2 * a) b
@@ -613,11 +633,12 @@ theorem conwayDoubleWedge_odd_even {a b : ℕ} (_ha : Odd a) (hb : Even b) (ha1 
   refine ⟨?_, ?_, ⟨a, by omega⟩, hb⟩ <;>
     simp [BicyclicParam.numVerts, BicyclicParam.numEdges] <;> omega
 
-/-- **Theorem 3.1(2) (`conwayDoubleTheta_laws`)**: On $\theta_{x, y, z}$ with $x$ odd, $y$ even
-($C = P_x \cup P_y$ of odd length $k = x + y$), Conway doubling produces bipartite
-$\theta_{y, z, 2x + y}$ when $z$ is even and bipartite $\theta_{x, z, x + 2y}$ when $z$ is odd,
-preserving $N = n + (x + y)$, $M = m + (x + y)$, and making all three cycles even (calibrated on
-$D_{C_5}(\theta_{2,3,3}) = \theta_{3,3,7}$). -/
+/-- **Theorem 3.1(2) Parameter Identity (`conwayDoubleTheta_laws`)**: Count and cycle-length parity
+identities comparing `BicyclicParam.theta x y z` (odd $x$, even $y$, $k = x + y$) against the
+supplied output parameters `BicyclicParam.theta y z (2 * x + y)` (when $z$ is even) and
+`BicyclicParam.theta x z (x + 2 * y)` (when $z$ is odd), checking $N = n + k$, $M = m + k$, even
+cycle-length sums, and the calibration `(2,3,3) ↦ (3,3,7)`. The graph-level doubling operation and
+output graph isomorphisms are outside Lean. -/
 theorem conwayDoubleTheta_laws {x y z : ℕ} (hx : Odd x) (hy : Even y) (hz1 : 1 ≤ z) :
     let G := BicyclicParam.theta x y z
     let k := x + y
@@ -670,8 +691,10 @@ abbrev bowtieGraph : SimpleGraph (Fin 5) := graphOfEdgeList 5 bowtieEdges
 theorem card_edges_bowtieGraph : bowtieGraph.edgeFinset.card = 6 := by decide
 theorem crossings_bowtieGraph : thrackleCrossings bowtieGraph = 5 := by decide
 
-/-- Minimal $1$-triple-crossing ($\Delta X = +2$) spherical quasi-thrackle DCEL witness for Bowtie
-$K_1 + 2K_2$ ($n = 5, m = 6, X = 5, X_Q = 7, V^\times = 12, E^\times = 20, F^\times = 10$). -/
+/-- Combinatorial $1$-triple-crossing ($\Delta X = +2$) DCEL data for Bowtie
+$K_1 + 2K_2$ ($n = 5, m = 6, X = 5, X_Q = 7, V^\times = 12, E^\times = 20, F^\times = 10$);
+checked in Lean by `checkSphericalDCEL` (single-orbit vertex rotation at original vertices `< 5`
+verified separately outside `checkSphericalDCEL`). -/
 def bowtieQuasiDCEL : PlanarizedDCEL where
   origOfSeg := [0, 1, 2, 1, 3, 3, 1, 4, 4, 1, 5, 2, 5, 1, 5, 0, 5, 1, 5, 5]
   dartOrigin := [
@@ -686,8 +709,10 @@ def bowtieQuasiDCEL : PlanarizedDCEL where
 theorem check_bowtieQuasiDCEL :
     checkSphericalDCEL 5 bowtieEdges bowtieQuasiDCEL false 12 20 10 1 = true := by decide
 
-/-- **Theorem 3.3(1) (`bowtie_quasi_thrackle_delta_two`)**: Certified spherical quasi-thrackle DCEL
-witness for $K_1 + 2K_2$ with $1$ triple-crossing pair ($\Delta X = 7 - 5 = +2$). -/
+/-- **Theorem 3.3(1) (`bowtie_quasi_thrackle_delta_two`)**: Combinatorial `ValidSphericalDCEL`
+record for $K_1 + 2K_2$ with $1$ triple-crossing pair ($\Delta X = 7 - 5 = +2$), covering the
+invariants checked by `checkSphericalDCEL` (single-orbit vertex rotation at original vertices
+`< 5` is checked separately outside `checkSphericalDCEL`). -/
 theorem bowtie_quasi_thrackle_delta_two :
     ValidSphericalDCEL 5 bowtieEdges bowtieQuasiDCEL false 12 20 10 1 :=
   validSphericalDCEL_of_check check_bowtieQuasiDCEL
@@ -701,9 +726,10 @@ abbrev theta333Graph : SimpleGraph (Fin 8) := graphOfEdgeList 8 theta333Edges
 theorem card_edges_theta333Graph : theta333Graph.edgeFinset.card = 9 := by decide
 theorem crossings_theta333Graph : thrackleCrossings theta333Graph = 24 := by decide
 
-/-- Minimal $1$-triple-crossing ($\Delta X = +2$) spherical quasi-thrackle DCEL witness for
+/-- Combinatorial $1$-triple-crossing ($\Delta X = +2$) DCEL data for
 bipartite $\theta_{3,3,3}$ ($n = 8, m = 9, X = 24, X_Q = 26, V^\times = 34, E^\times = 61,
-F^\times = 29$). -/
+F^\times = 29$); checked in Lean by `checkSphericalDCEL` (single-orbit vertex rotation at original
+vertices `< 8` verified separately outside `checkSphericalDCEL`). -/
 def theta333QuasiDCEL : PlanarizedDCEL where
   origOfSeg := [
     0, 1, 0, 2, 2, 0, 3, 1, 3, 3, 1, 4, 2, 4, 1, 4, 0, 4, 1, 4, 4,
@@ -731,9 +757,10 @@ set_option maxRecDepth 20000 in
 theorem check_theta333QuasiDCEL :
     checkSphericalDCEL 8 theta333Edges theta333QuasiDCEL false 34 61 29 1 = true := by decide
 
-/-- **Theorem 3.3(2) (`theta333_quasi_thrackle_delta_two`)**: Certified spherical quasi-thrackle
-DCEL witness for bipartite $\theta_{3,3,3}$ with $1$ triple-crossing pair
-($\Delta X = 26 - 24 = +2$). -/
+/-- **Theorem 3.3(2) (`theta333_quasi_thrackle_delta_two`)**: Combinatorial `ValidSphericalDCEL`
+record for bipartite $\theta_{3,3,3}$ with $1$ triple-crossing pair ($\Delta X = 26 - 24 = +2$),
+covering the invariants checked by `checkSphericalDCEL` (single-orbit vertex rotation at original
+vertices `< 8` is checked separately outside `checkSphericalDCEL`). -/
 theorem theta333_quasi_thrackle_delta_two :
     ValidSphericalDCEL 8 theta333Edges theta333QuasiDCEL false 34 61 29 1 :=
   validSphericalDCEL_of_check check_theta333QuasiDCEL

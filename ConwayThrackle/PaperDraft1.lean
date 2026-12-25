@@ -96,9 +96,8 @@ theorem loadedCharge_sum_le (E : LoadedEmbedding) (P T : ℕ) :
     rw [← hhand_z, h2, h6_deg, mul_add]
   nlinarith [mul_le_mul_of_nonneg_left hsix_z hT]
 
-/-- **Face-charge lemma (general form).** If every hexagonal face satisfies `Q ≤ 6 P + 6 T` and
-every face of degree at least `10` satisfies `Q + T h(f) ≤ P d(f)`, then
-`(Q - 2 P) m ≤ Q (n - χ)` (in `ℤ`). -/
+/-- **Face-charge lemma (general form).** If `Q ≤ 6 P + 6 T` and every face of degree at least
+`10` satisfies `Q + T h(f) ≤ P d(f)`, then `(Q - 2 P) m ≤ Q (n - χ)` (in `ℤ`). -/
 theorem paper_loaded_bound (E : LoadedEmbedding) (P T Q : ℕ)
     (hhex : Q ≤ 6 * P + 6 * T)
     (hface : ∀ f, 10 ≤ E.faceDeg f → Q + T * E.sixEdges f ≤ P * E.faceDeg f) :

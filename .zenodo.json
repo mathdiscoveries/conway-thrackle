@@ -5,8 +5,8 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "An Edge Bound of 21/16 for Thrackles Without 8-Cycles, Bounds Under Further Excluded Subgraphs, and Limits of the Local Method",
-  "description": "Lean 4 + Mathlib formalization (conway-thrackle; zero sorry, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/conway-thrackle",
+  "title": "Twelve-Vertex Local Discharging Bounds for Thrackles Without 8-Cycles, Sharp Plane Families, and Scoppetto's Mod-2 Matrix Ranks",
+  "description": "Lean 4 + Mathlib formalization (conway-thrackle) of 14 compared theorems in Solution.lean and the audited proof library (zero sorry, zero native_decide, standard axioms only; Challenge.lean holds the intentional Palomar Comparator sorry placeholders). Of the 5 main results, Lean proves 3 in full and the two edge bounds (thm_c8 and thm_theta) given published theorems of Pammer and Simon: Pammer's theorem on thrackles with at most 12 vertices, and two results stated by Simon (no 4-cycle, and embeddings in the sphere or projective plane). Of all 14 claims, 11 are proved in full and 3 given these results; the third is lem_reduce, which takes the no-4-cycle theorem. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/conway-thrackle",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -31,34 +31,54 @@
       "resource_type": "other"
     },
     {
-      "identifier": "10.1007/PL00009495",
+      "identifier": "https://doi.org/10.1007/PL00009495",
       "relation": "references",
       "resource_type": "publication-article"
     },
     {
-      "identifier": "10.1007/s00454-008-9095-5",
+      "identifier": "https://doi.org/10.1007/s00454-008-9095-5",
       "relation": "references",
       "resource_type": "publication-article"
     },
     {
-      "identifier": "10.1016/j.comgeo.2011.02.001",
+      "identifier": "https://doi.org/10.1016/j.comgeo.2011.02.001",
       "relation": "references",
       "resource_type": "publication-article"
     },
     {
-      "identifier": "10.1016/j.dam.2018.12.025",
+      "identifier": "https://doi.org/10.1016/j.dam.2018.12.025",
       "relation": "references",
       "resource_type": "publication-article"
     },
     {
-      "identifier": "10.1007/PL00009322",
+      "identifier": "https://doi.org/10.1007/PL00009322",
       "relation": "references",
       "resource_type": "publication-article"
     },
     {
-      "identifier": "10.3217/7hsbt-14135",
+      "identifier": "https://doi.org/10.3217/7hsbt-14135",
       "relation": "references",
-      "resource_type": "publication-article"
+      "resource_type": "publication-thesis"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.24712139",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.24792751",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.24785780",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.24876550",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems."

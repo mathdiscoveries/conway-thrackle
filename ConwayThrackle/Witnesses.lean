@@ -14,8 +14,10 @@ import Mathlib.Tactic
 
 The statements of `ConwayThrackle.Claims` are parameterized by abstract data: a thrackleability
 predicate with the three cited results, a cellular embedding given by facial walks with the
-cited assertions of Lemma S, and the twelve-vertex property. This module exhibits concrete
-instances of all of them, so that no claim is vacuous, and the counter-instances used by the
+cited assertions of Lemma S, and the twelve-vertex property. This module exhibits distinct
+concrete instances (`emptyThrackle` for `PammerTheoremP`, `SimonNoFourCycle`, and `SimonEmbedding`,
+and the separate facial-walk examples `c7Walks` and `emptyWalks` for `SimonLemmaS`), together with
+the counter-instances (`allThrackle`) used by the hypothesis-satisfiability witnesses and
 definition tests of `ConwayThrackle.Sanity`.
 
 * `emptyThrackle`: the predicate "has no edge". It is closed under subgraphs and satisfies the

@@ -93,9 +93,10 @@ end SimpleGraphCrossings
 
 /-! ### Face data of a cellular embedding -/
 
-/-- A cellular embedding of an $n$-vertex, $m$-edge triangle-free $C_4$-free graph on $\mathbb{S}^2$
-($\chi = 2$) or a cellular parity embedding on $\mathbb{R}P^2$ ($\chi = 1$), indexed by a genuine
-finite type `Face` of faces of even boundary length $\ge 6$. -/
+/-- Combinatorial/numerical face-degree relaxation of a cellular embedding of an $n$-vertex,
+$m$-edge graph with Euler characteristic $\chi \in \{1, 2\}$, recording only the scalar counts
+`n`, `m`, `chi`, a finite type `Face`, and face degrees `faceDeg` (even, $\ge 6$) obeying the
+handshaking and Euler-characteristic identities (not a topological graph embedding). -/
 structure CellularEmbedding where
   n : ℕ
   m : ℕ
@@ -371,10 +372,13 @@ def word (f : E.Face) : Fin (E.deg f) → Bool :=
 
 end FaceSystem
 
-/-- A cellular embedding of `G`, in the sphere (`chi = 2`) or the projective plane (`chi = 1`),
-given by its facial walks: every boundary step is an edge of `G`, `opp` is a fixed-point-free
-involution pairing the two sides of each edge, the two sides of an edge are the only positions
-carrying it, every edge occurs, and Euler's formula `n - m + f = chi` holds. -/
+/-- Combinatorial facial-walk relaxation of a surface embedding of `G` with `chi ∈ {1, 2}`:
+every boundary step is an edge of `G`, `opp` is a fixed-point-free involution pairing the two
+sides of each edge, the two sides of an edge are the only positions carrying it, every edge
+occurs, and Euler's formula `n + f = m + chi` holds. This structure does not enforce a genuine
+topological cellular embedding (for example, `emptyWalks` inhabits it on one vertex with zero
+edges and zero faces); the discharging bounds proved from it are valid under these weaker
+combinatorial conditions. -/
 structure CellularFaceWalks {V : Type*} (G : SimpleGraph V) extends FaceSystem V where
   chi : ℕ
   chi_valid : chi = 1 ∨ chi = 2
@@ -390,8 +394,9 @@ structure CellularFaceWalks {V : Type*} (G : SimpleGraph V) extends FaceSystem V
 (arXiv:2610.31589v2, proof of Lemma 4 and Lemma 5): every face has even degree at least `6`,
 the facial walk of every face of degree at most `12` is a simple cycle, no facial walk
 traverses an edge and immediately returns along it, and distinct hexagonal faces have
-vertex-disjoint boundaries. (Cellularity is built into `CellularFaceWalks`. The last assertion
-of Lemma S, which is the paper's own, is proved in `ConwayThrackle.FacialWords`.) -/
+vertex-disjoint boundaries. (These combinatorial facial-walk axioms sit on top of the
+combinatorial relaxation `CellularFaceWalks`, without formalizing topological cellularity; the
+last assertion of Lemma S, which is the paper's own, is proved in `ConwayThrackle.FacialWords`.) -/
 structure SimonLemmaS {V : Type*} {G : SimpleGraph V} (E : CellularFaceWalks G) : Prop where
   deg_even : ∀ f, Even (E.deg f)
   deg_ge_six : ∀ f, 6 ≤ E.deg f

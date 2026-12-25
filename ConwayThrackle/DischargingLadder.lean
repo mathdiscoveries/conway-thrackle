@@ -10,9 +10,11 @@ public import ConwayThrackle.Basic
 import Mathlib.Tactic
 
 /-!
-# Primal-Dual Discharging Ladder, $\frac{102}{73}(n-1)$ Fulek–Pach Bound, and $C_8$-Free $\frac{21}{16}(n-1)$ Theorem
+# Primal-Dual Discharging Ladder, Numerical Face-Load Bounds ($\frac{102}{73}$ & $\frac{21}{16}$), and Cyclic-Walk Load Lemmas
 
-Formalizes Theorems 1.1 and 1.3 of the `conway-thrackle` finding:
+Formalizes the LP ladder, numerical face-load discharging inequalities, one-edge-deletion arithmetic
+steps, and cyclic-walk load lemmas for exploratory Theorems 1.1 and 1.3 (outside the 14-theorem
+`comparator.json` selection):
 
 1. **All 8 Exact Rational Primal-Dual Regimes ($R_0 \dots R_6$)** with certified zero duality gap
    in `ℚ`:
@@ -26,22 +28,35 @@ Formalizes Theorems 1.1 and 1.3 of the `conway-thrackle` finding:
      pure-octagon and hex-dec primal extreme points),
    - `regimeR6` (**$\frac{21}{16}$**, $C_8$-free LP),
    plus the strict monotone chain `lp_ladder_strict_chain`.
-2. **Theorem 1.1 (`fulek_pach_102_73_bound` & `fulek_pach_general_102_73`)**: Combinatorial
-   face-incidence discharging under Fulek–Pach (`arXiv:1708.08037`, Propositions 1 & 2) proving
-   $73 m \le 102 (n - 1)$ on triangle-free thrackles (including the Proposition 2 $(12, 14)$ graph
-   and block/component induction) and $73 m \le 102 n - 29$ on at-most-one-triangle thrackles
-   ($n \ge 4$), strictly beating $\frac{165}{118} < \frac{337}{241}$.
+2. **Theorem 1.1 (`fulek_pach_102_73_bound`, `fulek_pach_planar_102_73_bound`,
+   `fulek_pach_general_102_73`)**:
+   - `fulek_pach_102_73_bound` proves $73 m \le 102 (n - 1)$ (and $73 m \le 102 (n - 2)$ when
+     $\chi = 2$) for any `FulekPachEmbedding` — a numerical `CellularEmbedding` face-degree system
+     equipped with face-load/rescue counts (`sixEdges`, `rescueIn`, `rescueOut`) satisfying its
+     explicit balance and capacity hypotheses (not an unrestricted graph).
+   - `fulek_pach_exceptional_cases` and `fulek_pach_block_component_induction` verify arithmetic
+     for $(6,6)$, $(12,14)$, and block/component sums, and `fulek_pach_general_102_73` is the
+     arithmetic one-edge-deletion step deriving $73 m \le 102 n - 29$ from explicit premises
+     `4 ≤ n`, `m ≤ m' + 1`, and `73 * m' ≤ 102 * (n - 1)` (supplying `m'` from a triangle-free
+     thrackle reduction is outside this file; unrestricted triangle-free graphs such as $K_{4,4}$
+     violate $73 m \le 102 (n - 1)$).
 3. **Theorem 1.3 (`inter_run_gap_ge_two`, `decagon_load_le_four`, `face_load_le_sub_four`,
    `c8_free_21_16_bound`, `c8_free_general_21_16`, `depth2_octagon_curve`)**:
-   - Proves on Mathlib `SimpleGraph V` that excluding chorded $6$-cycles and $\mathrm{DB}(6,6,+1)$
-     forces every inter-run gap between $6$-cycles to have length $\ge 2$.
-   - Proves on cyclic binary walks of length $d$ via run-start injections that `NoUnitGap` and
-     `MaxRunLe 2` on $d = 10$ force $h_6(F_{10}) \le 4$, and `NoUnitGap` and `MaxRunLe 6` on any
-     $d \ge 10$ (in particular all even $d \ge 12$) force $h_6(F_d) \le d - 4$.
-   - Proves via exact integer discharging that $C_8$-free cellular embeddings satisfy
-     $16 m \le 21 (n - 1)$, $C_8$-free at-most-one-triangle graphs ($n \ge 4$) satisfy
-     $16 m \le 21 n - 5$, and depth-2 $k_8$-bounded embeddings ($0 \le k_8 \le 7$) satisfy
-     $(182 - 16 k_8) m \le (240 - 21 k_8) (n - 1)$ with strict slope $< \frac{4}{3}$.
+   - `inter_run_gap_ge_two` proves on Mathlib `SimpleGraph V` that under `¬HasChordedHexagon G`,
+     `¬HasDB66Plus1 G`, and the explicit premise that the two $6$-cycles `Q₁, Q₂` are equal or
+     vertex-disjoint (`Q₁ = Q₂ ∨ Disjoint (Set.range Q₁.v) (Set.range Q₂.v)`), no non-cycle edge
+     joins `Q₁` to `Q₂`, forcing `2 ≤ gapLen` from `1 ≤ gapLen` and the unit-gap implication.
+   - `decagon_load_le_four` and `face_load_le_sub_four` prove on cyclic binary walks of length $d$
+     that `NoUnitGap` and `MaxRunLe 2` on $d = 10$ force $h_6(F_{10}) \le 4$, and `NoUnitGap` and
+     `MaxRunLe 6` on any $d \ge 10$ force $h_6(F_d) \le d - 4$.
+   - `c8_free_21_16_bound` proves $16 m \le 21 (n - 1)$ (and $16 m \le 21 (n - 2)$ when $\chi = 2$)
+     for any `C8FreeEmbedding` (a numerical `CellularEmbedding` face-degree system with `no_octagons`
+     and explicit `sixEdges` load bounds `six_balance`, `decagon_load`, `large_face_load`),
+     `c8_free_general_21_16` is the arithmetic one-edge-deletion step deriving $16 m \le 21 n - 5$
+     from explicit premises `4 ≤ n`, `m ≤ m' + 1`, and `16 * m' ≤ 21 * (n - 1)` (unrestricted
+     triangle-free $C_8$-free graphs such as $K_{3,5}$ violate $16 m \le 21 n - 5$), and
+     `depth2_octagon_curve` proves $(182 - 16 k_8) m \le (240 - 21 k_8) (n - 1)$ for any numerical
+     `Depth2Embedding k8` ($0 \le k_8 \le 7$).
 -/
 
 @[expose] public section
@@ -481,10 +496,14 @@ theorem lp_ladder_strict_chain :
 
 /-! ### Part 2: Theorem 1.1 — Combinatorial Discharging Bound $73 m \le 102 (n - 1)$ -/
 
-/-- Cellular embedding satisfying Fulek & Pach's (2019, `arXiv:1708.08037`) Propositions 1 & 2:
-- $6$-faces are pairwise disjoint so every $6$-face edge borders an $8^+$-face,
-- every $8$-face has $h_6(F) \le 6$,
-- every $(8, 6)$-face has at least $2$ boundary incidences bordering non-$(8, 6)$ $8^+$-faces. -/
+/-- Numerical face-degree/face-load relaxation extending `CellularEmbedding` with scalar counts
+`sixEdges`, `rescueIn`, `rescueOut` modeling the balance and capacity inequalities extracted from
+Fulek & Pach (2019, `arXiv:1708.08037`, Propositions 1 & 2):
+- `six_face_clean` and `six_balance` ($\sum_{d=6} 6 \le \sum_{d \ge 8} \mathrm{sixEdges}$),
+- `oct_load_le_six` ($h_6(F) \le 6$ for $d(F) = 8$),
+- `oct_six_rescue` ($\mathrm{rescueIn}(F) \ge 2$ and $\mathrm{rescueOut}(F) = 0$ for $(8, 6)$-faces),
+- `non_oct_six_cap` and `rescue_balance`.
+Extracting such numerical data from a topological thrackle drawing is outside this file. -/
 structure FulekPachEmbedding extends CellularEmbedding where
   sixEdges : Face → ℕ
   rescueIn : Face → ℕ
@@ -614,9 +633,10 @@ theorem fulek_pach_scaled_charge_bound (E : FulekPachEmbedding) :
     linarith
   exact_mod_cast le_trans hlower hupper
 
-/-- **Theorem 1.1 (`fulek_pach_102_73_bound`)**: Every `FulekPachEmbedding` satisfies
-$73 m \le 102 (n - 1)$, sharpening Fulek–Pach's $\frac{337}{241}(n - 1)$ with zero extra forbidden
-subgraphs. -/
+/-- **Theorem 1.1 (`fulek_pach_102_73_bound`)**: For any numerical face-load relaxation
+`E : FulekPachEmbedding` with `1 ≤ E.n`, proves $73 m \le 102 (n - 1)$ directly from the
+`FulekPachEmbedding` axioms (`six_balance`, `oct_load_le_six`, `oct_six_rescue`,
+`non_oct_six_cap`, `rescue_balance`, and Euler's identity). -/
 theorem fulek_pach_102_73_bound (E : FulekPachEmbedding) (hn : 1 ≤ E.n) :
     73 * E.m ≤ 102 * (E.n - 1) := by
   have hcharge := fulek_pach_scaled_charge_bound E
@@ -647,10 +667,11 @@ theorem fulek_pach_block_component_induction {n₁ m₁ n₂ m₂ : ℕ}
     73 * (m₁ + m₂) ≤ 102 * (n₁ + n₂ - 1) := by
   omega
 
-/-- **Theorem 1.1 General Bound (`fulek_pach_general_102_73`)**: On any graph with $n \ge 4$
-containing at most one triangle (so deleting at most one edge leaves $m' \ge m - 1$ satisfying
-$73 m' \le 102 (n - 1)$), $73 m \le 102 n - 29$, and in `ℚ`, $m \le \frac{102 n - 29}{73} <
-\frac{102}{73} n$. -/
+/-- **Theorem 1.1 One-Edge-Deletion Arithmetic Step (`fulek_pach_general_102_73`)**: Given explicit
+premises `hn : 4 ≤ n`, `hdel : m ≤ m' + 1`, and the assumed edge-deleted bound
+`htf : 73 * m' ≤ 102 * (n - 1)`, proves $73 m \le 102 n - 29$ and in `ℚ`,
+$m \le \frac{102 n - 29}{73} < \frac{102}{73} n$. Establishing `htf` for an edge-deleted thrackle
+is outside this lemma (unrestricted triangle-free graphs such as $K_{4,4}$ violate `htf`). -/
 theorem fulek_pach_general_102_73 {n m m' : ℕ}
     (hn : 4 ≤ n) (hdel : m ≤ m' + 1) (htf : 73 * m' ≤ 102 * (n - 1)) :
     73 * m ≤ 102 * n - 29 ∧
@@ -664,7 +685,8 @@ theorem fulek_pach_general_102_73 {n m m' : ℕ}
     rw [Nat.cast_sub (by omega)]; push_cast; ring
   linarith
 
-/-- Non-vacuity witness for `FulekPachEmbedding` ($C_5$ on $\mathbb{R}P^2$: single $10$-face). -/
+/-- Hypothesis-satisfiability witness for `FulekPachEmbedding` (numerical `cellularC5RP2` data:
+single $10$-face). -/
 def fulekPachWitnessRP2 : FulekPachEmbedding where
   toCellularEmbedding := cellularC5RP2
   sixEdges := fun _ => 0
@@ -964,8 +986,10 @@ theorem decagonTightWalk_sharp :
 
 /-! ### Part 4: Theorem 1.3(2) & (3) — $C_8$-Free $\frac{21}{16}(n - 1)$ & Depth-2 Curve -/
 
-/-- Cellular embedding of a $C_8$-free ($8$-face-free) triangle-free graph satisfying the Theorem
-1.3(1) six-edge load bounds $h_6(F_{10}) \le 4$ and $h_6(F_d) \le d - 4$ ($d \ge 12$). -/
+/-- Numerical face-degree/face-load relaxation extending `CellularEmbedding` with `no_octagons`
+and explicit scalar `sixEdges` load bounds (`six_on_six`, `six_balance`, `decagon_load`:
+$h_6(F_{10}) \le 4$, and `large_face_load`: $h_6(F_d) \le d - 4$ for $d \ge 12$). Extracting such
+data from a $C_8$-free thrackle drawing is outside this file. -/
 structure C8FreeEmbedding extends CellularEmbedding where
   no_octagons : ∀ f, faceDeg f ≠ 8
   sixEdges : Face → ℕ
@@ -1057,9 +1081,9 @@ theorem c8_free_scaled_charge_bound (E : C8FreeEmbedding) :
     linarith
   exact_mod_cast le_trans hlower hupper
 
-/-- **Theorem 1.3(2a) (`c8_free_21_16_bound`)**: Every $C_8$-free ($8$-face-free) cellular
-embedding satisfies $16 m \le 21 (n - 1)$, breaking the $\frac{4}{3}$ barrier down to
-$\frac{21}{16} = 1.3125$. -/
+/-- **Theorem 1.3(2a) (`c8_free_21_16_bound`)**: For any numerical face-load relaxation
+`E : C8FreeEmbedding` with `1 ≤ E.n`, proves $16 m \le 21 (n - 1)$ directly from the
+`C8FreeEmbedding` face-load and Euler axioms. -/
 theorem c8_free_21_16_bound (E : C8FreeEmbedding) (hn : 1 ≤ E.n) :
     16 * E.m ≤ 21 * (E.n - 1) := by
   have hcharge := c8_free_scaled_charge_bound E
@@ -1076,9 +1100,12 @@ theorem c8_free_planar_21_16_bound (E : C8FreeEmbedding)
     (P := 5) (Q := 42) hchi hn (by omega) hcharge
   omega
 
-/-- **Theorem 1.3(2b) (`c8_free_general_21_16`)**: On any $C_8$-free graph ($n \ge 4$) containing
-at most one triangle (single-edge deletion preserves $C_8$-freeness and gives $16 m' \le 21(n - 1)$
-with $m \le m' + 1$), $16 m \le 21 n - 5$, and in `ℚ`, $m \le \frac{21 n - 5}{16} < \frac{21}{16} n$. -/
+/-- **Theorem 1.3(2b) One-Edge-Deletion Arithmetic Step (`c8_free_general_21_16`)**: Given explicit
+premises `hn : 4 ≤ n`, `hdel : m ≤ m' + 1`, and the assumed edge-deleted bound
+`htf : 16 * m' ≤ 21 * (n - 1)`, proves $16 m \le 21 n - 5$ and in `ℚ`,
+$m \le \frac{21 n - 5}{16} < \frac{21}{16} n$. Establishing `htf` for an edge-deleted $C_8$-free
+thrackle is outside this lemma (unrestricted triangle-free $C_8$-free graphs such as $K_{3,5}$
+violate `16 * m ≤ 21 * n - 5`). -/
 theorem c8_free_general_21_16 {n m m' : ℕ}
     (hn : 4 ≤ n) (hdel : m ≤ m' + 1) (htf : 16 * m' ≤ 21 * (n - 1)) :
     16 * m ≤ 21 * n - 5 ∧
@@ -1100,8 +1127,8 @@ theorem multi_c3_component_slack {j n m : ℕ} (hj : 2 ≤ j) (hn : j ≤ n)
     6 * j ≤ 21 * (j - 1) ∧ 16 * m ≤ 21 * (n - 1) := by
   omega
 
-/-- Non-vacuity witness for `C8FreeEmbedding` ($C_5$ on $\mathbb{R}P^2$: single $10$-face with
-$h_6 = 0 \le 4$). -/
+/-- Hypothesis-satisfiability witness for `C8FreeEmbedding` (numerical `cellularC5RP2` data:
+single $10$-face with $h_6 = 0 \le 4$). -/
 def c8FreeWitnessRP2 : C8FreeEmbedding where
   toCellularEmbedding := cellularC5RP2
   no_octagons := fun _ h => by simp [cellularC5RP2] at h
@@ -1111,9 +1138,9 @@ def c8FreeWitnessRP2 : C8FreeEmbedding where
   decagon_load := fun _ _ => by omega
   large_face_load := fun _ h => by simp [cellularC5RP2] at h
 
-/-- Depth-2 cellular embedding where every $8$-face has $h_6 = 0$ and shares at most
-$k_8 \in \{0, \dots, 7\}$ boundary incidences with $8$-faces (hence $\ge 8 - k_8$ incidences with
-$10^+$-faces). -/
+/-- Numerical face-degree/face-load relaxation extending `CellularEmbedding` with scalar counts
+`sixEdges`, `octIn`, `octOut` and $k_8 \in \{0, \dots, 7\}$ encoding $8$-face load $h_6 = 0$ and
+at least $8 - k_8$ boundary transfer units into each $8$-face from $10^+$-faces. -/
 structure Depth2Embedding (k8 : ℕ) extends CellularEmbedding where
   k8_le_seven : k8 ≤ 7
   sixEdges : Face → ℕ
@@ -1191,8 +1218,9 @@ theorem depth2FinalCharge_ge_target {k8 : ℕ} (E : Depth2Embedding k8) (f : E.F
         have hk8_z : (k8 : ℤ) ≤ 7 := by exact_mod_cast hk8
         nlinarith
 
-/-- **Theorem 1.3(3) (`depth2_octagon_curve`)**: For every $0 \le k_8 \le 7$, every
-`Depth2Embedding k8` satisfies $(182 - 16 k_8) m \le (240 - 21 k_8) (n - 1)$. -/
+/-- **Theorem 1.3(3) (`depth2_octagon_curve`)**: For every $0 \le k_8 \le 7$ and every numerical
+face-load relaxation `E : Depth2Embedding k8` with `1 ≤ E.n`, proves
+$(182 - 16 k_8) m \le (240 - 21 k_8) (n - 1)$. -/
 theorem depth2_octagon_curve {k8 : ℕ} (E : Depth2Embedding k8) (hn : 1 ≤ E.n) :
     (182 - 16 * k8) * E.m ≤ (240 - 21 * k8) * (E.n - 1) := by
   have hk8 := E.k8_le_seven

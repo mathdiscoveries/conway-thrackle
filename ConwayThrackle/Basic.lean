@@ -22,10 +22,10 @@ public import Mathlib.Data.Sym.Sym2
 import Mathlib.Tactic
 
 /-!
-# Mathlib `SimpleGraph` Crossings, Cellular Embeddings, and Spherical DCEL Witnesses
+# Mathlib `SimpleGraph` Crossings, Numerical Face-Degree Systems, and Combinatorial DCEL Witnesses
 
-Foundational definitions, algebraic crossing identities, cellular parity/planar face systems, and
-verified planarized rotation-system (DCEL) witnesses for `ConwayThrackle` (Conway's 1969
+Foundational definitions, algebraic crossing identities, numerical cellular face-degree systems, and
+combinatorial planarized DCEL witnesses for `ConwayThrackle` (Conway's 1969
 Thrackle Conjecture):
 
 - **Non-adjacent edge pairs on Mathlib `SimpleGraph V`**: defines `edgePairs G`,
@@ -34,18 +34,25 @@ Thrackle Conjecture):
   $X(G) + \sum_{v \in V} \binom{d(v)}{2} = \binom{m}{2}$ in `ℕ` and
   $X(G) = \binom{m}{2} - \sum_{v \in V} \binom{d(v)}{2}$ in both `ℕ` and `ℤ`, together with the
   per-edge disjoint-edge formula $m + 1 - d(u) - d(v)$.
-- **Cellular parity / planar embeddings (`CellularEmbedding`)**: formalizes finite face systems
+- **Numerical face-degree systems (`CellularEmbedding`)**: formalizes scalar face-degree relaxations
   satisfying $\chi \in \{1, 2\}$, Euler's formula $n + f = m + \chi$, handshaking
-  $\sum_F d(F) = 2m$, and even face lengths $d(F) \ge 6$, proving the master scaled-charge
-  discharging theorem `(Q - 2 * P) * m ≤ Q * (n - 1)` (and `(Q - 2 * P) * m ≤ Q * (n - 2)` on
-  $\mathbb{S}^2$), the rational average-degree conversion, Cairns–Nikolayevsky's baseline
-  $2m \le 3(n - 1)$, and concrete witnesses on $C_6$ ($\mathbb{S}^2$) and $C_5$ ($\mathbb{R}P^2$).
-- **Planarized spherical DCEL / rotation-system witnesses (`PlanarizedDCEL`)**: certifies
-  end-to-end straight-across edge chains, 4-valent alternating crossing rotations, connected
-  spherical Euler characteristic $V^\times + F^\times = E^\times + 2 c^\times$, zero adjacent
-  crossings, and exact pairwise crossing multiplicities for $C_3$, $C_5$, $C_6$, and the
-  disconnected union $C_3 \sqcup C_6$ ($n = m = 9, X = 27, V^\times = 36, E^\times = 63,
-  F^\times = 29$).
+  $\sum_F d(F) = 2m$, and even face lengths $d(F) \ge 6$ (recording counts rather than a topological
+  surface embedding), proving the master scaled-charge discharging theorem
+  `(Q - 2 * P) * m ≤ Q * (n - 1)` (and `(Q - 2 * P) * m ≤ Q * (n - 2)` when $\chi = 2$), the
+  rational average-degree conversion, Cairns–Nikolayevsky's baseline $2m \le 3(n - 1)$, and
+  concrete numerical witnesses `cellularC6` ($\chi = 2$) and `cellularC5RP2` ($\chi = 1$).
+- **Combinatorial planarized DCEL checks (`PlanarizedDCEL`, `checkSphericalDCEL`)**: checks array
+  sizes, surjectivity and dart-origin consistency of `nxt`, non-loop segments, planarized
+  connectedness $c^\times = 1$, facial cycle count $F^\times$, Euler's identity
+  $V^\times + F^\times = E^\times + 2$, end-to-end straight-across simple edge chains, 4-valent
+  alternating crossing rotations at crossing vertices $\ge n$, zero adjacent crossings, and exact
+  pairwise crossing multiplicities on concrete data for $C_3$, $C_5$, $C_6$, and
+  $C_3 \sqcup C_6$ ($n = m = 9, X = 27, V^\times = 36, E^\times = 63, F^\times = 29$). Note that
+  the general `checkSphericalDCEL` predicate does **not** enforce a single cyclic rotation orbit
+  `d ↦ nxt[twinDart d]` at original vertices `< n` (so by itself it can accept multi-orbit vertex
+  rotations that do not represent a surface embedding; single-orbit rotation at all original
+  vertices for the six shipped witnesses in `Basic.lean` and `BicyclicAndF2.lean` is checked
+  separately outside `checkSphericalDCEL`, and no continuous drawing is constructed in Lean).
 -/
 
 @[expose] public section
@@ -438,11 +445,14 @@ def natMemList (x : ℕ) : List ℕ → Bool
   | [] => false
   | y :: ys => if Nat.beq x y then true else natMemList x ys
 
-/-- Combinatorial planarized DCEL / rotation-system witness:
+/-- Combinatorial planarized DCEL array data:
 - `origOfSeg[s]` gives the index of the original graph edge containing segment `s`,
 - `dartOrigin[2*s]` and `dartOrigin[2*s+1]` are the endpoints of segment `s` (`twinDart d`),
-- `nxt[d]` is the next half-edge along the oriented facial boundary after `d`
-  (so `dartOrigin[nxt[d]] = dartOrigin[twinDart d]`). -/
+- `nxt[d]` is the next half-edge along the oriented facial cycle after `d`
+  (with `dartOrigin[nxt[d]] = dartOrigin[twinDart d]`).
+This structure holds raw index arrays only; topological surface-embedding validity additionally
+requires single-orbit vertex rotations at original vertices `< n`, which `checkSphericalDCEL`
+does not enforce. -/
 structure PlanarizedDCEL where
   origOfSeg : List ℕ
   dartOrigin : List ℕ
@@ -596,9 +606,15 @@ def noLoopSegments : List ℕ → Bool
   | [] => true
   | [_] => false
 
-/-- Full pure-kernel `Bool` verifier for connected spherical (`c^× = 1`, $V^\times + F^\times =
-E^\times + 2$) thrackle (`thrackleOnly = true`) and quasi-thrackle (`thrackleOnly = false`)
-DCEL witnesses. -/
+/-- Pure-kernel `Bool` checker for the combinatorial DCEL invariants tested here: array lengths,
+`nxt` surjectivity and dart-origin consistency, non-loop segments, planarized connectedness
+(`c^× = 1`), face-orbit count `fX`, spherical Euler identity $V^\times + F^\times = E^\times + 2$,
+straight-across simple edge chains, 4-valent alternating crossing rotations at vertices `≥ n`,
+pairwise crossing multiplicities (`thrackleOnly = true` requires `1` for disjoint pairs, `false`
+requires odd), and `expTriples` triple-crossing pairs. Scope limit: `checkSphericalDCEL` does
+**not** check that the vertex rotation `d ↦ nxt[twinDart d]` has a single orbit at each original
+vertex `< n`, so by itself it does not rule out multi-orbit vertex rotations that fail to define
+a surface embedding. -/
 def checkSphericalDCEL (n : ℕ) (edges : List (ℕ × ℕ)) (W : PlanarizedDCEL)
     (thrackleOnly : Bool) (vX eX fX expTriples : ℕ) : Bool :=
   let m := edges.length
@@ -649,8 +665,11 @@ theorem natMemList_eq_true_iff {x : ℕ} {l : List ℕ} :
         Bool.eq_false_iff.mpr fun h => hxy (Nat.beq_eq.mp h)
       simp [hbeq, hxy, ih]
 
-/-- Propositional certificate packaging all verified invariants of a spherical thrackle (`thrackleOnly
-= true`) or quasi-thrackle (`thrackleOnly = false`) DCEL witness. -/
+/-- Propositional record packaging the combinatorial invariants verified by `checkSphericalDCEL`
+(array lengths, `nxt` surjectivity, Euler count $V^\times + F^\times = E^\times + 2$, face-orbit
+count, planarized connectedness, edge chains, and `checkSphericalDCEL = true`). Scope limit:
+this predicate does not assert single-orbit vertex rotation at original vertices `< n` or
+construct a topological surface drawing. -/
 structure ValidSphericalDCEL (n : ℕ) (edges : List (ℕ × ℕ)) (W : PlanarizedDCEL)
     (thrackleOnly : Bool) (vX eX fX expTriples : ℕ) : Prop where
   verts_ge_orig : n ≤ vX
@@ -666,7 +685,9 @@ structure ValidSphericalDCEL (n : ℕ) (edges : List (ℕ × ℕ)) (W : Planariz
       (pairListGet edges i).1 (pairListGet edges i).2 = true
   full_check : checkSphericalDCEL n edges W thrackleOnly vX eX fX expTriples = true
 
-/-- Soundness bridge from executable `checkSphericalDCEL` to `ValidSphericalDCEL`. -/
+/-- Bridge from executable `checkSphericalDCEL` to the `ValidSphericalDCEL` record of those same
+checked combinatorial invariants (without adding the unchecked single-orbit rotation condition at
+original vertices `< n`). -/
 theorem validSphericalDCEL_of_check {n : ℕ} {edges : List (ℕ × ℕ)} {W : PlanarizedDCEL}
     {thrackleOnly : Bool} {vX eX fX expTriples : ℕ}
     (h : checkSphericalDCEL n edges W thrackleOnly vX eX fX expTriples = true) :
@@ -688,7 +709,7 @@ theorem validSphericalDCEL_of_check {n : ℕ} {edges : List (ℕ × ℕ)} {W : P
       chains_valid := h15
       full_check := h0 }
 
-/-! ### Concrete Certified Topological Thrackle Witnesses: $C_3$, $C_5$, $C_6$, and $C_3 \sqcup C_6$ -/
+/-! ### Concrete Combinatorial DCEL Witnesses: $C_3$, $C_5$, $C_6$, and $C_3 \sqcup C_6$ -/
 
 /-- Edge list of $C_3$ on `Fin 3`. -/
 def c3Edges : List (ℕ × ℕ) := [(0, 1), (1, 2), (2, 0)]
@@ -699,7 +720,9 @@ abbrev c3Graph : SimpleGraph (Fin 3) := graphOfEdgeList 3 c3Edges
 theorem card_edges_c3Graph : c3Graph.edgeFinset.card = 3 := by decide
 theorem crossings_c3Graph : thrackleCrossings c3Graph = 0 := by decide
 
-/-- Spherical thrackle DCEL witness for $C_3$ ($V^\times = 3, E^\times = 3, F^\times = 2$). -/
+/-- Combinatorial DCEL witness for $C_3$ ($V^\times = 3, E^\times = 3, F^\times = 2$); checked in
+Lean by `checkSphericalDCEL` (single-orbit vertex rotation at original vertices `< 3` verified
+separately outside `checkSphericalDCEL`). -/
 def c3DCEL : PlanarizedDCEL where
   origOfSeg := [0, 1, 2]
   dartOrigin := [0, 1, 1, 2, 2, 0]
@@ -719,8 +742,10 @@ abbrev c5Graph : SimpleGraph (Fin 5) := graphOfEdgeList 5 c5Edges
 theorem card_edges_c5Graph : c5Graph.edgeFinset.card = 5 := by decide
 theorem crossings_c5Graph : thrackleCrossings c5Graph = 5 := by decide
 
-/-- Classic pentagram spherical thrackle DCEL witness for $C_5$
-($X = 5, V^\times = 10, E^\times = 15, F^\times = 7$). -/
+/-- Combinatorial pentagram DCEL witness for $C_5$
+($X = 5, V^\times = 10, E^\times = 15, F^\times = 7$); checked in Lean by `checkSphericalDCEL`
+(single-orbit vertex rotation at original vertices `< 5` verified separately outside
+`checkSphericalDCEL`). -/
 def c5DCEL : PlanarizedDCEL where
   origOfSeg := [0, 1, 0, 2, 2, 0, 3, 1, 3, 3, 1, 4, 2, 4, 4]
   dartOrigin := [
@@ -746,8 +771,10 @@ abbrev c6Graph : SimpleGraph (Fin 6) := graphOfEdgeList 6 c6Edges
 theorem card_edges_c6Graph : c6Graph.edgeFinset.card = 6 := by decide
 theorem crossings_c6Graph : thrackleCrossings c6Graph = 9 := by decide
 
-/-- Spherical thrackle DCEL witness for $C_6$
-($X = 9, V^\times = 15, E^\times = 24, F^\times = 11$). -/
+/-- Combinatorial DCEL witness for $C_6$
+($X = 9, V^\times = 15, E^\times = 24, F^\times = 11$); checked in Lean by `checkSphericalDCEL`
+(single-orbit vertex rotation at original vertices `< 6` verified separately outside
+`checkSphericalDCEL`). -/
 def c6DCEL : PlanarizedDCEL where
   origOfSeg := [
     0, 1, 0, 2, 2, 1, 3, 0, 3, 3, 2, 4,
@@ -779,8 +806,10 @@ abbrev c3DisjointC6Graph : SimpleGraph (Fin 9) := graphOfEdgeList 9 c3c6Edges
 theorem card_edges_c3DisjointC6 : c3DisjointC6Graph.edgeFinset.card = 9 := by decide
 theorem crossings_c3DisjointC6 : thrackleCrossings c3DisjointC6Graph = 27 := by decide
 
-/-- Spherical thrackle DCEL witness for disconnected $C_3 \sqcup C_6$
-($n = 9, m = 9, X = 27, V^\times = 36, E^\times = 63, F^\times = 29, c^\times = 1$). -/
+/-- Combinatorial DCEL witness for disconnected $C_3 \sqcup C_6$
+($n = 9, m = 9, X = 27, V^\times = 36, E^\times = 63, F^\times = 29, c^\times = 1$); checked in
+Lean by `checkSphericalDCEL` (single-orbit vertex rotation at original vertices `< 9` verified
+separately outside `checkSphericalDCEL`). -/
 def c3c6DCEL : PlanarizedDCEL where
   origOfSeg := [
     0, 1, 2, 0, 3, 2, 3, 1, 3, 3, 1, 4, 2, 4, 0, 4, 4, 0, 5, 2, 5,

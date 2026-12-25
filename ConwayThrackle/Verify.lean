@@ -10,10 +10,12 @@ public import ConwayThrackle
 /-!
 # Kernel Type and Axiom Verification Audit for `ConwayThrackle`
 
-Verifies via `#check` and `#print axioms` that every public structure, definition, instance,
-witness and theorem of the `ConwayThrackle` library compiles and depends only on Lean 4's three
-standard axioms (`propext`, `Classical.choice`, `Quot.sound`), never on `sorryAx`,
-`Lean.ofReduceBool`, `Lean.trustCompiler` or a custom axiom. The first part covers the modules
+Verifies via `#check` and `#print axioms` that the 950 explicitly listed structures, definitions,
+witnesses, and theorems of the `ConwayThrackle` library below compile and depend only on Lean 4's
+three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), never on `sorryAx`,
+`Lean.ofReduceBool`, `Lean.trustCompiler` or a custom axiom (auxiliary instances and projections
+such as `instDecidableRelAdjRestrictTo` and `CellularEmbedding.faceDeg` are not individually
+queried here). The first part covers the modules
 `Basic`, `DischargingLadder`, `HexDecBarrier` and `BicyclicAndF2`; the second part covers
 `PaperDraft1`, `Interface`, `Loads3`, `FacialWords`, `RankExact`, `Reduce`, `MainBounds`,
 `Claims` (the theorems compared with `Challenge.lean`) and `Witnesses`; the third part covers
@@ -471,7 +473,7 @@ standard axioms (`propext`, `Classical.choice`, `Quot.sound`), never on `sorryAx
 #print axioms ConwayThrackle.subdividedGridOctagon
 #print axioms ConwayThrackle.subdividedGrid_hasSimpleCycle_eight
 
--- 4. Theorems 2.1, 3.1, 3.2 & 3.3: Scoppetto F_2 Refutation, Bicyclic Dichotomy, & Quasi Witnesses (`BicyclicAndF2.lean`)
+-- 4. Theorems 2.1, 3.1, 3.2 & 3.3: Scoppetto F_2 Factorization, Bicyclic Parity/Face-Data/Census, Doubling Parameter Identities, & Quasi DCEL Witnesses (`BicyclicAndF2.lean`)
 #check @ConwayThrackle.DisjointEdgePairSubtype
 #check @ConwayThrackle.card_disjointEdgePairSubtype
 #check @ConwayThrackle.scoppettoBv

@@ -10,15 +10,23 @@ public import ConwayThrackle
 import Mathlib.Tactic
 
 /-!
-# Non-vacuity witnesses and definition tests for `Challenge.lean`
+# Hypothesis-satisfiability witnesses, parameter checks, and definition tests for `Challenge.lean`
 
-1. For every claim of `Challenge.lean` with hypotheses, a theorem `∃ …, True` exhibiting
-   values of all of its variables and hypotheses at once (`ConwayThrackle.Witnesses` supplies
-   the objects: the thrackleability predicate "has no edge", the `7`-cycle in the projective
-   plane, the one-vertex graph with no face, and the face data `loadedWitnessRP2`).
-2. For every definition of `Challenge.lean`, an affirmative test (a statement about it that
-   holds) and a negative test (a statement about it that fails), most of them on the complete
-   graph `K_4`, the `4`-cycle, and short cyclic words.
+1. Across the 15 binder-bearing tracked declarations of `Challenge.lean` (`lem_loads`, `lem_loads3`,
+   and `thm_families` are closed propositions), provides 9 hypothesis-satisfiability witnesses
+   (`prop_rank`, `lem_charge`, `lem_words`, `prop_core`, `lem_reduce`, `thm_c8`, `thm_theta`,
+   `lem_bicyclic`, `bwAdj_symm`) and 6 parameter/binder-inhabitation checks (`prop_f2`,
+   `cor_charge`, `lem_wall`, `adjB_symm`, `adjB_irrefl`, and `bwAdj_irrefl`, which instantiates
+   only the marking and coordinates of `BWAdj.irrefl'` because self-adjacency is impossible by
+   design). `ConwayThrackle.Witnesses` supplies distinct models for the literature interfaces: the
+   edgeless model `emptyThrackle` (for `lem_reduce`, `thm_c8`, `thm_theta`), the separate
+   facial-walk examples `c7Walks` (`lem_words`) and `emptyWalks` (`prop_core`), and the face data
+   `loadedWitnessRP2` (`lem_charge`, `cor_charge`).
+2. Selected affirmative and negative definition tests (67 positive tests and 61 negative tests
+   covering the graph, matrix, cyclic-word, facial-walk, subgraph, family, and straight-line
+   planarity definitions of `Challenge.lean`, most of them on `K_4`, `C_4`, and short cyclic
+   words; scalar `CellularEmbedding` has no separate positive/negative test pair in this module,
+   and `LoadedEmbedding` is covered by the inhabitation witnesses above).
 -/
 
 public section
@@ -28,7 +36,7 @@ namespace ConwayThrackle.Sanity
 open ConwayThrackle
 open scoped SimpleGraph
 
-/-! ### Non-vacuity -/
+/-! ### Hypothesis-satisfiability and binder-inhabitation checks -/
 
 theorem prop_f2_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V)
@@ -539,13 +547,13 @@ theorem bwAdj_horizontal : G21Fam.BWAdj (fun _ _ => false) 0 0 0 1 0 0 := by
 theorem not_bwAdj_self : ¬ G21Fam.BWAdj (fun _ _ => false) 0 0 0 0 0 0 := by
   first | decide | (unfold G21Fam.BWAdj; simp [G21Fam.port])
 
-/-- Non-vacuity of `BWAdj.symm'`: its hypothesis holds at the edge `bwAdj_horizontal`. -/
+/-- Hypothesis satisfiability of `BWAdj.symm'`: its hypothesis holds at the edge `bwAdj_horizontal`. -/
 theorem bwAdj_symm_nonvacuous :
     ∃ (bl : ℕ → ℕ → Bool) (x : ℕ) (y : ℕ) (k : ℕ) (x' : ℕ) (y' : ℕ) (k' : ℕ)
       (_ : G21Fam.BWAdj bl x y k x' y' k'), True :=
   ⟨fun _ _ => false, 0, 0, 0, 1, 0, 0, bwAdj_horizontal, trivial⟩
 
-/-- Non-vacuity of `BWAdj.irrefl'`: its parameters can be instantiated. -/
+/-- Binder inhabitation check for `BWAdj.irrefl'`: its parameters can be instantiated. -/
 theorem bwAdj_irrefl_nonvacuous : ∃ (bl : ℕ → ℕ → Bool) (x : ℕ) (y : ℕ) (k : ℕ), True :=
   ⟨fun _ _ => false, 0, 0, 0, trivial⟩
 
@@ -631,11 +639,11 @@ theorem adjB_hexagon : G13Fam.adjB 1 (G13Vert.hx 0 0 0) (G13Vert.hx 0 0 1) = tru
 theorem adjB_hexagon_ne : G13Fam.adjB 1 (G13Vert.hx 0 0 0) (G13Vert.hx 0 0 2) ≠ true := by
   first | decide | simp [G13Fam.adjB]
 
-/-- Non-vacuity of `adjB_symm`: `G₁₃(1)` has vertices. -/
+/-- Binder inhabitation check for `adjB_symm`: `G₁₃(1)` has vertices. -/
 theorem adjB_symm_nonvacuous : ∃ (r : ℕ) (u : G13Vert r) (v : G13Vert r), True :=
   ⟨1, G13Vert.hx 0 0 0, G13Vert.hx 0 0 1, trivial⟩
 
-/-- Non-vacuity of `adjB_irrefl`: `G₁₃(1)` has a vertex. -/
+/-- Binder inhabitation check for `adjB_irrefl`: `G₁₃(1)` has a vertex. -/
 theorem adjB_irrefl_nonvacuous : ∃ (r : ℕ) (v : G13Vert r), True :=
   ⟨1, G13Vert.hx 0 0 0, trivial⟩
 
