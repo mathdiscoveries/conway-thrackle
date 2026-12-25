@@ -7,7 +7,11 @@ module
 
 public import ConwayThrackle.Basic
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Conv
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.SimpRw
 
 /-!
 # Primal-Dual Discharging Ladder, Numerical Face-Load Bounds ($\frac{102}{73}$ & $\frac{21}{16}$), and Cyclic-Walk Load Lemmas

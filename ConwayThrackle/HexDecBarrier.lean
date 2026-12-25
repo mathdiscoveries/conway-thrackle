@@ -9,7 +9,10 @@ public import ConwayThrackle.DischargingLadder
 public import Mathlib.Combinatorics.SimpleGraph.Bipartite
 public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 
-import Mathlib.Tactic
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Zify
 
 /-!
 # Theorem 1.2: $C_8$-Free Hex-Dec Grid $G_{\mathrm{HD}}(r)$ and 1-Subdivided Grid Barrier

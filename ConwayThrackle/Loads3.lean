@@ -7,7 +7,7 @@ module
 
 public import ConwayThrackle.Interface
 
-import Mathlib.Tactic
+import Mathlib.Tactic.IntervalCases
 
 /-!
 # Word loads with gaps at least three (Lemma `lem:loads3` of the Draft 1 paper)

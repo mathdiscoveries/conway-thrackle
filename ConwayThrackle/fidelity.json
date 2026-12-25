@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "ConwayThrackle",
   "spec_module": "Challenge",
-  "sources_sha256": "e5f6fd079b2ac8101aaf284881510a7f67f62912ede0287b501c36dbb6983645",
+  "sources_sha256": "1d5de0ba15232e8ca52a301d00ebbae72b26bd024c3321fa4854f6a1a4684211",
   "scope": "All 18 Challenge.lean theorems of ConwayThrackle. 14 compared claims (comparator.json): 9 unconditional (prop_f2, prop_rank, lem_loads, lem_loads3, lem_charge, cor_charge, lem_bicyclic, lem_wall, thm_families, the last including crossing-free straight-line plane drawings IsStraightLinePlanar of G_21(r) and G_13(r) in R x R) and 5 parameterized over the 4 atomic published literature interfaces PammerTheoremP, SimonNoFourCycle, SimonLemmaS, SimonEmbedding (lem_words, prop_core, lem_reduce, thm_c8, thm_theta; thrackleability is an abstract subgraph-closed predicate ThrackleSetting), plus 4 unconditional SimpleGraph adjacency helpers (G21Fam.BWAdj.symm', G21Fam.BWAdj.irrefl', G13Fam.adjB_symm, G13Fam.adjB_irrefl). Across the 15 binder-bearing declarations (lem_loads, lem_loads3, and thm_families are closed propositions), Sanity.lean provides 9 hypothesis-satisfiability witnesses (prop_rank, lem_charge, lem_words, prop_core, lem_reduce, thm_c8, thm_theta, lem_bicyclic, bwAdj_symm) and 6 parameter/binder-inhabitation checks (prop_f2, cor_charge, lem_wall, adjB_symm, adjB_irrefl, and bwAdj_irrefl, which instantiates only coordinate parameters because the self-adjacency premise of BWAdj.irrefl' is impossible by design). The four literature interfaces are inhabited across distinct witnesses: the edgeless model emptyThrackle inhabits PammerTheoremP, SimonNoFourCycle, and SimonEmbedding (for lem_reduce, thm_c8, thm_theta), while the separate facial-walk examples c7Walks (lem_words) and emptyWalks (prop_core) inhabit SimonLemmaS. Not claimed: Conway's general thrackle conjecture, thrackleability of theta(2,4,8) or DB(6,6,2), sharpness of 9/7, or bounds for graphs containing 8-cycles; the families G_21(r), G_13(r) are not claimed to be thrackleable.",
   "external_hypotheses": [],
   "documented_literature_interfaces": [
@@ -527,6 +527,5 @@
       "declaration": "ConwayThrackle.thm_theta",
       "justification": "13 * (Nat.card V - 1) and 9 * (Nat.card V - 1) with hn : 5 <= Nat.card V, so Nat.card V - 1 >= 4 never truncates."
     }
-  ],
-  "shipped_source_files": 23
+  ]
 }

@@ -9,7 +9,13 @@ public import ConwayThrackle.Interface
 public import ConwayThrackle.HexDecBarrier
 public import Mathlib.Analysis.SpecificLimits.Basic
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Choose
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.SplitIfs
+import Mathlib.Tactic.Zify
 
 /-!
 # The family `G₁₃(r)` (`thm_families` (ii))

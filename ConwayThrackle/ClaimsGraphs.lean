@@ -11,7 +11,6 @@ public import ConwayThrackle.FamilyG21
 public import ConwayThrackle.FamilyG13
 public import ConwayThrackle.PlanarDrawings
 
-import Mathlib.Tactic
 
 /-!
 # The graph-theoretic lemmas of the Draft 1 paper, under their paper labels

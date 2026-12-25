@@ -11,7 +11,10 @@ public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
-import Mathlib.Tactic
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Tactic.Lift
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.SplitIfs
 
 /-!
 # Proposition `prop:rank`: the exact ranks of `J - I + D` and of Scoppetto's matrix `B`

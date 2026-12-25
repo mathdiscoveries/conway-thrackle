@@ -9,7 +9,12 @@ public import ConwayThrackle.Interface
 public import ConwayThrackle.HexDecBarrier
 public import Mathlib.Analysis.SpecificLimits.Basic
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Choose
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # The family `G₂₁(r)` and the brick wall `W_r` (`thm_families` (i), `lem_wall`)

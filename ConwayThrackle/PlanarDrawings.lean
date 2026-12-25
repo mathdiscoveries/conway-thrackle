@@ -13,7 +13,13 @@ public import Mathlib.Data.Sym.Sym2
 public import ConwayThrackle.FamilyG21
 public import ConwayThrackle.FamilyG13
 
-import Mathlib.Tactic
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Set
+import Mathlib.Tactic.SplitIfs
+import Mathlib.Tactic.Tauto
 
 /-!
 # Crossing-free straight-line plane drawings for `G₂₁(r)` and `G₁₃(r)`

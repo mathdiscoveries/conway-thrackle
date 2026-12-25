@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Twelve-Vertex Local Discharging Bounds for Thrackles Without 8-Cycles, Sharp Plane Families, and Scoppetto's Mod-2 Matrix Ranks"
-  description: "Conway's thrackle conjecture (1969) asks whether every n-vertex thrackleable graph obeys m <= n. Under cited 12-vertex local embedding hypotheses (Pammer 2014, Lovasz-Pach-Szegedy 1997, Cairns-Nikolayevsky 2009, Simon 2026), every C_8-free thrackleable graph (n >= 5) satisfies 16m <= 21(n - 1), 10m <= 13(n - 1) without theta(2,4,8), and 7m <= 9(n - 1) without theta(2,4,8) or DB(6,6,2). Unrefereed December 2026 Zenodo preprints by Filkovic (5/4, n >= 5), Xiang (5/4), and Song (87/70, n >= 6) supersede these bounds if verified. Straight-line plane bipartite families G_21(r) and G_13(r) are proved to have minimum degree >= 2, no C_4 or C_8, and the 12-vertex property (G_13(r) also theta(2,4,8)-free), with m/n -> 21/16 and 13/10 (neither claimed thrackleable; the paper infers the local-method ceiling without constructing CellularFaceWalks in Lean). Unconditionally over F_2, Scoppetto's matrix satisfies B^T B = J - I + D, with closed-form rank(J - I + D), a component-incidence rank reduction for B, and explicit rank(B) when Lbar(G) is connected. Lean proves 3 of 5 main results in full, 2 given theorems of Pammer and Simon. https://mathdiscoveries.org/results/conway-thrackle"
+  description: "Conway's thrackle conjecture (1969) asks whether every n-vertex thrackleable graph obeys m <= n. Straight-line plane bipartite families G_21(r) and G_13(r) are proved to have minimum degree >= 2, no C_4 or C_8, and the 12-vertex property (G_13(r) also theta(2,4,8)-free), with m/n -> 21/16 and 13/10 (neither claimed thrackleable). Under cited results (Pammer 2014, Simon 2026), every C_8-free thrackleable graph (n >= 5) satisfies 16m <= 21(n - 1), 10m <= 13(n - 1) without theta(2,4,8), and 7m <= 9(n - 1) without theta(2,4,8) or DB(6,6,2). Newer unrefereed preprints claim smaller bounds for all thrackles, the best found by December 24, 2026 being Filkovic's 6(n - 1)/5 (n >= 6); if correct, they supersede these edge bounds. Unconditionally over F_2, Scoppetto's matrix satisfies B^T B = J - I + D, with closed-form rank(J - I + D) and a component-incidence formula for rank(B). Lean proves 3 of 5 main results in full, 2 given theorems of Pammer and Simon. https://mathdiscoveries.org/results/conway-thrackle"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -102,6 +102,88 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Theorem 1 (4(n - 1)/3), Theorem P, Theorem 2 (Theorem E here), Lemma 3 (including Lemma 3(i), Lemma 3(ii), Lemma 3(iii)), Lemma 4, Lemma 5, Lemma 6, and Proposition 7 (limit of local method)."
+  - title: "On the bounds of Conway's thrackles"
+    authors:
+      - "L. Goddyn"
+      - "Y. Xu"
+    id: "https://doi.org/10.1007/s00454-017-9877-8"
+    type: paper
+    location: "Discrete & Computational Geometry 58 (2017), 410-416, doi:10.1007/s00454-017-9877-8"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "The bound 1.4(n - 1). Abstract read; the full text was not read."
+  - title: "A new upper bound for Conway's thrackles"
+    authors:
+      - "Y. Xu"
+    id: "https://doi.org/10.1016/j.amc.2020.125573"
+    type: paper
+    location: "Applied Mathematics and Computation 389 (2021), 125573, doi:10.1016/j.amc.2020.125573"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "The bound 1.393(n - 1). Abstract read; the full text was not read."
+  - title: "Thrackles and deadlock"
+    authors:
+      - "D. R. Woodall"
+    type: paper
+    location: "In Combinatorial Mathematics and its Applications, D. J. A. Welsh (ed.), Academic Press, London (1971), 335-347"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Origin of thrackles and of Conway's conjecture in print, cited through Simon (arXiv:2610.31589); the text was not read."
+  - title: "Continual graph memory and community infrastructure for AI-assisted mathematical discovery"
+    authors:
+      - "E. H. Jiang"
+      - "J. Zhang"
+    id: "https://arxiv.org/abs/2610.02945"
+    type: paper
+    location: "arXiv:2610.02945v2 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Reports an unproved AI-proposed bound 22m <= 29(n - 1). Table 1 and Supplementary Note 9 read."
+  - title: "Conway's thrackle conjecture: an upper bound of 6n/5"
+    authors:
+      - "I. Filković"
+    id: "https://doi.org/10.5281/zenodo.25576489"
+    type: paper
+    location: "Zenodo (2026-12-23, dated 2026-12-20), doi:10.5281/zenodo.25576489"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Unrefereed computer-assisted preprint claiming m <= floor(6(n - 1)/5) for all thrackleable graphs with n >= 6, the smallest general bound found by our last search (December 24, 2026). If correct, it supersedes thm_c8 and thm_theta for n >= 6. Theorem statements read; proofs not checked."
+  - title: "A 29/24 upper bound for the Conway thrackle constant and extremal discharging barriers"
+    authors:
+      - "A. Houlberg"
+    id: "https://doi.org/10.5281/zenodo.25348904"
+    type: paper
+    location: "Zenodo (2026-12-17), doi:10.5281/zenodo.25348904"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Unrefereed computer-assisted preprint claiming 24m <= 29n - 30 for all thrackleable graphs with n >= 6, with limiting families for stricter hypotheses (slopes 28/23 and 6/5). Theorem statements read; proofs not checked."
+  - title: "An upper bound 28/23 for the Conway thrackle constant"
+    authors:
+      - "A. Gu"
+    id: "https://github.com/fireflySentinel-experiments/optimization-constants-llm-experiment"
+    type: paper
+    location: "Manuscript (2026-12-14), commit 3bb844e89596 of https://github.com/fireflySentinel-experiments/optimization-constants-llm-experiment"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Unrefereed manuscript claiming 23m <= 28n - 30 for all thrackleable graphs with n >= 6. Theorem statement read; proof not checked."
+  - title: "A 50(n - 1)/41 edge bound for planar thrackles and non-thrackleability of the decagonal figure-eight DB(10,10,0)"
+    authors:
+      - "B. Daley"
+    id: "https://github.com/brian-egra/conway-thrackle-50-41"
+    type: paper
+    location: "Manuscript (2026-12-02), commit 07fa52c1f785 of https://github.com/brian-egra/conway-thrackle-50-41"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Unrefereed computer-assisted manuscript claiming 41m <= 50(n - 1) for all thrackleable graphs with n >= 6. Theorem statements read; proofs not checked."
+  - title: "Joint obstruction counts and density bounds for locally sparse graphs on surfaces"
+    authors:
+      - "L. Iansen"
+    id: "https://doi.org/10.5281/zenodo.25091089"
+    type: paper
+    location: "Zenodo (2026-12-11), doi:10.5281/zenodo.25091089"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Unrefereed preprint on graphs whose connected subgraphs on at most 16 vertices have at most one cycle, a stricter hypothesis than the 12-vertex property used here; it gives a limiting family of slope 28/23 and claims no new bound for all thrackles. Theorem statements read; proofs not checked."
   - title: "Conway's thrackle conjecture: an upper bound of 5n/4"
     authors:
       - "I. Filković"

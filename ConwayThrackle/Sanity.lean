@@ -7,7 +7,8 @@ module
 
 public import ConwayThrackle
 
-import Mathlib.Tactic
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.NormNum
 
 /-!
 # Hypothesis-satisfiability witnesses, parameter checks, and definition tests for `Challenge.lean`

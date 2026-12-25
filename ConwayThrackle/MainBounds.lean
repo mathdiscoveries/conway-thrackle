@@ -8,7 +8,10 @@ module
 public import ConwayThrackle.FacialWords
 public import ConwayThrackle.Reduce
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.SplitIfs
 
 /-!
 # The edge bounds `21/16`, `13/10` and `9/7` (Proposition `prop:core`, Theorems `thm:c8` and

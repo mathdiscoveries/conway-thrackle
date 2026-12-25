@@ -10,7 +10,11 @@ public import ConwayThrackle.DischargingLadder
 public import ConwayThrackle.HexDecBarrier
 public import ConwayThrackle.BicyclicAndF2
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Conv
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # Statements behind the governed Draft 1 paper (`ConwayThrackle.PaperDraft1`)

@@ -7,10 +7,11 @@ module
 
 public import ConwayThrackle.PaperDraft1
 
--- Axiom audit for the Draft 1 paper module: every public theorem of the four modules of
--- the finding and of PaperDraft1, in the order of Verify.lean. Definitions, structures and
--- Mathlib declarations are not listed. Each line must report a subset of
--- [propext, Classical.choice, Quot.sound].
+-- Axiom audit for the Draft 1 paper module: the 151 public theorems and lemmas written out in
+-- the modules Basic, DischargingLadder, HexDecBarrier, BicyclicAndF2 and PaperDraft1, in the
+-- order of Verify.lean. Lemmas that Lean generates itself (for structures and derived
+-- instances), private lemmas, definitions, structures and Mathlib declarations are not listed.
+-- Each line must report a subset of [propext, Classical.choice, Quot.sound].
 
 #print axioms ConwayThrackle.sym2_eq_of_mem_of_ne
 #print axioms ConwayThrackle.card_edgePairs

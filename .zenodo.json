@@ -6,7 +6,7 @@
     }
   ],
   "title": "Twelve-Vertex Local Discharging Bounds for Thrackles Without 8-Cycles, Sharp Plane Families, and Scoppetto's Mod-2 Matrix Ranks",
-  "description": "Lean 4 + Mathlib formalization (conway-thrackle) of 14 compared theorems in Solution.lean and the audited proof library (zero sorry, zero native_decide, standard axioms only; Challenge.lean holds the intentional Palomar Comparator sorry placeholders). Of the 5 main results, Lean proves 3 in full and the two edge bounds (thm_c8 and thm_theta) given published theorems of Pammer and Simon: Pammer's theorem on thrackles with at most 12 vertices, and two results stated by Simon (no 4-cycle, and embeddings in the sphere or projective plane). Of all 14 claims, 11 are proved in full and 3 given these results; the third is lem_reduce, which takes the no-4-cycle theorem. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/conway-thrackle",
+  "description": "Lean 4 + Mathlib formalization (conway-thrackle) of 14 compared theorems in Solution.lean and the audited proof library (zero sorry, zero native_decide, standard axioms only; Challenge.lean holds the intentional Palomar Comparator sorry placeholders). Of the 5 main results, Lean proves 3 in full and the two edge bounds (thm_c8 and thm_theta) given published theorems of Pammer and Simon: Pammer's theorem on thrackles with at most 12 vertices, and two results stated by Simon (no 4-cycle, and embeddings in the sphere or projective plane). Of all 14 claims, 11 are proved in full and 3 given these results; the third is lem_reduce, which takes the no-4-cycle theorem. Newer unrefereed preprints claim smaller bounds for all thrackles, the best found by December 24, 2026 being Filković's floor(6(n - 1)/5) for n >= 6; if correct, they supersede the two edge bounds. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/conway-thrackle",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -77,6 +77,46 @@
     },
     {
       "identifier": "https://doi.org/10.5281/zenodo.24876550",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s00454-017-9877-8",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.amc.2020.125573",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.02945",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25576489",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25348904",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://github.com/fireflySentinel-experiments/optimization-constants-llm-experiment",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://github.com/brian-egra/conway-thrackle-50-41",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25091089",
       "relation": "references",
       "resource_type": "publication-preprint"
     }

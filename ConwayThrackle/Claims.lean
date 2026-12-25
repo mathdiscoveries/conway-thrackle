@@ -8,7 +8,6 @@ module
 public import ConwayThrackle.MainBounds
 public import ConwayThrackle.RankExact
 
-import Mathlib.Tactic
 
 /-!
 # The numbered claims of the Draft 1 paper, under their paper labels

@@ -12,7 +12,12 @@ public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.Diagonal
 public import Mathlib.LinearAlgebra.Matrix.Rank
 
-import Mathlib.Tactic
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.SimpRw
+import Mathlib.Tactic.SplitIfs
+import Mathlib.Tactic.Tauto
 
 /-!
 # Theorem 3.2 (Universal $\mathbb{F}_2$ Factorization for Scoppetto §7.1), Bicyclic Parity/Face-Data/Census Helpers, Doubling Parameter Identities, & Quasi-Thrackle DCEL Witnesses

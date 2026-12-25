@@ -7,7 +7,7 @@ module
 
 public import ConwayThrackle.Claims
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Lift
 
 /-!
 # Concrete witnesses for the hypotheses of the claims

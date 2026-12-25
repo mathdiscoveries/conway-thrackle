@@ -19,7 +19,9 @@ public import Mathlib.Data.Rat.Defs
 public import Mathlib.Data.Rat.Lemmas
 public import Mathlib.Data.Sym.Sym2
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.Zify
 
 /-!
 # Mathlib `SimpleGraph` Crossings, Numerical Face-Degree Systems, and Combinatorial DCEL Witnesses

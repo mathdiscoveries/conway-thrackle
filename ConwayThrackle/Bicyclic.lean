@@ -11,7 +11,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Data.List.Chain
 import Mathlib.Data.List.Cycle
-import Mathlib.Tactic
+import Mathlib.Tactic.Convert
+import Mathlib.Tactic.Tauto
 
 /-!
 # Lemma 6 (`lem_bicyclic`): subgraphs with two cycles

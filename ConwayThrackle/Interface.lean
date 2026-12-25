@@ -12,7 +12,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.Combinatorics.SimpleGraph.Bipartite
 public import Mathlib.Data.Set.Card
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Abel
 
 /-!
 # Shared vocabulary for the hardened statements of the Draft 1 paper

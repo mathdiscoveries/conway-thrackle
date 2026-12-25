@@ -9,7 +9,9 @@ public import ConwayThrackle.Interface
 public import ConwayThrackle.Loads3
 public import ConwayThrackle.PaperDraft1
 
-import Mathlib.Tactic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Set
 
 /-!
 # Facial words (Lemma `lem:words`) and the core bounds (Proposition `prop:core`)
