@@ -1,0 +1,1010 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "simon_hexagon_strict_fail_example",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "box_even_degree_count",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "discharging_rule_0_box_and_all",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "discharging_rule_1_box_and_all",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "discharging_rule_2_box_and_all",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "discharging_rule_3_box_and_all",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "discharging_strict_order",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "reduction_arithmetic_21_16",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "reduction_arithmetic_13_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "reduction_arithmetic_9_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "upper_bound_decimals_outward",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cyclic_words_exact_cases",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cyclic_words_general_sweeps",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "wall_poly_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "g21_formulas_r_lt_200",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "g13_formulas_r_lt_200",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "f2_sweep_1_to_6_all_pass",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "f2_c4_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "f2_k5_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "f2_k33_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "f2_pet_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_receipt_pass",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "box_dmax": {
+      "auxiliary": false,
+      "key": "box_dmax",
+      "note": "998",
+      "ratio": null,
+      "raw": "998",
+      "tex": "998",
+      "word": "nine hundred ninety-eight"
+    },
+    "box_even_cnt": {
+      "auxiliary": false,
+      "key": "box_even_cnt",
+      "note": "495 even degrees 10..998",
+      "ratio": null,
+      "raw": "495",
+      "tex": "495",
+      "word": "four hundred ninety-five"
+    },
+    "c4_m": {
+      "auxiliary": false,
+      "key": "c4_m",
+      "note": "c4 edges",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "c4_p": {
+      "auxiliary": false,
+      "key": "c4_p",
+      "note": "c4 same-parity edges",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "c4_rank_b": {
+      "auxiliary": false,
+      "key": "c4_rank_b",
+      "note": "c4 rank B",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "c4_rank_m": {
+      "auxiliary": false,
+      "key": "c4_rank_m",
+      "note": "c4 rank(J-I+D)",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "c4_x": {
+      "auxiliary": true,
+      "key": "c4_x",
+      "note": "c4 disjoint pairs",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "c8_dec": {
+      "auxiliary": true,
+      "key": "c8_dec",
+      "note": "21/16 exact 5-decimal",
+      "ratio": null,
+      "raw": "1.31250",
+      "tex": "1.31250",
+      "word": null
+    },
+    "c8_den": {
+      "auxiliary": false,
+      "key": "c8_den",
+      "note": "C8-free denominator 16",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "c8_ex_den": {
+      "auxiliary": true,
+      "key": "c8_ex_den",
+      "note": "3 - 2*(21/16) = 3/8 denominator",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "c8_ex_num": {
+      "auxiliary": true,
+      "key": "c8_ex_num",
+      "note": "3 - 2*(21/16) = 3/8 numerator",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "c8_num": {
+      "auxiliary": false,
+      "key": "c8_num",
+      "note": "C8-free numerator 21",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "c8_p": {
+      "auxiliary": false,
+      "key": "c8_p",
+      "note": "C8-free P = 5",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "c8_q": {
+      "auxiliary": false,
+      "key": "c8_q",
+      "note": "C8-free Q = 42",
+      "ratio": null,
+      "raw": "42",
+      "tex": "42",
+      "word": "forty-two"
+    },
+    "c8_t": {
+      "auxiliary": false,
+      "key": "c8_t",
+      "note": "C8-free T = 2",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "charge_dmax": {
+      "auxiliary": false,
+      "key": "charge_dmax",
+      "note": "400",
+      "ratio": null,
+      "raw": "400",
+      "tex": "400",
+      "word": "four hundred"
+    },
+    "constructions_rmax": {
+      "auxiliary": false,
+      "key": "constructions_rmax",
+      "note": "7",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "db_dec": {
+      "auxiliary": true,
+      "key": "db_dec",
+      "note": "9/7 outward upper decimal",
+      "ratio": null,
+      "raw": "1.28572",
+      "tex": "1.28572",
+      "word": null
+    },
+    "db_ex_den": {
+      "auxiliary": true,
+      "key": "db_ex_den",
+      "note": "3 - 2*(9/7) = 3/7 denominator",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "db_ex_num": {
+      "auxiliary": true,
+      "key": "db_ex_num",
+      "note": "3 - 2*(9/7) = 3/7 numerator",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "db_p": {
+      "auxiliary": false,
+      "key": "db_p",
+      "note": "DB-free LHS factor 7",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "db_p_rule": {
+      "auxiliary": false,
+      "key": "db_p_rule",
+      "note": "DB-free P = 2",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "db_q": {
+      "auxiliary": false,
+      "key": "db_q",
+      "note": "DB-free RHS factor 9",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "db_q_rule": {
+      "auxiliary": false,
+      "key": "db_q_rule",
+      "note": "DB-free Q = 18",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "db_t_rule": {
+      "auxiliary": false,
+      "key": "db_t_rule",
+      "note": "DB-free T = 1",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "f2_graph_count": {
+      "auxiliary": false,
+      "key": "f2_graph_count",
+      "note": "33,861 labelled graphs on 1..6 vertices",
+      "ratio": null,
+      "raw": "33861",
+      "tex": "33,861",
+      "word": "thirty-three thousand eight hundred sixty-one"
+    },
+    "family_rmax_check": {
+      "auxiliary": false,
+      "key": "family_rmax_check",
+      "note": "200",
+      "ratio": null,
+      "raw": "200",
+      "tex": "200",
+      "word": "two hundred"
+    },
+    "g13_2_m": {
+      "auxiliary": true,
+      "key": "g13_2_m",
+      "note": "G_13(2) m=36",
+      "ratio": null,
+      "raw": "36",
+      "tex": "36",
+      "word": "thirty-six"
+    },
+    "g13_2_n": {
+      "auxiliary": true,
+      "key": "g13_2_n",
+      "note": "G_13(2) n=31",
+      "ratio": null,
+      "raw": "31",
+      "tex": "31",
+      "word": "thirty-one"
+    },
+    "g13_3_m": {
+      "auxiliary": false,
+      "key": "g13_3_m",
+      "note": "G_13(3) m=92",
+      "ratio": null,
+      "raw": "92",
+      "tex": "92",
+      "word": "ninety-two"
+    },
+    "g13_3_n": {
+      "auxiliary": false,
+      "key": "g13_3_n",
+      "note": "G_13(3) n=76",
+      "ratio": null,
+      "raw": "76",
+      "tex": "76",
+      "word": "seventy-six"
+    },
+    "g13_gap_c": {
+      "auxiliary": false,
+      "key": "g13_gap_c",
+      "note": "7 in (25r-7)/(10n)",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "g13_gap_r": {
+      "auxiliary": false,
+      "key": "g13_gap_r",
+      "note": "25 in (25r-7)/(10n)",
+      "ratio": null,
+      "raw": "25",
+      "tex": "25",
+      "word": "twenty-five"
+    },
+    "g13_m_a": {
+      "auxiliary": false,
+      "key": "g13_m_a",
+      "note": "13 in 13r^2 - 9r + 2",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "g13_m_b": {
+      "auxiliary": false,
+      "key": "g13_m_b",
+      "note": "9 in 13r^2 - 9r + 2",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "g13_n_a": {
+      "auxiliary": false,
+      "key": "g13_n_a",
+      "note": "10 in 10r^2 - 5r + 1",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "g13_n_b": {
+      "auxiliary": false,
+      "key": "g13_n_b",
+      "note": "5 in 10r^2 - 5r + 1",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "g21_1_hex": {
+      "auxiliary": false,
+      "key": "g21_1_hex",
+      "note": "G_21(1) 7 hexagons",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "g21_1_m": {
+      "auxiliary": false,
+      "key": "g21_1_m",
+      "note": "G_21(1) m=69",
+      "ratio": null,
+      "raw": "69",
+      "tex": "69",
+      "word": "sixty-nine"
+    },
+    "g21_1_n": {
+      "auxiliary": false,
+      "key": "g21_1_n",
+      "note": "G_21(1) n=57",
+      "ratio": null,
+      "raw": "57",
+      "tex": "57",
+      "word": "fifty-seven"
+    },
+    "g21_gap_c": {
+      "auxiliary": false,
+      "key": "g21_gap_c",
+      "note": "16 in (77r+16)/(16n)",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "g21_gap_r": {
+      "auxiliary": false,
+      "key": "g21_gap_r",
+      "note": "77 in (77r+16)/(16n)",
+      "ratio": null,
+      "raw": "77",
+      "tex": "77",
+      "word": "seventy-seven"
+    },
+    "g21_m_a": {
+      "auxiliary": false,
+      "key": "g21_m_a",
+      "note": "42 in 42r^2 + 28r - 1",
+      "ratio": null,
+      "raw": "42",
+      "tex": "42",
+      "word": "forty-two"
+    },
+    "g21_m_b": {
+      "auxiliary": false,
+      "key": "g21_m_b",
+      "note": "28 in 42r^2 + 28r - 1",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "g21_n_a": {
+      "auxiliary": false,
+      "key": "g21_n_a",
+      "note": "32 in 32r^2 + 25r",
+      "ratio": null,
+      "raw": "32",
+      "tex": "32",
+      "word": "thirty-two"
+    },
+    "g21_n_b": {
+      "auxiliary": false,
+      "key": "g21_n_b",
+      "note": "25 in 32r^2 + 25r",
+      "ratio": null,
+      "raw": "25",
+      "tex": "25",
+      "word": "twenty-five"
+    },
+    "k33_m": {
+      "auxiliary": false,
+      "key": "k33_m",
+      "note": "k33 edges",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "k33_p": {
+      "auxiliary": false,
+      "key": "k33_p",
+      "note": "k33 same-parity edges",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "k33_rank_b": {
+      "auxiliary": false,
+      "key": "k33_rank_b",
+      "note": "k33 rank B",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "k33_rank_m": {
+      "auxiliary": false,
+      "key": "k33_rank_m",
+      "note": "k33 rank(J-I+D)",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "k33_x": {
+      "auxiliary": true,
+      "key": "k33_x",
+      "note": "k33 disjoint pairs",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "k5_m": {
+      "auxiliary": false,
+      "key": "k5_m",
+      "note": "k5 edges",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "k5_p": {
+      "auxiliary": false,
+      "key": "k5_p",
+      "note": "k5 same-parity edges",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "k5_rank_b": {
+      "auxiliary": false,
+      "key": "k5_rank_b",
+      "note": "k5 rank B",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "k5_rank_m": {
+      "auxiliary": false,
+      "key": "k5_rank_m",
+      "note": "k5 rank(J-I+D)",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "k5_x": {
+      "auxiliary": true,
+      "key": "k5_x",
+      "note": "k5 disjoint pairs",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "lean_comp_theorems": {
+      "auxiliary": true,
+      "key": "lean_comp_theorems",
+      "note": "14 Comparator theorems",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "lean_decls": {
+      "auxiliary": false,
+      "key": "lean_decls",
+      "note": "950 verified Lean declarations",
+      "ratio": null,
+      "raw": "950",
+      "tex": "950",
+      "word": "nine hundred fifty"
+    },
+    "lean_lib_files": {
+      "auxiliary": false,
+      "key": "lean_lib_files",
+      "note": "23 hashed Lean files",
+      "ratio": null,
+      "raw": "23",
+      "tex": "23",
+      "word": "twenty-three"
+    },
+    "lean_nonvac_witnesses": {
+      "auxiliary": false,
+      "key": "lean_nonvac_witnesses",
+      "note": "Sanity theorems named *_nonvacuous: satisfiability witnesses and inhabitation checks",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "lean_perm_axioms": {
+      "auxiliary": false,
+      "key": "lean_perm_axioms",
+      "note": "3 standard axioms",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "lean_sanity_tests": {
+      "auxiliary": false,
+      "key": "lean_sanity_tests",
+      "note": "the other Sanity theorems: positive and negative definition tests",
+      "ratio": null,
+      "raw": "128",
+      "tex": "128",
+      "word": "one hundred twenty-eight"
+    },
+    "lean_sanity_total": {
+      "auxiliary": false,
+      "key": "lean_sanity_total",
+      "note": "143 Sanity theorems",
+      "ratio": null,
+      "raw": "143",
+      "tex": "143",
+      "word": "one hundred forty-three"
+    },
+    "lean_tracked_claims": {
+      "auxiliary": false,
+      "key": "lean_tracked_claims",
+      "note": "14 tracked manuscript claims",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "min_bi_order": {
+      "auxiliary": false,
+      "key": "min_bi_order",
+      "note": "13 minimum bicyclic order",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "pammer_nmax": {
+      "auxiliary": false,
+      "key": "pammer_nmax",
+      "note": "Pammer vertex bound 12 (two disjoint hexagons)",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "pet_m": {
+      "auxiliary": false,
+      "key": "pet_m",
+      "note": "pet edges",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "pet_p": {
+      "auxiliary": false,
+      "key": "pet_p",
+      "note": "pet same-parity edges",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "pet_rank_b": {
+      "auxiliary": false,
+      "key": "pet_rank_b",
+      "note": "pet rank B",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "pet_rank_m": {
+      "auxiliary": false,
+      "key": "pet_rank_m",
+      "note": "pet rank(J-I+D)",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "pet_x": {
+      "auxiliary": true,
+      "key": "pet_x",
+      "note": "pet disjoint pairs",
+      "ratio": null,
+      "raw": "75",
+      "tex": "75",
+      "word": "seventy-five"
+    },
+    "simon_dec": {
+      "auxiliary": true,
+      "key": "simon_dec",
+      "note": "4/3 outward upper decimal",
+      "ratio": null,
+      "raw": "1.33334",
+      "tex": "1.33334",
+      "word": null
+    },
+    "simon_den": {
+      "auxiliary": false,
+      "key": "simon_den",
+      "note": "Simon denominator 3",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "simon_num": {
+      "auxiliary": false,
+      "key": "simon_num",
+      "note": "Simon numerator 4",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "simon_p": {
+      "auxiliary": true,
+      "key": "simon_p",
+      "note": "Simon P",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "simon_q": {
+      "auxiliary": true,
+      "key": "simon_q",
+      "note": "Simon Q",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "simon_t": {
+      "auxiliary": true,
+      "key": "simon_t",
+      "note": "Simon T",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "th_dec": {
+      "auxiliary": true,
+      "key": "th_dec",
+      "note": "13/10 exact decimal",
+      "ratio": null,
+      "raw": "1.30000",
+      "tex": "1.30000",
+      "word": null
+    },
+    "th_ex_den": {
+      "auxiliary": true,
+      "key": "th_ex_den",
+      "note": "3 - 2*(13/10) = 2/5 denominator",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "th_ex_num": {
+      "auxiliary": true,
+      "key": "th_ex_num",
+      "note": "3 - 2*(13/10) = 2/5 numerator",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "th_p": {
+      "auxiliary": false,
+      "key": "th_p",
+      "note": "theta-free LHS factor 10",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "th_p_rule": {
+      "auxiliary": false,
+      "key": "th_p_rule",
+      "note": "theta-free P = 9",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "th_q": {
+      "auxiliary": false,
+      "key": "th_q",
+      "note": "theta-free RHS factor 13",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "th_q_rule": {
+      "auxiliary": false,
+      "key": "th_q_rule",
+      "note": "theta-free Q = 78",
+      "ratio": null,
+      "raw": "78",
+      "tex": "78",
+      "word": "seventy-eight"
+    },
+    "th_t_rule": {
+      "auxiliary": false,
+      "key": "th_t_rule",
+      "note": "theta-free T = 4",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "w10_g2_r1": {
+      "auxiliary": false,
+      "key": "w10_g2_r1",
+      "note": "3",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "w10_g2_r2": {
+      "auxiliary": false,
+      "key": "w10_g2_r2",
+      "note": "4",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "w10_g3_r1": {
+      "auxiliary": false,
+      "key": "w10_g3_r1",
+      "note": "2",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "w12_g2_r3": {
+      "auxiliary": false,
+      "key": "w12_g2_r3",
+      "note": "6",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "w12_g3_r3": {
+      "auxiliary": false,
+      "key": "w12_g3_r3",
+      "note": "6",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "wall_b_a": {
+      "auxiliary": false,
+      "key": "wall_b_a",
+      "note": "4 in 4r^2 + 3r",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "wall_b_b": {
+      "auxiliary": false,
+      "key": "wall_b_b",
+      "note": "3 in 4r^2 + 3r",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "wall_e_a": {
+      "auxiliary": false,
+      "key": "wall_e_a",
+      "note": "18 in 18r^2 + 10r - 1",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "wall_v_a": {
+      "auxiliary": false,
+      "key": "wall_v_a",
+      "note": "12 in 12r^2 + 10r",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "wall_v_b": {
+      "auxiliary": false,
+      "key": "wall_v_b",
+      "note": "10 in 12r^2 + 10r",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "word_d10": {
+      "auxiliary": false,
+      "key": "word_d10",
+      "note": "10",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "word_d12": {
+      "auxiliary": false,
+      "key": "word_d12",
+      "note": "12",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "word_d14": {
+      "auxiliary": false,
+      "key": "word_d14",
+      "note": "14",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "word_d18": {
+      "auxiliary": false,
+      "key": "word_d18",
+      "note": "18",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    }
+  }
+}
