@@ -6,7 +6,7 @@
     }
   ],
   "title": "Twelve-Vertex Local Discharging Bounds for Thrackles Without 8-Cycles, Sharp Plane Families, and Scoppetto's Mod-2 Matrix Ranks",
-  "description": "Lean 4 + Mathlib formalization (conway-thrackle) of 14 compared theorems in Solution.lean and the audited proof library (zero sorry, zero native_decide, standard axioms only; Challenge.lean holds the intentional Palomar Comparator sorry placeholders). Of the 5 main results, Lean proves 3 in full and the two edge bounds (thm_c8 and thm_theta) given published theorems of Pammer and Simon: Pammer's theorem on thrackles with at most 12 vertices, and two results stated by Simon (no 4-cycle, and embeddings in the sphere or projective plane). Of all 14 claims, 11 are proved in full and 3 given these results; the third is lem_reduce, which takes the no-4-cycle theorem. Newer unrefereed preprints claim smaller bounds for all thrackles, the best found by December 24, 2026 being Filković's floor(6(n - 1)/5) for n >= 6; if correct, they supersede the two edge bounds. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/conway-thrackle",
+  "description": "Lean 4 + Mathlib formalization (conway-thrackle) of 14 compared theorems in Solution.lean and the audited proof library (zero sorry, zero native_decide, standard axioms only; Challenge.lean holds the intentional Palomar Comparator sorry placeholders). Of the 5 main results, Lean proves 3 in full and the two edge bounds (thm_c8 and thm_theta) given cited theorems of Pammer and Simon: Pammer's theorem on thrackles with at most 12 vertices, and two results stated by Simon (no 4-cycle, and embeddings in the sphere or projective plane). Pammer's theorem is a computer-assisted result from a 2014 master's thesis; Simon's statements come from a 2026 arXiv preprint and draw in part on journal papers of Lovász, Pach and Szegedy (1997) and of Cairns and Nikolayevsky (2009). Of the 14 compared theorems, 9 take no cited result (prop_f2, prop_rank, lem_loads, lem_loads3, lem_charge, cor_charge, lem_bicyclic, lem_wall, thm_families); 2 (lem_words, prop_core) are proved for every graph and embedding with the 12-vertex property and the properties of Lemma S, which their statements take as hypotheses; and 3 are given cited theorems (lem_reduce the no-4-cycle theorem, thm_c8 and thm_theta all three). The paper counts the first 11 as proved in full. Newer unrefereed preprints claim smaller bounds for all thrackles, the best found by December 24, 2026 being Filković's floor(6(n - 1)/5) for n >= 6; if correct, they supersede the two edge bounds. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/conway-thrackle",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -29,6 +29,21 @@
       "identifier": "https://mathdiscoveries.org/results/conway-thrackle",
       "relation": "isSupplementTo",
       "resource_type": "other"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.17508",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.31589",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.24065370",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     },
     {
       "identifier": "https://doi.org/10.1007/PL00009495",

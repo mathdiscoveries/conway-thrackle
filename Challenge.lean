@@ -37,8 +37,11 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 /-!
 # Frozen statement specification for `ConwayThrackle`
 
-The numbered claims of the paper "Thrackles without 8-cycles" (Draft 1) that are proved in
-Lean, stated over Mathlib only. Every definition below is a verbatim copy of the definition of
+The numbered claims, proved in Lean, of the companion paper "Twelve-Vertex Local Discharging
+Bounds for Thrackles Without 8-Cycles, Sharp Plane Families, and Scoppetto's Mod-2 Matrix
+Ranks" (its Draft 1 was titled "An Edge Bound of 21/16 for Thrackles Without 8-Cycles, Bounds
+Under Further Excluded Subgraphs, and Limits of the Local Method"; the claim labels are
+unchanged), stated over Mathlib only. Every definition below is a verbatim copy of the definition of
 the same name in the `ConwayThrackle` library, and every theorem is stated exactly as the
 theorem of the same name in `ConwayThrackle.Claims` or `ConwayThrackle.ClaimsGraphs`;
 `Solution.lean` imports the library.

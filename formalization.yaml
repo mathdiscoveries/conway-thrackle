@@ -102,6 +102,15 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Theorem 1 (4(n - 1)/3), Theorem P, Theorem 2 (Theorem E here), Lemma 3 (including Lemma 3(i), Lemma 3(ii), Lemma 3(iii)), Lemma 4, Lemma 5, Lemma 6, and Proposition 7 (limit of local method)."
+  - title: "A thrackle on n vertices has fewer than 4n/3 edges"
+    authors:
+      - "T. S. Tomar"
+    id: "https://doi.org/10.5281/zenodo.24065370"
+    type: paper
+    location: "Zenodo, version 5 (2026), doi:10.5281/zenodo.24065370"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Independent proof of m <= 4(n - 1)/3 for n >= 4 (Theorem 1.1) by excluding the dumbbells DB(6,8,-1) and DB(6,10,-3) (Theorem 1.2). Read in full; its computations and its Lean proof were not rerun."
   - title: "On the bounds of Conway's thrackles"
     authors:
       - "L. Goddyn"
@@ -138,7 +147,7 @@ sources:
     location: "arXiv:2610.02945v2 (2026)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Reports an unproved AI-proposed bound 22m <= 29(n - 1). Table 1 and Supplementary Note 9 read."
+    note: "Reports a verifier-accepted AI-proposed bound, with no manuscript: every thrackle satisfies m <= 29n/22, and 22m <= 29(n - 1) unless the graph is a triangle or a triangle with one pendant edge. Table 1 and Supplementary Note 9 read."
   - title: "Conway's thrackle conjecture: an upper bound of 6n/5"
     authors:
       - "I. Filković"
@@ -192,7 +201,7 @@ sources:
     location: "Zenodo (2026-12-01), doi:10.5281/zenodo.24712139"
     relationship: background
     author_endorsement: not-contacted
-    note: "Unrefereed computer-assisted SAT + Lean LRAT preprint dated December 1, 2026 (one day before our initial deposit; external LRAT artifact not pinned in this repository), reporting m <= n for n <= 16 and m <= floor(5(n - 1)/4) for all thrackleable graphs with n >= 5 (superseding thm_c8 and thm_theta as edge bounds for n >= 5 if verified)."
+    note: "Unrefereed computer-assisted SAT + Lean LRAT preprint dated December 1, 2026 (one day before our first public deposit of December 2, 2026; external LRAT artifact not pinned in this repository), reporting m <= n for n <= 16 and m <= floor(5(n - 1)/4) for all thrackleable graphs with n >= 5 (superseding thm_c8 and thm_theta as edge bounds for n >= 5 if verified)."
   - title: "Conway's Thrackle Conjecture for n <= 14 and the Sharp 5/4 Upper Bound via Formally Verified SAT Proofs"
     authors:
       - "C. Xiang"
@@ -201,7 +210,7 @@ sources:
     location: "Zenodo (2026-12-03, dated 2026-12-01), doi:10.5281/zenodo.24792751"
     relationship: background
     author_endorsement: not-contacted
-    note: "Unrefereed computer-assisted SAT preprint reporting m <= n for n <= 14, five 15- and 16-vertex dumbbells non-thrackleable, and m <= floor(5(n - 1)/4) for n >= 5 (Zenodo API record and abstract read)."
+    note: "Unrefereed computer-assisted SAT preprint reporting m <= n for n <= 14, five 15- and 16-vertex dumbbells non-thrackleable, and m <= floor(5(n - 1)/4) for n >= 5. Theorem statements read; proofs not checked."
   - title: "Computational certificates for the 87/70 thrackle bound: download and verification guide"
     authors:
       - "X. Song"
@@ -219,16 +228,22 @@ sources:
     location: "Zenodo (2026-12-05), doi:10.5281/zenodo.24876550"
     relationship: background
     author_endorsement: not-contacted
-    note: "Unrefereed computer-assisted preprint reporting plane-thrackle bound m <= floor(min((87n - 90)/70, (1991n - 2058)/1602)) for n >= 6 importing exclusions of Filković and Song (Zenodo API record and abstract read)."
+    note: "Unrefereed computer-assisted preprint reporting plane-thrackle bound m <= floor(min((87n - 90)/70, (1991n - 2058)/1602)) for n >= 6 importing exclusions of Filković and Song. Theorem statements read; proofs not checked."
 
 
 related_formalizations:
   - id: "https://doi.org/10.5281/zenodo.24712139"
     relationship: independent
-    note: "Independent unrefereed December 1, 2026 computer-assisted SAT + Lean LRAT preprint (external LRAT artifact not pinned in this repository) by Filkovic reporting m <= n for n <= 16 and m <= floor(5(n - 1)/4) for n >= 5 (which supersedes thm_c8 and thm_theta as edge bounds for n >= 5 if verified); our standalone pure-kernel Lean 4 package instead proves 12-vertex local discharging bounds, sharp straight-line plane bipartite families G_21(r) and G_13(r) limiting local discharging, and Scoppetto's unconditional F_2 matrix rank identities."
+    note: "Independent unrefereed December 1, 2026 computer-assisted SAT + Lean LRAT preprint (external LRAT artifact not pinned in this repository) by Filkovic reporting m <= n for n <= 16 and m <= floor(5(n - 1)/4) for n >= 5 (which supersedes thm_c8 and thm_theta as edge bounds for n >= 5 if verified); our standalone pure-kernel Lean 4 package instead proves 12-vertex local discharging bounds given cited theorems of Pammer and Simon, the properties of the straight-line plane bipartite families G_21(r) and G_13(r) with their limits 21/16 and 13/10 (that these families limit the local discharging method is argued in the companion paper, not in Lean), and Scoppetto's unconditional F_2 matrix rank identities."
+  - id: "https://doi.org/10.5281/zenodo.24065370"
+    relationship: independent
+    note: "T. S. Tomar's 2026 paper with a Lean 4 and Mathlib proof of m <= 4(n - 1)/3 for n >= 4, for an abstract graph property assumed to have five properties of thrackles; it uses the three standard axioms and 3,480 native_decide axioms for its computed facts (as its Section 6 states; read, not rebuilt). It is not a premise of this package. It proves different statements: bounds for thrackleable graphs without C_8 (and further subgraphs) given cited theorems of Pammer and Simon, the families G_21(r) and G_13(r), and matrix rank identities, with the three standard axioms only."
+  - id: "https://doi.org/10.5281/zenodo.25576489"
+    relationship: independent
+    note: "I. Filkovic's unrefereed December 2026 preprint claiming m <= floor(6(n - 1)/5) for n >= 6, whose SAT encoder is formalized in Lean 4 and whose certificate checks run as compiled code (as its abstract states; not rebuilt). If correct, it supersedes thm_c8 and thm_theta for n >= 6. It is not a premise of this package."
 
 status:
-  scope: "Lean 4 + Mathlib formalization comparing 14 theorems in Solution.lean against Challenge.lean (Solution.lean and the audited proof library contain zero sorry, zero native_decide, and standard axioms only; Challenge.lean holds the intentional Palomar Comparator sorry placeholders). Theorems thm_c8, thm_theta, lem_words, prop_core, and lem_reduce are parameterized over cited literature interfaces (PammerTheoremP, SimonNoFourCycle, SimonLemmaS, SimonEmbedding); all other theorems are unconditional."
+  scope: "Lean 4 + Mathlib formalization comparing 14 theorems in Solution.lean against Challenge.lean (Solution.lean and the audited proof library contain zero sorry, zero native_decide, and standard axioms only; Challenge.lean holds the intentional Palomar Comparator sorry placeholders). Theorems thm_c8, thm_theta, lem_words, prop_core, and lem_reduce are parameterized over cited literature interfaces (PammerTheoremP, SimonNoFourCycle, SimonLemmaS, SimonEmbedding); all other theorems are unconditional. Thrackleability is an abstract subgraph-closed predicate (ThrackleSetting.Thrackleable); thrackle drawings are not defined in Lean."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -248,7 +263,7 @@ automation:
   notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "Of the 5 main results, Lean proves 3 in full and the two edge bounds (thm_c8 and thm_theta) given published theorems of Pammer and Simon: Pammer's theorem on thrackles with at most 12 vertices, and two results stated by Simon (no 4-cycle, and embeddings in the sphere or projective plane). Of all 14 claims, 11 are proved in full and 3 given these results; the third is lem_reduce, which takes the no-4-cycle theorem. Five compared theorems (lem_words, prop_core, lem_reduce, thm_c8, thm_theta) are parameterized over explicit atomic external-literature interfaces (PammerTheoremP, SimonNoFourCycle, SimonLemmaS, SimonEmbedding; see ConwayThrackle/BARRIERS.md). In thm_families, Lean formally proves straight-line planarity, connectedness, bipartiteness, minimum degree >= 2, exact counts, forbidden cycles/subgraphs, the twelve-vertex property, and the density limits m/n -> 21/16 and 13/10 for G_21(r) and G_13(r), but does not construct CellularFaceWalks satisfying SimonLemmaS for either family; the further mathematical inference that the local discharging method cannot improve those constants is argued in the companion paper."
+  divergences: "Of the 5 main results, Lean proves 3 in full and the two edge bounds (thm_c8 and thm_theta) given cited theorems of Pammer and Simon: Pammer's theorem on thrackles with at most 12 vertices, and two results stated by Simon (no 4-cycle, and embeddings in the sphere or projective plane). Pammer's theorem is a computer-assisted result from a 2014 master's thesis; Simon's statements come from a 2026 arXiv preprint and draw in part on journal papers of Lovász, Pach and Szegedy (1997) and of Cairns and Nikolayevsky (2009). Of the 14 compared theorems, 9 take no cited result (prop_f2, prop_rank, lem_loads, lem_loads3, lem_charge, cor_charge, lem_bicyclic, lem_wall, thm_families); 2 (lem_words, prop_core) are proved for every graph and embedding with the 12-vertex property and the properties of Lemma S, which their statements take as hypotheses; and 3 are given cited theorems (lem_reduce the no-4-cycle theorem, thm_c8 and thm_theta all three). The paper counts the first 11 as proved in full. Five compared theorems (lem_words, prop_core, lem_reduce, thm_c8, thm_theta) are parameterized over explicit atomic external-literature interfaces (PammerTheoremP, SimonNoFourCycle, SimonLemmaS, SimonEmbedding; see ConwayThrackle/BARRIERS.md). In thm_families, Lean formally proves straight-line planarity, connectedness, bipartiteness, minimum degree >= 2, exact counts, forbidden cycles/subgraphs, the twelve-vertex property, and the density limits m/n -> 21/16 and 13/10 for G_21(r) and G_13(r), but does not construct CellularFaceWalks satisfying SimonLemmaS for either family; the further mathematical inference that the local discharging method cannot improve those constants is argued in the companion paper. In Lean, thrackleability is not defined geometrically: ThrackleSetting (in Challenge.lean) carries an abstract predicate Thrackleable on graphs whose only stated property is that it is closed under taking subgraphs, and no thrackle drawing is defined in Lean. lem_reduce, thm_c8 and thm_theta hold for every such predicate that satisfies the cited interfaces (PammerTheoremP, SimonNoFourCycle, SimonEmbedding); they apply to actual thrackles through the theorems of Pammer and Simon that those interfaces state."
 
 review:
   status: agent-reviewed
@@ -284,7 +299,7 @@ alignment:
     - name: "lem_bicyclic"
       informal: "**Lemma `lem:bicyclic`**: every connected finite graph `K` with `|V(K)| < |E(K)|` contains a theta graph, figure-eight, or dumbbell subgraph inside `V(K)`."
     - name: "lem_wall"
-      informal: "**Lemma `lem:wall`**: every cycle of the brick wall `W_r` has length `6` or at least `10`, and its `6`-cycles are precisely its bricks."
+      informal: "**Lemma `lem:wall`**: every cycle of the brick wall `W_r` has length `6` or at least `10`, and the vertex set of every `6`-cycle is that of a brick."
     - name: "thm_families"
       informal: "**Theorem `thm:families`**: for every `r >= 1` (`G_21(r)`) and `r >= 2` (`G_13(r)`), both families are connected bipartite straight-line plane graphs of minimum degree at least `2` with exact counts `n, m`, forbidden cycles/subgraphs, `TwelveVertexProperty`, and limits `m/n -> 21/16` and `13/10`."
 
