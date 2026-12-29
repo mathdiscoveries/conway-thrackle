@@ -14,13 +14,13 @@ The paper's list of its claims ties no statement to a program.
 ## How to run
 
 Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
-They need Python 3 and no other package.
+The Python import scan found no third-party imports.
 
 These files belong to the edition 2026-12-27-v10 of the paper.
 
 ## Checksums
 
-`SHA256SUMS` lists every file here; check with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
+`SHA256SUMS` covers the files in this folder and its subfolders except this `README.md` and `SHA256SUMS` itself. Check them here with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
 
 - `inputs/lean/receipt.json`: the record as the Lean package here holds it. SHA-256 of the original: `01c574f25fd7af88c1640de87c31aef17f856236bf5439e30203b8d61c7c033d`; of this copy: `29d53d2ae564b902bc54c2a4f0d27a6eee02a580ca93cc7844946bb0b8f899ca`.
 - `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `f6b5fbe3ae1a28e618a9076a7851b0608768215b4f5714981a3545f5d1b139d2`; of this copy: `6dd64fe14fead27238bcbce34130695eaa00384061f9c3ad73f78f78805e188b`.
