@@ -30,8 +30,8 @@ Foundational definitions, algebraic crossing identities, numerical cellular face
 combinatorial planarized DCEL witnesses for `ConwayThrackle` (Conway's 1969
 Thrackle Conjecture):
 
-- **Non-adjacent edge pairs on Mathlib `SimpleGraph V`**: defines `edgePairs G`,
-  `vertexEdgePairs G v`, `adjacentEdgePairs G`, `disjointEdgePairs G`, and
+- **Non-adjacent edge pairs on Mathlib `SimpleGraph V`**: uses `edgePairs G`,
+  `vertexEdgePairs G v`, `adjacentEdgePairs G` and `disjointEdgePairs G` from `Defs.lean` and defines
   `thrackleCrossings G` ($X(G)$), proving unconditionally for every finite simple graph `G` that
   $X(G) + \sum_{v \in V} \binom{d(v)}{2} = \binom{m}{2}$ in `ℕ` and
   $X(G) = \binom{m}{2} - \sum_{v \in V} \binom{d(v)}{2}$ in both `ℕ` and `ℤ`, together with the
@@ -39,7 +39,8 @@ Thrackle Conjecture):
 - **Numerical face-degree systems (`CellularEmbedding`)**: formalizes scalar face-degree relaxations
   satisfying $\chi \in \{1, 2\}$, Euler's formula $n + f = m + \chi$, handshaking
   $\sum_F d(F) = 2m$, and even face lengths $d(F) \ge 6$ (recording counts rather than a topological
-  surface embedding), proving the master scaled-charge discharging theorem
+  surface embedding), proving, for `Q > 2 * P`, `Q * f ≤ 2 * P * m` and `n ≥ 1`
+  (`n ≥ 2` for the sphere version), the scaled-charge discharging theorem
   `(Q - 2 * P) * m ≤ Q * (n - 1)` (and `(Q - 2 * P) * m ≤ Q * (n - 2)` when $\chi = 2$), the
   rational average-degree conversion, Cairns–Nikolayevsky's baseline $2m \le 3(n - 1)$, and
   concrete numerical witnesses `cellularC6` ($\chi = 2$) and `cellularC5RP2` ($\chi = 1$).

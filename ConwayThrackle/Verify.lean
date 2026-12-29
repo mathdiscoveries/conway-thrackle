@@ -18,8 +18,9 @@ such as `instDecidableRelAdjRestrictTo` and `CellularEmbedding.faceDeg` are not 
 queried here). The first part covers the modules
 `Basic`, `DischargingLadder`, `HexDecBarrier` and `BicyclicAndF2`; the second part covers
 `PaperDraft1`, `Interface`, `Loads3`, `FacialWords`, `RankExact`, `Reduce`, `MainBounds`,
-`Claims` (the theorems compared with `Challenge.lean`) and `Witnesses`; the third part covers
-`Bicyclic`, `FamilyG21`, `FamilyG13` and `ClaimsGraphs`.
+`Claims` (11 of the 14 theorems compared with `Challenge.lean`) and `Witnesses`; the third part
+covers `Bicyclic`, `FamilyG21`, `FamilyG13`, `PlanarDrawings` and `ClaimsGraphs` (the other 3
+compared theorems).
 -/
 
 -- 1. Core SimpleGraph Crossings, Cellular Embeddings, & Spherical DCEL Witnesses (`Basic.lean`)

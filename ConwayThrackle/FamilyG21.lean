@@ -22,9 +22,9 @@ import Mathlib.Tactic.Ring
 This module formalizes part (i) of Theorem `thm:families` of the paper and Lemma `lem:wall`.
 
 **Encoding.** A point of the brick wall `W_r` is a pair `(x, y)` of natural numbers with
-`x ≤ 6r + 1`, `y ≤ 2r`, other than `(6r + 1, 0)` and `(0, 2r)` (`WallPt`): line `0` holds
-`0 ≤ x ≤ 6r`, line `2r` holds `1 ≤ x ≤ 6r + 1`, and every line strictly between holds
-`0 ≤ x ≤ 6r + 1`. Two points are adjacent in `W_r` when they are horizontal neighbours
+`x ≤ 6r + 1`, `y ≤ 2r`, other than `(6r + 1, 0)` and `(0, 2r)` (`WallPt`). The wall is empty
+at `r = 0`. For `r ≥ 1`, line `0` holds `0 ≤ x ≤ 6r`, line `2r` holds `1 ≤ x ≤ 6r + 1`, and every
+line strictly between holds `0 ≤ x ≤ 6r + 1`. Two points are adjacent in `W_r` when they are horizontal neighbours
 `(x, y)`, `(x + 1, y)`, or vertical neighbours `(x, y)`, `(x, y + 1)` with `x + y` even; these
 are exactly the edges of the bricks of the paper (`(x - 1, y)`, `(x, y)`, `(x + 1, y)`,
 `(x + 1, y + 1)`, `(x, y + 1)`, `(x - 1, y + 1)` for `0 ≤ y ≤ 2r - 1` and
@@ -41,12 +41,13 @@ edges of `W_r` at `(x, y)` towards `(x + 1, y)`, `(x, y + 1)`, `(x - 1, y)` at `
   (`x + y` even) and `x + 3y ≢ 0 (mod 6)`.
 
 **Results.**
-* Sizes: `card_G21Vert` (`n = 32 r² + 25 r`), `card_edges_G21` (`m = 42 r² + 28 r - 1`), and for
-  `W_r` `card_brickWallVert` (`12 r² + 10 r`), `card_edges_brickWall` (`18 r² + 10 r - 1`).
+* Sizes for `r ≥ 1` given by `card_G21Vert` (`n = 32 r² + 25 r`), `card_edges_G21`
+  (`m = 42 r² + 28 r - 1`), and for `W_r` `card_brickWallVert` (`12 r² + 10 r`), `card_edges_brickWall` (`18 r² + 10 r - 1`).
 * `isBipartite_G21`, `minDegreeTwo_G21`, `connected_G21`, and the limit `tendsto_G21`
   (`m / n → 21 / 16`).
-* `lem_wall` (Lemma `lem:wall`): every cycle of `W_r` has length `6` or at least `10`, and the
-  vertex set of every `6`-cycle of `W_r` is a brick.
+* `G21Fam.brickWall_lem_wall` (Lemma `lem:wall`; `ClaimsGraphs.lean` derives the compared form
+  `lem_wall` from it): every cycle of `W_r` has length `6` or at least `10`, and the vertex set of
+  every `6`-cycle of `W_r` is a brick.
 * `G21_cycle_ge_ten`, `G21_six_cycle_hexagon`, `G21_no_c4`, `G21_no_c8` and the `cycleGraph`
   forms `G21_cycleGraph4_free`, `G21_cycleGraph8_free`.
 * `G21_witness_card`: every theta graph, figure-eight and dumbbell (`BicyclicWitness`) in
@@ -2022,7 +2023,7 @@ theorem hex_meet {k₁ k₂ : ℕ} (C₁ : GraphCycle (G21 r) k₁) (C₂ : Grap
   exact ⟨a, (hxy _).mpr ⟨h1.trans hx, h2.trans hy⟩, (hxy _).mpr ⟨h3.trans hx, h4.trans hy⟩,
     (hxy _).mpr ⟨h5.trans hx, h6.trans hy⟩⟩
 
-/-- **Figure-eights**: two cycles of `G₂₁(r)` with exactly one common vertex have at least `19`
+/-- **Figure-eights**: two cycles of `G₂₁(r)` with exactly one common vertex have at least `13`
 vertices (neither is a hexagon, since a cycle meeting a hexagon shares three vertices with it). -/
 theorem G21_eight_card {S : Finset (G21Vert r)} (h : HasEightIn (G21 r) S) : 13 ≤ S.card := by
   obtain ⟨k₁, k₂, C₁, C₂, i₀, j₀, e, hu, s1, s2⟩ := h

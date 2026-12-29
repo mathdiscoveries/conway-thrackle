@@ -19,11 +19,12 @@ import Mathlib.Tactic.Ring
 /-!
 # Statements behind the governed Draft 1 paper (`ConwayThrackle.PaperDraft1`)
 
-This file is additive: it changes no declaration of the four modules imported by
-`ConwayThrackle`. It proves the face-charge lemma of the paper
-`papers/conway-thrackle/draft1` for three pairs of constants (`21/16`, `13/10`, `9/7`), the
-cyclic-word load bounds used for the constant `13/10`, and gathers the statements of the
-library that the paper cites, each in the form printed as one numbered statement.
+This file is additive: it changes no declaration of the four library modules that it
+imports (`Basic`, `DischargingLadder`, `HexDecBarrier` and `BicyclicAndF2`). It proves the
+face-charge lemma of the paper `papers/conway-thrackle/draft1` for three pairs of constants
+(`21/16`, `13/10`, `9/7`), the cyclic-word load bounds used for the constant `13/10`, and gathers
+the statements of the library that the paper cites, each in the form printed as one numbered
+statement.
 
 The topological input (that a thrackleable graph has a plane or projective parity embedding,
 that short faces are cycles, and that every connected subgraph on at most twelve vertices has at
@@ -36,8 +37,8 @@ namespace ConwayThrackle
 
 open Finset Matrix
 
-/-- The final charge of the discharging with initial charge `P * d(f)` and transfer `T` across
-every six-edge: a hexagonal face is credited `6 * P + 6 * T`. -/
+/-- The final charge starts from `P * d(f)`, with a debit of `T * E.sixEdges f` on each
+large face and a credit of `6 * T` on each hexagon. Any surplus is discarded. -/
 def loadedCharge (E : LoadedEmbedding) (P T : ℕ) (f : E.Face) : ℤ :=
   if E.faceDeg f = 6 then (6 * P + 6 * T : ℤ)
   else (P * E.faceDeg f : ℤ) - T * (E.sixEdges f : ℤ)

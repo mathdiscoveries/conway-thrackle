@@ -31,9 +31,9 @@ sources:
     id: "https://doi.org/10.1007/PL00009495"
     type: paper
     location: "Discrete & Computational Geometry 23 (2000), 191-206"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). The bound m <= 3(n - 1)/2 (Sec. 1, Sec. 6)."
+    note: "The bound m <= 3(n - 1)/2 for thrackles, as quoted in Simon, Section 1 (Sec. 1, Sec. 6 here); the original was not read. The library theorem CellularEmbedding.cairns_nikolayevsky_bound, outside the 14 compared theorems, adapts this bound to numerical face data: for a CellularEmbedding with n >= 1 it proves 2m <= 3(n - 1) from Euler's formula, the sum of the face degrees and face degrees at least 6. It proves no bound for thrackles."
   - title: "Generalized thrackle drawings of non-bipartite graphs"
     authors:
       - "G. Cairns"
@@ -43,7 +43,7 @@ sources:
     location: "Discrete & Computational Geometry 41 (2009), 119-134"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Parity embeddings of non-bipartite thrackleable graphs in the projective plane, cited via `simon2026` Theorem E(iii) (Sec. 3)."
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Parity embeddings of non-bipartite thrackleable graphs in the projective plane, cited via `simon2026` Theorem 2(iii), called E(iii) here (Sec. 3)."
   - title: "A computational approach to Conway's thrackle conjecture"
     authors:
       - "R. Fulek"
@@ -61,9 +61,9 @@ sources:
     id: "https://doi.org/10.1016/j.dam.2018.12.025"
     type: paper
     location: "Discrete Applied Mathematics 259 (2019), 226-231; arXiv:1708.08037"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). The bound 1.3984n for n > 3 (Theorem 1) (Sec. 1, Sec. 6). Preprint: https://arxiv.org/abs/1708.08037 (arXiv:1708.08037)."
+    note: "The bound 1.3984n for n > 3 (Theorem 1) (Sec. 1, Sec. 6). The library theorem fulek_pach_102_73_bound, outside the 14 compared theorems, adapts the paper's discharging: the conditions of the numerical structure FulekPachEmbedding are modeled on Propositions 1 and 2, and for such data with n >= 1 the theorem proves 73m <= 102(n - 1). Lean derives no bound for thrackles from it. Preprint: https://arxiv.org/abs/1708.08037 (arXiv:1708.08037)."
   - title: "On Conway's thrackle conjecture"
     authors:
       - "L. Lovász"
@@ -74,7 +74,7 @@ sources:
     location: "Discrete & Computational Geometry 18 (1997), 369-376"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Excluded 4-cycle, plane embeddings of bipartite thrackles (cited via `simon2026` Theorem E(i)-(ii)), and 2n - 3 (Sec. 1, Sec. 3, Sec. 6)."
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Excluded 4-cycle, plane embeddings of bipartite thrackles (cited via `simon2026` Theorem 2(i)–(ii), called E(i)–(ii) here), and 2n - 3 for n >= 3 (Sec. 1, Sec. 3, Sec. 6)."
   - title: "Rotation systems and good drawings"
     authors:
       - "J. Pammer"
@@ -90,18 +90,18 @@ sources:
     id: "https://arxiv.org/abs/2610.17508"
     type: paper
     location: "arXiv:2610.17508v1 (2026). https://arxiv.org/abs/2610.17508"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). (matrices B_v, B_c, B^T B = J - I + D for thrackles) and the 18(n - 1)/13 bound (Sec. 1, Sec. 6)."
+    note: "Section 7.1 defines the matrices B_v, B_c and B over F_2 for thrackles and derives B^T B = J - I + D and rank(J - I + D) <= rank(B). prop_f2 adapts this to every finite simple graph, with one row of B_c for each pair of vertex-disjoint edges. For graphs with at least one edge, prop_rank gives a closed form for rank(J - I + D) and reduces rank(B) to the rank of a component-incidence matrix. The paper also proves the 18(n - 1)/13 bound for n >= 4 (Sec. 1, Sec. 6)."
   - title: "Conway's thrackle conjecture: a new upper bound of 4n/3"
     authors:
       - "D. G. Simon"
     id: "https://arxiv.org/abs/2610.31589"
     type: paper
     location: "arXiv:2610.31589v2 (2026). https://arxiv.org/abs/2610.31589"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Theorem 1 (4(n - 1)/3), Theorem P, Theorem 2 (Theorem E here), Lemma 3 (including Lemma 3(i), Lemma 3(ii), Lemma 3(iii)), Lemma 4, Lemma 5, Lemma 6, and Proposition 7 (limit of local method)."
+    note: "In Section 1, Simon quotes the Cairns–Nikolayevsky bound m <= 3(n - 1)/2 for thrackles. CellularEmbedding.cairns_nikolayevsky_bound adapts this bound to numerical face data and proves 2m <= 3(n - 1) for a CellularEmbedding with n >= 1. Other cited results include Theorem 1 (4(n - 1)/3 for n >= 4), Theorem P, Theorem 2 (Theorem E here), Lemma 3 (including Lemma 3(i), Lemma 3(ii), Lemma 3(iii)), Lemma 4, Lemma 5, Lemma 6, and Proposition 7 (limit of local method)."
   - title: "A thrackle on n vertices has fewer than 4n/3 edges"
     authors:
       - "T. S. Tomar"
@@ -120,7 +120,7 @@ sources:
     location: "Discrete & Computational Geometry 58 (2017), 410-416, doi:10.1007/s00454-017-9877-8"
     relationship: background
     author_endorsement: not-contacted
-    note: "The bound 1.4(n - 1). Abstract read; the full text was not read."
+    note: "The bound 1.4(n - 1) for n >= 4. Abstract read; the full text was not read."
   - title: "A new upper bound for Conway's thrackles"
     authors:
       - "Y. Xu"
@@ -129,7 +129,7 @@ sources:
     location: "Applied Mathematics and Computation 389 (2021), 125573, doi:10.1016/j.amc.2020.125573"
     relationship: background
     author_endorsement: not-contacted
-    note: "The bound 1.393(n - 1). Abstract read; the full text was not read."
+    note: "The bound 1.393(n - 1) for n >= 4. Abstract read; the full text was not read."
   - title: "Thrackles and deadlock"
     authors:
       - "D. R. Woodall"
@@ -140,8 +140,36 @@ sources:
     note: "Origin of thrackles and of Conway's conjecture in print, cited through Simon (arXiv:2610.31589); the text was not read."
   - title: "Continual graph memory and community infrastructure for AI-assisted mathematical discovery"
     authors:
-      - "E. H. Jiang"
-      - "J. Zhang"
+      - "Eric Hanchen Jiang"
+      - "Junyi Zhang"
+      - "Jinxi Yu"
+      - "Jiachen Lu"
+      - "Zhi Zhang"
+      - "Michael Simon"
+      - "Justin Baker"
+      - "Richard Cai"
+      - "Sneha Agarwal"
+      - "Yubei Li"
+      - "Hyunsik Chae"
+      - "Xinjie He"
+      - "Kyle Zheng"
+      - "Vigyan Sahai"
+      - "Ethan Ji"
+      - "Alexander K Taylor"
+      - "Yiwen Kou"
+      - "Kyle Hess"
+      - "Xiao Liang"
+      - "Yingnian Wu"
+      - "J. D. Zamfirescu-Pereira"
+      - "Andrea Bertozzi"
+      - "Kai-Wei Chang"
+      - "Eunice Jun"
+      - "Raghu Meka"
+      - "Nanyun Peng"
+      - "Amit Sahai"
+      - "Matthew Sottile"
+      - "Terence Tao"
+      - "Wei Wang"
     id: "https://arxiv.org/abs/2610.02945"
     type: paper
     location: "arXiv:2610.02945v2 (2026)"
@@ -229,6 +257,16 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Unrefereed computer-assisted preprint reporting plane-thrackle bound m <= floor(min((87n - 90)/70, (1991n - 2058)/1602)) for n >= 6 importing exclusions of Filković and Song. Theorem statements read; proofs not checked."
+  - title: "Annular and pants thrackles"
+    authors:
+      - "Grace Misereh"
+      - "Yuri Nikolayevsky"
+    id: "arXiv:1708.07351"
+    type: paper
+    location: "https://arxiv.org/abs/1708.07351"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
 
 
 related_formalizations:
@@ -237,7 +275,7 @@ related_formalizations:
     note: "Independent unrefereed December 1, 2026 computer-assisted SAT + Lean LRAT preprint (external LRAT artifact not pinned in this repository) by Filkovic reporting m <= n for n <= 16 and m <= floor(5(n - 1)/4) for n >= 5 (which supersedes thm_c8 and thm_theta as edge bounds for n >= 5 if verified); our standalone pure-kernel Lean 4 package instead proves 12-vertex local discharging bounds given cited theorems of Pammer and Simon, the properties of the straight-line plane bipartite families G_21(r) and G_13(r) with their limits 21/16 and 13/10 (that these families limit the local discharging method is argued in the companion paper, not in Lean), and Scoppetto's unconditional F_2 matrix rank identities."
   - id: "https://doi.org/10.5281/zenodo.24065370"
     relationship: independent
-    note: "T. S. Tomar's 2026 paper with a Lean 4 and Mathlib proof of m <= 4(n - 1)/3 for n >= 4, for an abstract graph property assumed to have five properties of thrackles; it uses the three standard axioms and 3,480 native_decide axioms for its computed facts (as its Section 6 states; read, not rebuilt). It is not a premise of this package. It proves different statements: bounds for thrackleable graphs without C_8 (and further subgraphs) given cited theorems of Pammer and Simon, the families G_21(r) and G_13(r), and matrix rank identities, with the three standard axioms only."
+    note: "T. S. Tomar's 2026 paper with a Lean 4 and Mathlib proof of m <= 4(n - 1)/3 for n >= 4, for an abstract graph property assumed to have five properties of thrackles; it uses the three standard axioms and 3,480 native_decide axioms for its computed facts (as its Section 6 states; read, not rebuilt). It is not a premise of this package. Solution.lean and the proof library of this package prove different statements: bounds for thrackleable graphs without C_8 (and further subgraphs) given cited theorems of Pammer and Simon, the families G_21(r) and G_13(r), and matrix rank identities, with the three standard axioms only."
   - id: "https://doi.org/10.5281/zenodo.25576489"
     relationship: independent
     note: "I. Filkovic's unrefereed December 2026 preprint claiming m <= floor(6(n - 1)/5) for n >= 6, whose SAT encoder is formalized in Lean 4 and whose certificate checks run as compiled code (as its abstract states; not rebuilt). If correct, it supersedes thm_c8 and thm_theta for n >= 6. It is not a premise of this package."
@@ -283,7 +321,7 @@ alignment:
     - name: "lem_loads3"
       informal: "**Lemma `lem:loads3`**: cyclic binary word load bounds under gaps at least `3` (`h <= 2` for `d = 10`, runs `<= 1`; `h <= 6` for `d = 12`, runs `<= 3`; `h <= d - 6` for `d >= 14`, runs `<= 6`)."
     - name: "lem_charge"
-      informal: "**Lemma `lem:charge`**: integer face-charge discharging inequality `(Q - 2P)m <= Q(n - chi)` for a `LoadedEmbedding` without octagons when `Q <= 6P + 6T` and `Q + T h(F) <= P d(F)` for all `d(F) >= 10`."
+      informal: "**Lemma `lem:charge`**: for a `LoadedEmbedding` (which has no octagons) and natural numbers `P, T, Q` with `Q <= 6P + 6T` and `Q + T h(F) <= P d(F)` for every face `F` with `d(F) >= 10`, the face-charge inequality `(Q - 2P)m <= Q(n - chi)` holds in the integers."
     - name: "cor_charge"
       informal: "**Corollary `cor:charge`**: the three discharging instances `16m <= 21(n - chi)`, `10m <= 13(n - chi)`, and `7m <= 9(n - chi)` from the load bounds of `lem_loads` and `lem_loads3`."
     - name: "lem_words"
@@ -291,7 +329,7 @@ alignment:
     - name: "prop_core"
       informal: "**Proposition `prop:core`**: discharging bounds `16m <= 21(n - chi)`, `10m <= 13(n - chi)` (without `theta(2,4,8)`), and `7m <= 9(n - chi)` (without `theta(2,4,8)` and `DB(6,6,2)`) for a `C_8`-free cellular embedding satisfying `SimonLemmaS` and `TwelveVertexProperty`."
     - name: "lem_reduce"
-      informal: "**Lemma `lem:reduce`**: subgraph-closed reduction from connected non-cycle `MinDegreeTwo` graphs to all graphs with `n >= 5` vertices for `5/4 <= c <= 4/3` under `SimonNoFourCycle`."
+      informal: "**Lemma `lem:reduce`**: under `SimonNoFourCycle`, for a subgraph-closed class of thrackleable graphs and rational `c` with `5/4 <= c <= 4/3`, if `m <= c(n - 1)` holds for every finite connected member with `MinDegreeTwo` that is not a cycle, then it holds for every finite member with `n >= 5` vertices."
     - name: "thm_c8"
       informal: "**Theorem `thm:c8`**: every `C_8`-free thrackleable graph on `n >= 5` vertices satisfies `16m <= 21(n - 1)` (equivalently `m <= floor(21(n - 1)/16)`), parameterized over `PammerTheoremP`, `SimonNoFourCycle`, and `SimonEmbedding`."
     - name: "thm_theta"

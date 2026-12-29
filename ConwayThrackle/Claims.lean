@@ -12,8 +12,8 @@ public import ConwayThrackle.RankExact
 /-!
 # The numbered claims of the Draft 1 paper, under their paper labels
 
-Each theorem of this module is one numbered statement of the paper, stated exactly as in the
-frozen specification `Challenge.lean` and proved from the library:
+Each theorem listed below corresponds to one numbered statement of the paper, stated exactly as
+in the frozen specification `Challenge.lean` and proved from the library:
 
 * `prop_f2`, `prop_rank` — Propositions `prop:f2` and `prop:rank` (ranks over `ZMod 2`);
 * `lem_loads`, `lem_loads3` — the load bounds for cyclic words;
@@ -27,7 +27,7 @@ frozen specification `Challenge.lean` and proved from the library:
   three cited results Theorem P, Theorem E(i) and Theorem E(ii),(iii) with Lemma S.
 
 The excluded graphs `θ(2,4,8)` and `DB(6,6,2)` appear here as `theta248` and `dumbbell662`,
-built with `SimpleGraph.fromRel` from the edge lists of `ConwayThrackle.Interface`; they are
+built with `SimpleGraph.fromRel` from the edge lists of `ConwayThrackle.Defs`; they are
 equal to the graphs `theta248Graph` and `db662Graph` used in the proofs.
 -/
 

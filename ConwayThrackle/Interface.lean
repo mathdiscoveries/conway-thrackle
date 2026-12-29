@@ -17,18 +17,19 @@ import Mathlib.Tactic.Abel
 /-!
 # Shared vocabulary for the hardened statements of the Draft 1 paper
 
-This module fixes, once, the notions that the hardened modules share:
+The following shared notions are defined in `ConwayThrackle.Defs` or developed here.
 
 * graph predicates that are stated without decidability instances (`MinDegreeTwo`,
   `IsCycleGraph`, `TwelveVertexProperty`) and the two excluded graphs `θ(2,4,8)` and
   `DB(6,6,2)` of the paper, as explicit graphs on `Fin 13`;
-* the equivalence between the library's `HasSimpleCycle G k` and Mathlib's containment
-  `cycleGraph k ⊑ G`;
+* for `3 ≤ k`, the equivalence between the library's `HasSimpleCycle G k` and Mathlib's
+  containment `cycleGraph k ⊑ G`;
 * the cyclic-word condition "no gap of length exactly two" (`NoDoubleGap`), which together with
   `NoUnitGap` is the paper's "gaps at least 3";
 * a combinatorial model of a cellular embedding by facial walks (`FaceSystem`,
   `CellularFaceWalks`), the facial word of a face (`FaceSystem.word`), and the five properties of
-  such an embedding that the paper cites from Simon's Lemma S (`SimonLemmaS`);
+  such an embedding that the paper cites from Simon’s proofs of Lemmas 4–5, collected here as
+  Lemma S (`SimonLemmaS`);
 * an abstract predicate "thrackleable" (`ThrackleSetting`) and the three atomic external
   results that the paper cites and does not prove: Theorem P (`PammerTheoremP`), Theorem E(i)
   (`SimonNoFourCycle`) and Theorem E(ii),(iii) together with the cited assertions of Lemma S

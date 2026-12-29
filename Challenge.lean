@@ -42,8 +42,8 @@ Bounds for Thrackles Without 8-Cycles, Sharp Plane Families, and Scoppetto's Mod
 Ranks" (its Draft 1 was titled "An Edge Bound of 21/16 for Thrackles Without 8-Cycles, Bounds
 Under Further Excluded Subgraphs, and Limits of the Local Method"; the claim labels are
 unchanged), stated over Mathlib only. Every definition below is a verbatim copy of the definition of
-the same name in the `ConwayThrackle` library, and every theorem is stated exactly as the
-theorem of the same name in `ConwayThrackle.Claims` or `ConwayThrackle.ClaimsGraphs`;
+the same name in the `ConwayThrackle` library, and each of the 14 comparison theorems is stated
+exactly as the theorem of the same name in `ConwayThrackle.Claims` or `ConwayThrackle.ClaimsGraphs`;
 `Solution.lean` imports the library.
 
 * Linear algebra over `ZMod 2`: `prop_f2`, `prop_rank`.
@@ -193,10 +193,10 @@ def NoDoubleGap {d : ℕ} (hd : 0 < d) (isSix : Fin d → Bool) : Prop :=
 
 /-! ### Loaded face data -/
 
-/-- Face data of a cellular embedding in which no face has degree `8`, together with, for every
-face, the number `sixEdges f` of boundary incidences of `f` that have a face of degree `6` on
-their other side. The only constraint linking the two is `six_balance`: the hexagonal faces have
-at most as many boundary incidences in total as the faces of degree at least `10` have six-edges.
+/-- Numerical face data without octagons and a natural load `sixEdges f` at each face.
+In the graph application the load counts incidences opposite a hexagon. The only constraint on
+the loads is `six_balance`. The total load on faces of degree at least `10` is at least six
+times the number of hexagons.
 -/
 structure LoadedEmbedding extends CellularEmbedding where
   no_octagons : ∀ f, faceDeg f ≠ 8

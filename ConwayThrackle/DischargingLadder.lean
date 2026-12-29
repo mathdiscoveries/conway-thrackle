@@ -34,10 +34,10 @@ steps, and cyclic-walk load lemmas for exploratory Theorems 1.1 and 1.3 (outside
    plus the strict monotone chain `lp_ladder_strict_chain`.
 2. **Theorem 1.1 (`fulek_pach_102_73_bound`, `fulek_pach_planar_102_73_bound`,
    `fulek_pach_general_102_73`)**:
-   - `fulek_pach_102_73_bound` proves $73 m \le 102 (n - 1)$ (and $73 m \le 102 (n - 2)$ when
-     $\chi = 2$) for any `FulekPachEmbedding` — a numerical `CellularEmbedding` face-degree system
-     equipped with face-load/rescue counts (`sixEdges`, `rescueIn`, `rescueOut`) satisfying its
-     explicit balance and capacity hypotheses (not an unrestricted graph).
+   - For `FulekPachEmbedding` with `1 ≤ E.n`, `fulek_pach_102_73_bound` proves $73 m \le 102 (n - 1)$.
+     With `E.chi = 2` and `2 ≤ E.n`, `fulek_pach_planar_102_73_bound` proves $73 m \le 102 (n - 2)$.
+     Both use numerical `CellularEmbedding` face-degree data equipped with face-load/rescue counts
+     (`sixEdges`, `rescueIn`, `rescueOut`) satisfying the explicit balance and capacity hypotheses.
    - `fulek_pach_exceptional_cases` and `fulek_pach_block_component_induction` verify arithmetic
      for $(6,6)$, $(12,14)$, and block/component sums, and `fulek_pach_general_102_73` is the
      arithmetic one-edge-deletion step deriving $73 m \le 102 n - 29$ from explicit premises
@@ -53,14 +53,15 @@ steps, and cyclic-walk load lemmas for exploratory Theorems 1.1 and 1.3 (outside
    - `decagon_load_le_four` and `face_load_le_sub_four` prove on cyclic binary walks of length $d$
      that `NoUnitGap` and `MaxRunLe 2` on $d = 10$ force $h_6(F_{10}) \le 4$, and `NoUnitGap` and
      `MaxRunLe 6` on any $d \ge 10$ force $h_6(F_d) \le d - 4$.
-   - `c8_free_21_16_bound` proves $16 m \le 21 (n - 1)$ (and $16 m \le 21 (n - 2)$ when $\chi = 2$)
-     for any `C8FreeEmbedding` (a numerical `CellularEmbedding` face-degree system with `no_octagons`
-     and explicit `sixEdges` load bounds `six_balance`, `decagon_load`, `large_face_load`),
+   - For `C8FreeEmbedding` with `1 ≤ E.n`, `c8_free_21_16_bound` proves $16 m \le 21 (n - 1)$.
+     With `E.chi = 2` and `2 ≤ E.n`, `c8_free_planar_21_16_bound` proves $16 m \le 21 (n - 2)$.
+     Both use numerical `CellularEmbedding` face-degree data with `no_octagons` and explicit
+     `sixEdges` load bounds `six_balance`, `decagon_load`, `large_face_load`.
      `c8_free_general_21_16` is the arithmetic one-edge-deletion step deriving $16 m \le 21 n - 5$
      from explicit premises `4 ≤ n`, `m ≤ m' + 1`, and `16 * m' ≤ 21 * (n - 1)` (unrestricted
      triangle-free $C_8$-free graphs such as $K_{3,5}$ violate $16 m \le 21 n - 5$), and
-     `depth2_octagon_curve` proves $(182 - 16 k_8) m \le (240 - 21 k_8) (n - 1)$ for any numerical
-     `Depth2Embedding k8` ($0 \le k_8 \le 7$).
+     `depth2_octagon_curve` proves $(182 - 16 k_8) m \le (240 - 21 k_8) (n - 1)$ assuming
+     `1 ≤ E.n` for a numerical `Depth2Embedding k8` ($0 \le k_8 \le 7$).
 -/
 
 @[expose] public section

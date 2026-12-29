@@ -36,8 +36,8 @@ certificate script). The vertex type `G13Vert r` has one constructor per kind of
 * `ld i j` (`i, j < r - 1`) is the inner vertex of the path from `q₂(i + 1, j)` to
   `q₅(i, j + 1)`.
 
-**Results.** `card_G13Vert` (`n = 10 r² - 5 r + 1`), `card_edges_G13` (`m = 13 r² - 9 r + 2`),
-`isBipartite_G13`, `minDegreeTwo_G13`, `connected_G13`, and the limit `tendsto_G13`
+**Results for `r ≥ 2`.** `card_G13Vert` (`n = 10 r² - 5 r + 1`), `card_edges_G13`
+(`m = 13 r² - 9 r + 2`), `isBipartite_G13`, `minDegreeTwo_G13`, `connected_G13`, and the limit `tendsto_G13`
 (`m / n → 13 / 10`). Cycles: `G13_cycle_classify` (every cycle is a hexagon or has length at
 least `10`, more when it runs along hexagon arcs of length `≥ 2`), `G13_cycle_length`,
 `G13_no_c4`, `G13_no_c8`, `G13_six_cycle_hexagon`, `G13_ten_cycle_arc`. Bicyclic shapes:

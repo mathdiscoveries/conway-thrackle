@@ -172,10 +172,10 @@ def NoDoubleGap {d : ℕ} (hd : 0 < d) (isSix : Fin d → Bool) : Prop :=
 
 /-! ### Loaded face data -/
 
-/-- Face data of a cellular embedding in which no face has degree `8`, together with, for every
-face, the number `sixEdges f` of boundary incidences of `f` that have a face of degree `6` on
-their other side. The only constraint linking the two is `six_balance`: the hexagonal faces have
-at most as many boundary incidences in total as the faces of degree at least `10` have six-edges.
+/-- Numerical face data without octagons and a natural load `sixEdges f` at each face.
+In the graph application the load counts incidences opposite a hexagon. The only constraint on
+the loads is `six_balance`. The total load on faces of degree at least `10` is at least six
+times the number of hexagons.
 -/
 structure LoadedEmbedding extends CellularEmbedding where
   no_octagons : ∀ f, faceDeg f ≠ 8

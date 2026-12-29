@@ -15,8 +15,8 @@ public import ConwayThrackle.PlanarDrawings
 /-!
 # The graph-theoretic lemmas of the Draft 1 paper, under their paper labels
 
-Each theorem of this module is one numbered statement of the paper, stated exactly as in the
-frozen specification `Challenge.lean` and proved from the library:
+Each theorem listed below corresponds to one numbered statement of the paper, stated exactly as
+in the frozen specification `Challenge.lean` and proved from the library:
 
 * `lem_bicyclic` — Lemma `lem:bicyclic`: a connected graph with more edges than vertices
   contains a theta graph, two cycles with exactly one common vertex, or two vertex-disjoint

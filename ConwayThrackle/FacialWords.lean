@@ -16,7 +16,7 @@ import Mathlib.Tactic.Set
 /-!
 # Facial words (Lemma `lem:words`) and the core bounds (Proposition `prop:core`)
 
-This module works in the facial-walk model `CellularFaceWalks` of `ConwayThrackle.Interface`,
+This module works in the facial-walk model `CellularFaceWalks` of `ConwayThrackle.Defs`,
 under the cited assertions of Lemma S (`SimonLemmaS`) and the twelve-vertex property
 (`TwelveVertexProperty`). It proves:
 
@@ -1074,7 +1074,8 @@ theorem dbl_gap_core [DecidableEq V] (hS : SimonLemmaS E) (h12 : TwelveVertexPro
         rw [← hyt] at hmem
         exact hy (mem_union_right _ hmem)
 
-/-- `lem:words`(v): gaps at least `3` when `G` has no `DB(6,6,2)`. -/
+/-- `lem:words`(v): no gap of length exactly `2` when `G` has no `DB(6,6,2)` (with `noUnitGap`:
+gaps at least `3`). -/
 theorem noDoubleGap (hS : SimonLemmaS E) (h12 : TwelveVertexProperty G) {f : E.Face}
     (hf : 10 ≤ E.deg f) (hDB : db662Graph.Free G) : NoDoubleGap (E.deg_pos f) (E.word f) := by
   classical

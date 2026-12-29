@@ -24,8 +24,9 @@ import Mathlib.Tactic.Tauto
 /-!
 # Crossing-free straight-line plane drawings for `G₂₁(r)` and `G₁₃(r)`
 
-This module defines `IsPlaneDrawing` (a crossing-free straight-line drawing of a simple graph in
-`ℝ × ℝ`) and `IsStraightLinePlanar` (existence of such a drawing), and proves:
+This module uses the definitions in `ConwayThrackle.Defs` of `IsPlaneDrawing` (a crossing-free
+straight-line drawing of a simple graph in `ℝ × ℝ`) and `IsStraightLinePlanar` (existence of such
+a drawing), and proves:
 
 * `G21_isStraightLinePlanar`: for every `r : ℕ`, `G₂₁(r)` admits a crossing-free straight-line
   plane drawing in `ℝ × ℝ` (scaling the integer brick-wall coordinates by `10` and placing a

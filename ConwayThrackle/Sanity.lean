@@ -23,11 +23,12 @@ import Mathlib.Tactic.NormNum
    edgeless model `emptyThrackle` (for `lem_reduce`, `thm_c8`, `thm_theta`), the separate
    facial-walk examples `c7Walks` (`lem_words`) and `emptyWalks` (`prop_core`), and the face data
    `loadedWitnessRP2` (`lem_charge`, `cor_charge`).
-2. Selected affirmative and negative definition tests (67 positive tests and 61 negative tests
-   covering the graph, matrix, cyclic-word, facial-walk, subgraph, family, and straight-line
-   planarity definitions of `Challenge.lean`, most of them on `K_4`, `C_4`, and short cyclic
-   words; scalar `CellularEmbedding` has no separate positive/negative test pair in this module,
-   and `LoadedEmbedding` is covered by the inhabitation witnesses above).
+2. Selected affirmative and negative definition tests (64 affirmative and 64 negative statements
+   when classified by the full propositions) cover the graph, matrix, cyclic-word, facial-walk,
+   subgraph, family, and straight-line planarity definitions of `Challenge.lean`, including tests
+   on `K_4`, `C_4`, and short cyclic words (scalar `CellularEmbedding` has no separate
+   positive/negative test pair in this module, and `LoadedEmbedding` is covered by the
+   inhabitation witnesses above).
 -/
 
 public section
